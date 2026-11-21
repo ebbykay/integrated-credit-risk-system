@@ -45,3 +45,7 @@ If these requirements fail, document the failed gate and restrict this component
 ## Research and product outputs
 
 Track configurations, data fingerprints, code commits, seeds, environment, and experiment metrics. Any illustrative or synthetic demonstration must be labelled. Reconcile all empirical citations with verified APA 7 references. The initial product is a research decision-support prototype requiring further validation before operational lending use.
+
+## Implementation baseline adopted 2026-11-21
+
+The detailed provisional design is now in [PROPOSAL_RECONCILIATION.md](PROPOSAL_RECONCILIATION.md). It supersedes the open formulation and date choices above: binary full-loan selection, 36-month loans from 2012–2015, with separate development, calibration, validation and test periods. The active audit checks the entire source file and reports candidate eligibility before feature validation. It does not fit any model or establish historical forecasting validity.

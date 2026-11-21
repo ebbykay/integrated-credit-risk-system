@@ -1,0 +1,600 @@
+{
+  "schema_version": 1,
+  "audit_implementation_sha256": "cebbb1dd261e5d5e249898dca465976258e0b9c23cbce2c67f85b1434b0ace6b",
+  "cohort_policy": "36-month; 2012-2015; exact resolved statuses; Individual; v1",
+  "source": {
+    "filename": "accepted_2007_to_2018Q4.csv.gz",
+    "size_bytes": 392582231,
+    "sha256": "55c16f75120f897683f02e7aabcf080d0e4a20c4832feb1d592cfa941bd62a2d"
+  },
+  "accessed_at_utc": "2026-11-21T18:32:32.310758+00:00",
+  "complete_scan": true,
+  "csv_rows": 2260701,
+  "column_count": 151,
+  "columns": [
+    "id",
+    "member_id",
+    "loan_amnt",
+    "funded_amnt",
+    "funded_amnt_inv",
+    "term",
+    "int_rate",
+    "installment",
+    "grade",
+    "sub_grade",
+    "emp_title",
+    "emp_length",
+    "home_ownership",
+    "annual_inc",
+    "verification_status",
+    "issue_d",
+    "loan_status",
+    "pymnt_plan",
+    "url",
+    "desc",
+    "purpose",
+    "title",
+    "zip_code",
+    "addr_state",
+    "dti",
+    "delinq_2yrs",
+    "earliest_cr_line",
+    "fico_range_low",
+    "fico_range_high",
+    "inq_last_6mths",
+    "mths_since_last_delinq",
+    "mths_since_last_record",
+    "open_acc",
+    "pub_rec",
+    "revol_bal",
+    "revol_util",
+    "total_acc",
+    "initial_list_status",
+    "out_prncp",
+    "out_prncp_inv",
+    "total_pymnt",
+    "total_pymnt_inv",
+    "total_rec_prncp",
+    "total_rec_int",
+    "total_rec_late_fee",
+    "recoveries",
+    "collection_recovery_fee",
+    "last_pymnt_d",
+    "last_pymnt_amnt",
+    "next_pymnt_d",
+    "last_credit_pull_d",
+    "last_fico_range_high",
+    "last_fico_range_low",
+    "collections_12_mths_ex_med",
+    "mths_since_last_major_derog",
+    "policy_code",
+    "application_type",
+    "annual_inc_joint",
+    "dti_joint",
+    "verification_status_joint",
+    "acc_now_delinq",
+    "tot_coll_amt",
+    "tot_cur_bal",
+    "open_acc_6m",
+    "open_act_il",
+    "open_il_12m",
+    "open_il_24m",
+    "mths_since_rcnt_il",
+    "total_bal_il",
+    "il_util",
+    "open_rv_12m",
+    "open_rv_24m",
+    "max_bal_bc",
+    "all_util",
+    "total_rev_hi_lim",
+    "inq_fi",
+    "total_cu_tl",
+    "inq_last_12m",
+    "acc_open_past_24mths",
+    "avg_cur_bal",
+    "bc_open_to_buy",
+    "bc_util",
+    "chargeoff_within_12_mths",
+    "delinq_amnt",
+    "mo_sin_old_il_acct",
+    "mo_sin_old_rev_tl_op",
+    "mo_sin_rcnt_rev_tl_op",
+    "mo_sin_rcnt_tl",
+    "mort_acc",
+    "mths_since_recent_bc",
+    "mths_since_recent_bc_dlq",
+    "mths_since_recent_inq",
+    "mths_since_recent_revol_delinq",
+    "num_accts_ever_120_pd",
+    "num_actv_bc_tl",
+    "num_actv_rev_tl",
+    "num_bc_sats",
+    "num_bc_tl",
+    "num_il_tl",
+    "num_op_rev_tl",
+    "num_rev_accts",
+    "num_rev_tl_bal_gt_0",
+    "num_sats",
+    "num_tl_120dpd_2m",
+    "num_tl_30dpd",
+    "num_tl_90g_dpd_24m",
+    "num_tl_op_past_12m",
+    "pct_tl_nvr_dlq",
+    "percent_bc_gt_75",
+    "pub_rec_bankruptcies",
+    "tax_liens",
+    "tot_hi_cred_lim",
+    "total_bal_ex_mort",
+    "total_bc_limit",
+    "total_il_high_credit_limit",
+    "revol_bal_joint",
+    "sec_app_fico_range_low",
+    "sec_app_fico_range_high",
+    "sec_app_earliest_cr_line",
+    "sec_app_inq_last_6mths",
+    "sec_app_mort_acc",
+    "sec_app_open_acc",
+    "sec_app_revol_util",
+    "sec_app_open_act_il",
+    "sec_app_num_rev_accts",
+    "sec_app_chargeoff_within_12_mths",
+    "sec_app_collections_12_mths_ex_med",
+    "sec_app_mths_since_last_major_derog",
+    "hardship_flag",
+    "hardship_type",
+    "hardship_reason",
+    "hardship_status",
+    "deferral_term",
+    "hardship_amount",
+    "hardship_start_date",
+    "hardship_end_date",
+    "payment_plan_start_date",
+    "hardship_length",
+    "hardship_dpd",
+    "hardship_loan_status",
+    "orig_projected_additional_accrued_interest",
+    "hardship_payoff_balance_amount",
+    "hardship_last_payment_amount",
+    "disbursement_method",
+    "debt_settlement_flag",
+    "debt_settlement_flag_date",
+    "settlement_status",
+    "settlement_date",
+    "settlement_amount",
+    "settlement_percentage",
+    "settlement_term"
+  ],
+  "missing_value_definition": "Empty or whitespace-only CSV cells; counts include summary rows",
+  "missing_counts": {
+    "id": 0,
+    "member_id": 2260701,
+    "loan_amnt": 33,
+    "funded_amnt": 33,
+    "funded_amnt_inv": 33,
+    "term": 33,
+    "int_rate": 33,
+    "installment": 33,
+    "grade": 33,
+    "sub_grade": 33,
+    "emp_title": 167005,
+    "emp_length": 146940,
+    "home_ownership": 33,
+    "annual_inc": 37,
+    "verification_status": 33,
+    "issue_d": 33,
+    "loan_status": 33,
+    "pymnt_plan": 33,
+    "url": 33,
+    "desc": 2134887,
+    "purpose": 33,
+    "title": 23358,
+    "zip_code": 34,
+    "addr_state": 33,
+    "dti": 1744,
+    "delinq_2yrs": 62,
+    "earliest_cr_line": 62,
+    "fico_range_low": 33,
+    "fico_range_high": 33,
+    "inq_last_6mths": 63,
+    "mths_since_last_delinq": 1158535,
+    "mths_since_last_record": 1901545,
+    "open_acc": 62,
+    "pub_rec": 62,
+    "revol_bal": 33,
+    "revol_util": 1835,
+    "total_acc": 62,
+    "initial_list_status": 33,
+    "out_prncp": 33,
+    "out_prncp_inv": 33,
+    "total_pymnt": 33,
+    "total_pymnt_inv": 33,
+    "total_rec_prncp": 33,
+    "total_rec_int": 33,
+    "total_rec_late_fee": 33,
+    "recoveries": 33,
+    "collection_recovery_fee": 33,
+    "last_pymnt_d": 2460,
+    "last_pymnt_amnt": 33,
+    "next_pymnt_d": 1345343,
+    "last_credit_pull_d": 105,
+    "last_fico_range_high": 33,
+    "last_fico_range_low": 33,
+    "collections_12_mths_ex_med": 178,
+    "mths_since_last_major_derog": 1679926,
+    "policy_code": 33,
+    "application_type": 33,
+    "annual_inc_joint": 2139991,
+    "dti_joint": 2139995,
+    "verification_status_joint": 2144971,
+    "acc_now_delinq": 62,
+    "tot_coll_amt": 70309,
+    "tot_cur_bal": 70309,
+    "open_acc_6m": 866163,
+    "open_act_il": 866162,
+    "open_il_12m": 866162,
+    "open_il_24m": 866162,
+    "mths_since_rcnt_il": 909957,
+    "total_bal_il": 866162,
+    "il_util": 1068883,
+    "open_rv_12m": 866162,
+    "open_rv_24m": 866162,
+    "max_bal_bc": 866162,
+    "all_util": 866381,
+    "total_rev_hi_lim": 70309,
+    "inq_fi": 866162,
+    "total_cu_tl": 866163,
+    "inq_last_12m": 866163,
+    "acc_open_past_24mths": 50063,
+    "avg_cur_bal": 70379,
+    "bc_open_to_buy": 74968,
+    "bc_util": 76104,
+    "chargeoff_within_12_mths": 178,
+    "delinq_amnt": 62,
+    "mo_sin_old_il_acct": 139104,
+    "mo_sin_old_rev_tl_op": 70310,
+    "mo_sin_rcnt_rev_tl_op": 70310,
+    "mo_sin_rcnt_tl": 70309,
+    "mort_acc": 50063,
+    "mths_since_recent_bc": 73445,
+    "mths_since_recent_bc_dlq": 1741000,
+    "mths_since_recent_inq": 295468,
+    "mths_since_recent_revol_delinq": 1520342,
+    "num_accts_ever_120_pd": 70309,
+    "num_actv_bc_tl": 70309,
+    "num_actv_rev_tl": 70309,
+    "num_bc_sats": 58623,
+    "num_bc_tl": 70309,
+    "num_il_tl": 70309,
+    "num_op_rev_tl": 70309,
+    "num_rev_accts": 70310,
+    "num_rev_tl_bal_gt_0": 70309,
+    "num_sats": 58623,
+    "num_tl_120dpd_2m": 153690,
+    "num_tl_30dpd": 70309,
+    "num_tl_90g_dpd_24m": 70309,
+    "num_tl_op_past_12m": 70309,
+    "pct_tl_nvr_dlq": 70464,
+    "percent_bc_gt_75": 75412,
+    "pub_rec_bankruptcies": 1398,
+    "tax_liens": 138,
+    "tot_hi_cred_lim": 70309,
+    "total_bal_ex_mort": 50063,
+    "total_bc_limit": 50063,
+    "total_il_high_credit_limit": 70309,
+    "revol_bal_joint": 2152681,
+    "sec_app_fico_range_low": 2152680,
+    "sec_app_fico_range_high": 2152680,
+    "sec_app_earliest_cr_line": 2152680,
+    "sec_app_inq_last_6mths": 2152680,
+    "sec_app_mort_acc": 2152680,
+    "sec_app_open_acc": 2152680,
+    "sec_app_revol_util": 2154517,
+    "sec_app_open_act_il": 2152680,
+    "sec_app_num_rev_accts": 2152680,
+    "sec_app_chargeoff_within_12_mths": 2152680,
+    "sec_app_collections_12_mths_ex_med": 2152680,
+    "sec_app_mths_since_last_major_derog": 2224759,
+    "hardship_flag": 33,
+    "hardship_type": 2249784,
+    "hardship_reason": 2249784,
+    "hardship_status": 2249784,
+    "deferral_term": 2249784,
+    "hardship_amount": 2249784,
+    "hardship_start_date": 2249784,
+    "hardship_end_date": 2249784,
+    "payment_plan_start_date": 2249784,
+    "hardship_length": 2249784,
+    "hardship_dpd": 2249784,
+    "hardship_loan_status": 2249784,
+    "orig_projected_additional_accrued_interest": 2252050,
+    "hardship_payoff_balance_amount": 2249784,
+    "hardship_last_payment_amount": 2249784,
+    "disbursement_method": 33,
+    "debt_settlement_flag": 33,
+    "debt_settlement_flag_date": 2226455,
+    "settlement_status": 2226455,
+    "settlement_date": 2226455,
+    "settlement_amount": 2226455,
+    "settlement_percentage": 2226455,
+    "settlement_term": 2226455
+  },
+  "status_counts": {
+    "Charged Off": 268559,
+    "Current": 878317,
+    "Default": 40,
+    "Does not meet the credit policy. Status:Charged Off": 761,
+    "Does not meet the credit policy. Status:Fully Paid": 1988,
+    "Fully Paid": 1076751,
+    "In Grace Period": 8436,
+    "Late (16-30 days)": 4349,
+    "Late (31-120 days)": 21467,
+    "MISSING": 33
+  },
+  "issue_year_counts": {
+    "2007": 603,
+    "2008": 2393,
+    "2009": 5281,
+    "2010": 12537,
+    "2011": 21721,
+    "2012": 53367,
+    "2013": 134814,
+    "2014": 235629,
+    "2015": 421095,
+    "2016": 434407,
+    "2017": 443579,
+    "2018": 495242,
+    "MISSING_OR_INVALID": 33
+  },
+  "distinct_nonempty_nonfooter_ids": 2260668,
+  "sample_flow": {
+    "input_rows": 2260701,
+    "excluded_in_order": {
+      "summary_rows": 33,
+      "missing_id": 0,
+      "duplicate_id": 0,
+      "invalid_issue_date": 0,
+      "outside_issue_period": 1415763,
+      "other_term": 255270,
+      "other_status": 147,
+      "other_application_type": 239
+    },
+    "eligible_before_predictor_validation": 589249
+  },
+  "term_36_month_counts_2012_2015": {
+    "2012": 43470,
+    "2013": 100422,
+    "2014": 162570,
+    "2015": 283173
+  },
+  "resolved_36_month_counts_before_application_filter": {
+    "2012": 43470,
+    "2013": 100422,
+    "2014": 162570,
+    "2015": 283026
+  },
+  "partitions": {
+    "development": {
+      "Fully Paid": 125611,
+      "Charged Off": 18281
+    },
+    "calibration": {
+      "Fully Paid": 62440,
+      "Charged Off": 9515
+    },
+    "validation": {
+      "Charged Off": 12800,
+      "Fully Paid": 77815
+    },
+    "test": {
+      "Fully Paid": 240698,
+      "Charged Off": 42089
+    }
+  },
+  "retrospective_cohorts": {
+    "2012-01": {
+      "Fully Paid": 1774,
+      "Charged Off": 284
+    },
+    "2012-02": {
+      "Fully Paid": 1799,
+      "Charged Off": 284
+    },
+    "2012-03": {
+      "Fully Paid": 2067,
+      "Charged Off": 290
+    },
+    "2012-04": {
+      "Charged Off": 344,
+      "Fully Paid": 2336
+    },
+    "2012-05": {
+      "Fully Paid": 2356,
+      "Charged Off": 385
+    },
+    "2012-06": {
+      "Fully Paid": 2572,
+      "Charged Off": 476
+    },
+    "2012-07": {
+      "Charged Off": 584,
+      "Fully Paid": 3197
+    },
+    "2012-08": {
+      "Fully Paid": 3834,
+      "Charged Off": 627
+    },
+    "2012-09": {
+      "Fully Paid": 4400,
+      "Charged Off": 680
+    },
+    "2012-10": {
+      "Fully Paid": 4524,
+      "Charged Off": 678
+    },
+    "2012-11": {
+      "Fully Paid": 4483,
+      "Charged Off": 692
+    },
+    "2012-12": {
+      "Fully Paid": 4225,
+      "Charged Off": 579
+    },
+    "2013-01": {
+      "Fully Paid": 4841,
+      "Charged Off": 696
+    },
+    "2013-02": {
+      "Charged Off": 777,
+      "Fully Paid": 5234
+    },
+    "2013-03": {
+      "Fully Paid": 5649,
+      "Charged Off": 791
+    },
+    "2013-04": {
+      "Fully Paid": 6322,
+      "Charged Off": 916
+    },
+    "2013-05": {
+      "Fully Paid": 6750,
+      "Charged Off": 1021
+    },
+    "2013-06": {
+      "Fully Paid": 7094,
+      "Charged Off": 1033
+    },
+    "2013-07": {
+      "Fully Paid": 7849,
+      "Charged Off": 1129
+    },
+    "2013-08": {
+      "Charged Off": 1109,
+      "Fully Paid": 8072
+    },
+    "2013-09": {
+      "Charged Off": 1098,
+      "Fully Paid": 8061
+    },
+    "2013-10": {
+      "Fully Paid": 8795,
+      "Charged Off": 1198
+    },
+    "2013-11": {
+      "Fully Paid": 9595,
+      "Charged Off": 1303
+    },
+    "2013-12": {
+      "Fully Paid": 9782,
+      "Charged Off": 1307
+    },
+    "2014-01": {
+      "Fully Paid": 10062,
+      "Charged Off": 1433
+    },
+    "2014-02": {
+      "Fully Paid": 9528,
+      "Charged Off": 1415
+    },
+    "2014-03": {
+      "Fully Paid": 10100,
+      "Charged Off": 1536
+    },
+    "2014-04": {
+      "Fully Paid": 11483,
+      "Charged Off": 1782
+    },
+    "2014-05": {
+      "Fully Paid": 11356,
+      "Charged Off": 1752
+    },
+    "2014-06": {
+      "Fully Paid": 9911,
+      "Charged Off": 1597
+    },
+    "2014-07": {
+      "Fully Paid": 17243,
+      "Charged Off": 2698
+    },
+    "2014-08": {
+      "Fully Paid": 11492,
+      "Charged Off": 1791
+    },
+    "2014-09": {
+      "Fully Paid": 6327,
+      "Charged Off": 1044
+    },
+    "2014-10": {
+      "Fully Paid": 22611,
+      "Charged Off": 3962
+    },
+    "2014-11": {
+      "Charged Off": 2358,
+      "Fully Paid": 14215
+    },
+    "2014-12": {
+      "Charged Off": 947,
+      "Fully Paid": 5927
+    },
+    "2015-01": {
+      "Fully Paid": 20115,
+      "Charged Off": 3516
+    },
+    "2015-02": {
+      "Fully Paid": 13753,
+      "Charged Off": 2270
+    },
+    "2015-03": {
+      "Fully Paid": 14309,
+      "Charged Off": 2605
+    },
+    "2015-04": {
+      "Fully Paid": 19949,
+      "Charged Off": 3670
+    },
+    "2015-05": {
+      "Fully Paid": 18259,
+      "Charged Off": 3280
+    },
+    "2015-06": {
+      "Fully Paid": 16136,
+      "Charged Off": 2928
+    },
+    "2015-07": {
+      "Fully Paid": 26352,
+      "Charged Off": 4512
+    },
+    "2015-08": {
+      "Fully Paid": 20528,
+      "Charged Off": 3410
+    },
+    "2015-09": {
+      "Charged Off": 2803,
+      "Fully Paid": 15962
+    },
+    "2015-10": {
+      "Charged Off": 4689,
+      "Fully Paid": 28461
+    },
+    "2015-11": {
+      "Fully Paid": 21443,
+      "Charged Off": 3714
+    },
+    "2015-12": {
+      "Fully Paid": 25431,
+      "Charged Off": 4692
+    }
+  },
+  "data_quality_blockers": [],
+  "model_ready": false,
+  "forecasting": {
+    "enabled": false,
+    "reason": "Historical outcome observability has not been established"
+  },
+  "limitations": [
+    "Candidate counts precede predictor range, availability and missingness checks.",
+    "Individual applications only; joint applications excluded provisionally.",
+    "Chronological cohorts are not an as-of historical deployment backtest.",
+    "Loan identifiers do not establish unique borrowers.",
+    "Source licence, data dictionary and snapshot date require verification."
+  ]
+}

@@ -1,51 +1,45 @@
 # Development roadmap and handoff
 
-Updated: 2026-11-19.
+Updated: 2026-11-21.
 
 ## Completed
 
-- Located the existing private project repository and reviewed its initial README and ignore file.
-- Established repository-based development instructions, methodology requirements, decision log, and roadmap.
+- Reconciled the polished proposal and inspected the earlier integrated code package.
+- Preserved two original exploratory scripts in `archive/preliminary/`, with their methodological differences documented. Loan-level predictions were not imported.
+- Implemented an installable Python package and CLI for streaming CSV/gzip audit, SHA-256 provenance, all-column missingness, disk-backed duplicate-ID checking, ordered sample exclusions and fixed chronological partition counts.
+- Implemented synthetic tests for split boundaries, duplicates, unresolved labels, source summary rows, compressed/uncompressed equivalence, malformed schema and source/output overwrite protection.
+- Added GitHub Actions checks for Python 3.10 and 3.12; remote execution status must be checked separately.
 
-## Current implementation status
+## Current status
 
-The repository is at the documentation foundation stage. No project models or application have been implemented or run in this repository. Existing project packages and proposal documents have not yet been imported or reconciled.
+Data foundation implemented. See `reports/full_file_audit_2026_11_21.json` for the complete scan and `reports/DATA_AUDIT.md` for interpretation. Source records and original datasets are kept outside Git.
 
-## Milestones
+No final-study models have been trained. Earlier package models used a different sample and features. Do not reuse those metrics as final-study results. No final optimisation engine or interface has been implemented. Forecasting remains disabled.
 
-| Order | Work | Evidence needed before completion |
-| --- | --- | --- |
-| 1 | Reconcile existing assets | Inspect latest proposal, supervisor comments, and existing code package; document what is reused and any conflicts |
-| 2 | Audit complete dataset | File checksum, schema, record counts, date coverage, status distribution, missingness, duplicate checks, and provenance |
-| 3 | Define modelling cohort | Written label map, eligible records, outcome-maturity limitations, feature availability rules, and reproducible split manifest |
-| 4 | Implement baseline pipeline | Reproducible preprocessing, Logistic Regression and Decision Tree, meaningful leakage and split checks |
-| 5 | Compare ensemble models | Random Forest and XGBoost with consistent evaluation, probability calibration, and documented selection |
-| 6 | Implement portfolio optimisation | Explicit objective, units, budget and risk constraints; feasibility checks and baseline comparison |
-| 7 | Decide forecasting eligibility | Written historical-validity audit; forecasting evaluation only if audit passes |
-| 8 | Build integrated prototype | Validated inputs, risk estimates, allocation outputs, explanations, and reproducible demo |
-| 9 | Align academic outputs | Chapters, figures, results, references, and presentation consistent with actual experiments |
+## Checks performed this session
+
+- `PYTHONPATH=src python -m unittest discover -s tests -v`: five tests passed on Python 3.12.
+- `python -m compileall -q src tests`: passed.
+- Editable installation and `credit-risk --help`: passed.
+- Final audit exited 0; verified complete row count, proposal candidate counts, zero structural blockers and matching auditor source hash.
+- Full-source audit executed against the 392,582,231-byte original compressed dataset. The first pass flagged an undated section heading; inspection identified the exact non-loan heading, which was added to the tested exclusion rule before the final rerun.
+- Report includes the source SHA-256 and auditor source-code SHA-256. Exact counts and scan status are in the report.
 
 ## Next concrete task
 
-Inspect the existing integrated project package and latest proposal before writing a replacement pipeline. Then audit the full accepted_2007_to_2018Q4.csv.gz dataset using chunked processing where necessary.
+Build and test the approved-feature transformation and modelling-cohort export. Validate field availability and essential ranges; derive FICO midpoint and credit-history age; exclude outcome and post-origination fields from predictors. Keep source record references private. Fit imputers and encoders only on development data.
 
-## Existing assets to reconcile
+Then implement Logistic Regression and Decision Tree baselines, followed by Random Forest and XGBoost, using the declared separate calibration and validation cohorts. Establish a reproducible environment for these dependencies. Do not tune against final-test outcomes.
 
-- accepted_2007_to_2018Q4.csv.gz
-- lendingclub_integrated_project_package.zip
-- Ebenezer_Kwakye_Integrated_Credit_Risk_Proposal.docx
-- Supervisor and optimisation lecturer feedback
+## Remaining milestones
 
-These filenames are discovery pointers, not assertions that their contents have been inspected or incorporated.
+1. Predictor validation, cohort export and reproducible preprocessing.
+2. Four-model training, calibration, validation-based selection and final evaluation.
+3. Binary full-loan optimisation with constraint tests and benchmark comparisons.
+4. Historical observability decision for time series; descriptive-only route if unsupported.
+5. Integrated batch workflow, traceable reports and usability review.
+6. Align academic chapters and presentation with actual results and verified references.
 
-## Session handoff template
+## Open evidence
 
-For each implementation session record:
-- What changed and the relevant commit.
-- Commands/checks actually run and their outcomes.
-- Dataset fingerprint and run identifier for experiments.
-- Unresolved issues and next action.
-
-## Validation for this foundation update
-
-Reviewed the existing repository files and branch head before preparing the update. Documentation only; no model or application tests apply. Verify the committed file tree after publishing.
+Original data dictionary, licence and snapshot date; maturity of outcome labels at historical cutoffs; final Individual-only application rule; field-level availability; historical forecasting eligibility. The Word proposal was not edited during this session.

@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local research data and model artifacts
+*.csv
+*.csv.gz
+*.parquet
+*.joblib
+*.pkl
+*.pickle
+*.sqlite
+artifacts/

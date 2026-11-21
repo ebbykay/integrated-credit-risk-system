@@ -28,3 +28,11 @@ These points reflect the current project direction; inspect the latest proposal 
 - Interface and deployment requirements.
 
 Resolve these with evidence and record rationale, consequences, and relevant commits here.
+
+## 2026-11-21: Implement the data foundation against the polished proposal
+
+The proposal's provisional 36-month, 2012–2015 cohort and four chronological partitions supersede the earlier unspecified dates. The first implementation limits applications to Individual, reports all exclusions and labels counts as preceding predictor validation. Duplicate loan IDs block downstream readiness rather than silently permitting training.
+
+Binary full-loan selection supersedes the earlier open choice of partial allocation. The first product is a local batch pipeline. See PROPOSAL_RECONCILIATION.md for financial assumptions and unresolved forecasting issues. Forecasting stays disabled and model readiness stays false until their respective evidence checks are completed.
+
+Earlier package scripts are archived unchanged and separated from active code. Their previously reported results are not promoted into final-study results.

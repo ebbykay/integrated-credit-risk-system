@@ -6,7 +6,7 @@ Research prototype by Ebenezer Kwakye. This repository is the working home for p
 
 ## Current status
 
-Development foundation established. No data audit, trained models, validated performance results, optimisation implementation, or working application is included yet. Time-series forecasting remains conditional on evidence of historically valid data.
+A streaming data-audit command and synthetic tests are implemented. No final-study trained models, validated model-performance results, optimisation implementation, or user interface are included yet. Time-series forecasting remains conditional on evidence of historically valid data.
 
 ## Intended workflow
 
@@ -39,4 +39,21 @@ LendingClub is international research data. Results must not be presented as val
 | docs/ | Requirements, methodology, decisions, progress, and research sources |
 | data/ | Data instructions and manifests; large datasets stored externally |
 
-These implementation directories will be added with working components. Installation and execution commands will be documented when runnable code is available.
+The source and test directories now contain the data-audit component. Other implementation directories will be added with their working components.
+
+## Runnable data audit (2026-11-21)
+
+Python 3.10 or newer is required. The audit uses the standard library and needs no third-party packages. From the repository root:
+
+```bash
+PYTHONPATH=src python -m credit_risk audit /path/to/accepted_2007_to_2018Q4.csv.gz --output reports/my_audit.json
+PYTHONPATH=src python -m unittest discover -s tests -v
+```
+
+Alternatively, install with `python -m pip install -e .`, then use `credit-risk audit INPUT --output OUTPUT` (also works on Windows without PYTHONPATH).
+
+The command reads every record, computes a SHA-256 fingerprint, checks identifiers using a temporary disk database, counts all-column missingness and reports ordered exclusions and chronological cohort counts. CSV and gzip CSV are supported; the source must have its header on the first row. Blank lines are skipped. Empty/whitespace cells count as missing; other sentinel strings are not silently recoded. Reports never contain source loan IDs. Recognised all-empty-tail funding totals and the exact source section heading are counted under summary_rows; unknown undated records remain quality blockers.
+
+Output files must be new, and the source cannot be overwritten. Exit status 0 means the scan completed without listed structural blockers; 2 means the report was written but quality blockers remain; 1 indicates failure. **A successful audit is not approval to train:** predictor validity and historical maturity checks remain outstanding. Keep the source unchanged during a run. Runtime and temporary disk use grow with input size; the original file is not loaded into memory.
+
+Read [proposal reconciliation](docs/PROPOSAL_RECONCILIATION.md) before implementing later stages. Archived experiments are under `archive/preliminary/`; they are excluded from the active package.
