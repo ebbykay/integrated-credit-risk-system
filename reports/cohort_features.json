@@ -1,0 +1,43 @@
+{
+  "source_sha256": "55c16f75120f897683f02e7aabcf080d0e4a20c4832feb1d592cfa941bd62a2d",
+  "partitions": {
+    "test": {
+      "Fully Paid": 240698,
+      "Charged Off": 42089
+    },
+    "validation": {
+      "Charged Off": 12800,
+      "Fully Paid": 77815
+    },
+    "calibration": {
+      "Fully Paid": 62440,
+      "Charged Off": 9515
+    },
+    "development": {
+      "Fully Paid": 125611,
+      "Charged Off": 18281
+    }
+  },
+  "missing_or_invalid_counts": {
+    "emp_length": 35289,
+    "revol_util": 300
+  },
+  "features": [
+    "loan_amnt",
+    "annual_inc",
+    "dti",
+    "delinq_2yrs",
+    "inq_last_6mths",
+    "pub_rec",
+    "pub_rec_bankruptcies",
+    "open_acc",
+    "total_acc",
+    "revol_bal",
+    "revol_util",
+    "purpose",
+    "emp_length",
+    "home_ownership",
+    "fico_midpoint",
+    "credit_age_months"
+  ]
+}

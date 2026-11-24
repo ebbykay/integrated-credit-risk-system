@@ -43,3 +43,7 @@ Then implement Logistic Regression and Decision Tree baselines, followed by Rand
 ## Open evidence
 
 Original data dictionary, licence and snapshot date; maturity of outcome labels at historical cutoffs; final Individual-only application rule; field-level availability; historical forecasting eligibility. The Word proposal was not edited during this session.
+
+## 2026-11-24 implementation update
+
+The private cohort export ran on the fingerprinted full source. All four partition counts matched the earlier audit. The aggregate export report includes missing or invalid feature counts. Six unit tests passed on Python 3.12. The baseline command fits two classifiers and evaluates calibration on the declared chronological cohorts. See reports/baseline_validation.json for the validation run. Next compare both baselines with Random Forest and XGBoost, tune on time-ordered development folds, and select calibration and thresholds on validation. Keep the 2015 outcomes reserved for the final evaluation.

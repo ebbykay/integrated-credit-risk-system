@@ -36,3 +36,7 @@ The proposal's provisional 36-month, 2012–2015 cohort and four chronological p
 Binary full-loan selection supersedes the earlier open choice of partial allocation. The first product is a local batch pipeline. See PROPOSAL_RECONCILIATION.md for financial assumptions and unresolved forecasting issues. Forecasting stays disabled and model readiness stays false until their respective evidence checks are completed.
 
 Earlier package scripts are archived unchanged and separated from active code. Their previously reported results are not promoted into final-study results.
+
+## 2026-11-24 research baselines
+
+Use the 16 candidate predictors listed in reports/cohort_features.json. Derive credit age in months and average the two origination FICO bounds. Preserve all eligible rows and impute missing numeric values from the development median. Use a fixed shallow tree and regularised logistic regression for the first validation run. Defer classifier tuning, threshold selection and final testing to the four-model comparison. Calibration method selection remains open.

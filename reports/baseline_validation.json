@@ -1,0 +1,37 @@
+{
+  "cohort_sha256": "2eea7541619ef44afbdfef8ec2c7c68fd6afacbd352470f2d65de34be7e99811",
+  "python": "3.12.14",
+  "sklearn": "1.8.0",
+  "pandas": "2.2.3",
+  "numpy": "2.3.5",
+  "n_development": 143892,
+  "n_calibration": 71955,
+  "n_validation": 90615,
+  "validation_positive_rate": 0.141256966285935,
+  "validation": {
+    "logistic_regression": {
+      "raw": {
+        "roc_auc": 0.653164642300649,
+        "average_precision": 0.22320419657820834,
+        "brier": 0.11719645297609312
+      },
+      "sigmoid": {
+        "roc_auc": 0.653164642802641,
+        "average_precision": 0.2232041965782084,
+        "brier": 0.11716652285327417
+      }
+    },
+    "decision_tree": {
+      "raw": {
+        "roc_auc": 0.6262974613265437,
+        "average_precision": 0.19805274170225373,
+        "brier": 0.11855951281758584
+      },
+      "sigmoid": {
+        "roc_auc": 0.6262974613265437,
+        "average_precision": 0.19805274170225373,
+        "brier": 0.1184968257600475
+      }
+    }
+  }
+}

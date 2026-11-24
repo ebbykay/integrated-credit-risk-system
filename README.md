@@ -57,3 +57,17 @@ The command reads every record, computes a SHA-256 fingerprint, checks identifie
 Output files must be new, and the source cannot be overwritten. Exit status 0 means the scan completed without listed structural blockers; 2 means the report was written but quality blockers remain; 1 indicates failure. **A successful audit is not approval to train:** predictor validity and historical maturity checks remain outstanding. Keep the source unchanged during a run. Runtime and temporary disk use grow with input size; the original file is not loaded into memory.
 
 Read [proposal reconciliation](docs/PROPOSAL_RECONCILIATION.md) before implementing later stages. Archived experiments are under `archive/preliminary/`; they are excluded from the active package.
+
+## Prepare and evaluate the research cohort
+
+Supply the original gzip file locally. A fresh GitHub clone needs a separate copy. The exporter checks the file's SHA-256 against the committed audit and writes a private compressed table with restricted permissions. The table contains sensitive loan-level research data and belongs under the ignored data/processed directory.
+
+```bash
+PYTHONPATH=src python -m credit_risk.cohort /path/to/accepted_2007_to_2018Q4.csv.gz data/processed/modelling.csv.gz reports/full_file_audit_2026_11_21.json
+python -m pip install -e '.[models]'
+PYTHONPATH=src python -m credit_risk.baselines data/processed/modelling.csv.gz
+```
+
+The feature table contains 16 candidate predictors from the proposal. Missing, negative or nonfinite numeric inputs are recorded as missing. Invalid FICO ranges and future credit-history start dates are also recorded as missing. Revolving utilisation above 100% is retained because balances can exceed credit limits. The exporter keeps the natural class distribution. Outcome, partition and issue month are metadata and are excluded from the predictor list. FICO and credit-history age use origination as the reference point. Field availability for live lending still requires verification.
+
+The fixed baseline experiment fits preprocessing and models on development loans, fits sigmoid calibration on the calibration period and reports raw and calibrated metrics on validation loans. The final test cohort is reserved for evaluation after model selection.

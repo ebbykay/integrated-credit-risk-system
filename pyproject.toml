@@ -10,6 +10,7 @@ requires-python = ">=3.10"
 dependencies = []
 
 [project.optional-dependencies]
+models = ["numpy>=1.26,<3", "pandas>=2.2,<3", "scikit-learn>=1.5,<1.9"]
 dev = ["pytest>=8,<9"]
 
 [project.scripts]
