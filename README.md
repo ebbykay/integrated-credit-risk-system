@@ -81,3 +81,13 @@ PYTHONPATH=src python -m credit_risk.comparison data/processed/modelling.csv.gz 
 ```
 
 Use a fresh output directory for each run. The command saves the selected pipeline, calibrator and validation threshold locally and writes aggregate metrics to comparison.json. The experiment compares two settings per classifier over two expanding development folds. Mean fold Brier score determines the setting. Validation Brier score determines the calibration method and winning classifier, with validation F1 determining the reporting threshold. The final portfolio optimiser should use the calibrated probabilities directly. Confusion matrices use actual classes as rows and predicted classes as columns in the order Fully Paid, Charged Off.
+
+## Monthly portfolio experiment
+
+Use the comparison environment with SciPy 1.9 or newer and the trusted locally trained model. Run from the repository root:
+
+```bash
+PYTHONPATH=src python -m credit_risk.portfolio data/raw/accepted_2007_to_2018Q4.csv.gz artifacts/comparison-v1/selected.joblib reports/full_file_audit_2026_11_21.json > artifacts/monthly_portfolios.json
+```
+
+Each 2015 month supplies up to 1,000 randomly sampled eligible loans. For each candidate, the model scores the original feature list and the solver separately uses principal and contractual instalment. Each run reports capital used, expected loss, hypothetical expected net value, observed charge-off share among selected loans, solver status and gap. Compare the optimiser with lowest-risk and highest-expected-value rankings and the mean of 100 random orderings under the same constraints. All benchmarks skip negative-value loans. The nine scenarios vary one budget, loss or cost assumption at a time. A positive solver gap gives a feasible incumbent with a stated bound on optimality.
