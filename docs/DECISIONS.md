@@ -40,3 +40,7 @@ Earlier package scripts are archived unchanged and separated from active code. T
 ## 2026-11-24 research baselines
 
 Use the 16 candidate predictors listed in reports/cohort_features.json. Derive credit age in months and average the two origination FICO bounds. Preserve all eligible rows and impute missing numeric values from the development median. Use a fixed shallow tree and regularised logistic regression for the first validation run. Defer classifier tuning, threshold selection and final testing to the four-model comparison. Calibration method selection remains open.
+
+## Four-model comparison protocol
+
+Use Brier score for selection because the allocation model takes charge-off probabilities as inputs. Compare depths 5/8 for Decision Tree, 8/14 for Random Forest and 3/5 for XGBoost, and C values 0.1/1 for Logistic Regression. Fit expanding development folds through December 2012 and June 2013, evaluating on the following six months each time. Choose among unadjusted, sigmoid and isotonic probabilities on validation. Freeze all choices before evaluating 2015. Treat this as a retrospective experiment on resolved US loans.

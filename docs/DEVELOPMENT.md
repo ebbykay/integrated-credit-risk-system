@@ -47,3 +47,7 @@ Original data dictionary, licence and snapshot date; maturity of outcome labels 
 ## 2026-11-24 implementation update
 
 The private cohort export ran on the fingerprinted full source. All four partition counts matched the earlier audit. The aggregate export report includes missing or invalid feature counts. Six unit tests passed on Python 3.12. The baseline command fits two classifiers and evaluates calibration on the declared chronological cohorts. See reports/baseline_validation.json for the validation run. Next compare both baselines with Random Forest and XGBoost, tune on time-ordered development folds, and select calibration and thresholds on validation. Keep the 2015 outcomes reserved for the final evaluation.
+
+## Four-model evaluation completed
+
+Trained all four classifiers, selected XGBoost by validation Brier score and evaluated the locked choices on 282,787 test loans. Aggregate results and version details are in reports/four_model_comparison.json. Six unit tests passed, the F1 threshold check matched exhaustive enumeration on a small example, and the saved local model produced probabilities after reload. Next implement the binary portfolio allocation experiment with independent feasibility checks. Uncertainty estimates and calibration diagnostics remain for the final research report.

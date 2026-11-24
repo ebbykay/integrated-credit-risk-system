@@ -71,3 +71,13 @@ PYTHONPATH=src python -m credit_risk.baselines data/processed/modelling.csv.gz
 The feature table contains 16 candidate predictors from the proposal. Missing, negative or nonfinite numeric inputs are recorded as missing. Invalid FICO ranges and future credit-history start dates are also recorded as missing. Revolving utilisation above 100% is retained because balances can exceed credit limits. The exporter keeps the natural class distribution. Outcome, partition and issue month are metadata and are excluded from the predictor list. FICO and credit-history age use origination as the reference point. Field availability for live lending still requires verification.
 
 The fixed baseline experiment fits preprocessing and models on development loans, fits sigmoid calibration on the calibration period and reports raw and calibrated metrics on validation loans. The final test cohort is reserved for evaluation after model selection.
+
+## Four-model experiment
+
+Install the modelling extra, then install XGBoost (the recorded Linux CPU run used `python -m pip install xgboost-cpu==3.4.1`). From the repository root:
+
+```bash
+PYTHONPATH=src python -m credit_risk.comparison data/processed/modelling.csv.gz artifacts/comparison-v1
+```
+
+Use a fresh output directory for each run. The command saves the selected pipeline, calibrator and validation threshold locally and writes aggregate metrics to comparison.json. The experiment compares two settings per classifier over two expanding development folds. Mean fold Brier score determines the setting. Validation Brier score determines the calibration method and winning classifier, with validation F1 determining the reporting threshold. The final portfolio optimiser should use the calibrated probabilities directly. Confusion matrices use actual classes as rows and predicted classes as columns in the order Fully Paid, Charged Off.
