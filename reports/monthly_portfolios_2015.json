@@ -1,0 +1,3528 @@
+{
+  "source_sha256": "55c16f75120f897683f02e7aabcf080d0e4a20c4832feb1d592cfa941bd62a2d",
+  "model_sha256": "0c95f33fc4f7c6733fac282e7491f022f5a92a7d244bda138e4058eeef7333a3",
+  "scipy_version": "1.17.0",
+  "scenario_overrides": {
+    "base": {},
+    "smaller_budget": {
+      "budget_share": 0.1
+    },
+    "larger_budget": {
+      "budget_share": 0.5
+    },
+    "tighter_loss_limit": {
+      "loss_share": 0.05
+    },
+    "looser_loss_limit": {
+      "loss_share": 0.15
+    },
+    "lower_loss_rate": {
+      "loss_rate": 0.4
+    },
+    "higher_loss_rate": {
+      "loss_rate": 1.0
+    },
+    "zero_cost": {
+      "cost_rate": 0.0
+    },
+    "higher_cost": {
+      "cost_rate": 0.2
+    }
+  },
+  "eligible_counts": {
+    "2015-12": 30123,
+    "2015-11": 25157,
+    "2015-10": 33150,
+    "2015-09": 18765,
+    "2015-08": 23938,
+    "2015-07": 30864,
+    "2015-06": 19064,
+    "2015-05": 21539,
+    "2015-04": 23619,
+    "2015-03": 16914,
+    "2015-02": 16023,
+    "2015-01": 23631
+  },
+  "monthly": {
+    "2015-01": {
+      "base": {
+        "budget": 3276562.5,
+        "loss_limit": 327656.25,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 2.3373672510544758e-05,
+        "portfolio": {
+          "count": 239,
+          "capital": 3276550.0,
+          "expected_loss": 226228.2342894366,
+          "expected_net_value": 189312.86094024486
+        },
+        "lowest_risk": {
+          "count": 240,
+          "capital": 3276450.0,
+          "expected_loss": 172728.26235050103,
+          "expected_net_value": 145991.9962352147
+        },
+        "highest_expected_value": {
+          "count": 186,
+          "capital": 3276400.0,
+          "expected_loss": 226645.05232931284,
+          "expected_net_value": 181972.89993870124
+        },
+        "random_mean": {
+          "count": 257.61,
+          "capital": 3276126.0,
+          "expected_loss": 235785.0939244447,
+          "expected_net_value": 129790.39941360436
+        },
+        "observed_charge_off_share_selected": 0.16317991631799164
+      },
+      "smaller_budget": {
+        "budget": 1310625.0,
+        "loss_limit": 131062.5,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 6.544845938595893e-05,
+        "portfolio": {
+          "count": 90,
+          "capital": 1310625.0,
+          "expected_loss": 80861.51523237773,
+          "expected_net_value": 110101.69453803031
+        },
+        "lowest_risk": {
+          "count": 94,
+          "capital": 1310125.0,
+          "expected_loss": 49168.81930006092,
+          "expected_net_value": 64171.07266217141
+        },
+        "highest_expected_value": {
+          "count": 53,
+          "capital": 1310575.0,
+          "expected_loss": 80726.85850097748,
+          "expected_net_value": 97640.50029693086
+        },
+        "random_mean": {
+          "count": 104.48,
+          "capital": 1310207.25,
+          "expected_loss": 94142.07357802437,
+          "expected_net_value": 51451.837216831955
+        },
+        "observed_charge_off_share_selected": 0.15555555555555556
+      },
+      "larger_budget": {
+        "budget": 6553125.0,
+        "loss_limit": 655312.5,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 424,
+          "capital": 5447025.0,
+          "expected_loss": 392825.118423698,
+          "expected_net_value": 216540.64325137733
+        },
+        "lowest_risk": {
+          "count": 424,
+          "capital": 5447025.0,
+          "expected_loss": 392825.118423698,
+          "expected_net_value": 216540.64325137733
+        },
+        "highest_expected_value": {
+          "count": 424,
+          "capital": 5447025.0,
+          "expected_loss": 392825.118423698,
+          "expected_net_value": 216540.64325137733
+        },
+        "random_mean": {
+          "count": 424.0,
+          "capital": 5447025.0,
+          "expected_loss": 392825.1184236981,
+          "expected_net_value": 216540.64325137733
+        },
+        "observed_charge_off_share_selected": 0.1580188679245283
+      },
+      "tighter_loss_limit": {
+        "budget": 3276562.5,
+        "loss_limit": 163828.125,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 5.797901029197879e-05,
+        "portfolio": {
+          "count": 202,
+          "capital": 2756650.0,
+          "expected_loss": 163808.52494410888,
+          "expected_net_value": 168422.54999892678
+        },
+        "lowest_risk": {
+          "count": 227,
+          "capital": 3158700.0,
+          "expected_loss": 163783.73560271668,
+          "expected_net_value": 142449.76631959763
+        },
+        "highest_expected_value": {
+          "count": 126,
+          "capital": 2454850.0,
+          "expected_loss": 163801.63116674987,
+          "expected_net_value": 155587.66077127942
+        },
+        "random_mean": {
+          "count": 180.18,
+          "capital": 2285310.75,
+          "expected_loss": 163806.4335534088,
+          "expected_net_value": 90583.1866054393
+        },
+        "observed_charge_off_share_selected": 0.14356435643564355
+      },
+      "looser_loss_limit": {
+        "budget": 3276562.5,
+        "loss_limit": 491484.375,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 2.3373672510544758e-05,
+        "portfolio": {
+          "count": 239,
+          "capital": 3276550.0,
+          "expected_loss": 226228.2342894366,
+          "expected_net_value": 189312.86094024486
+        },
+        "lowest_risk": {
+          "count": 240,
+          "capital": 3276450.0,
+          "expected_loss": 172728.26235050103,
+          "expected_net_value": 145991.9962352147
+        },
+        "highest_expected_value": {
+          "count": 186,
+          "capital": 3276400.0,
+          "expected_loss": 226645.05232931284,
+          "expected_net_value": 181972.89993870124
+        },
+        "random_mean": {
+          "count": 257.61,
+          "capital": 3276126.0,
+          "expected_loss": 235785.0939244447,
+          "expected_net_value": 129790.39941360436
+        },
+        "observed_charge_off_share_selected": 0.16317991631799164
+      },
+      "lower_loss_rate": {
+        "budget": 3276562.5,
+        "loss_limit": 327656.25,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 2.1632801332016776e-05,
+        "portfolio": {
+          "count": 249,
+          "capital": 3276425.0,
+          "expected_loss": 165851.7111205261,
+          "expected_net_value": 267737.4399208482
+        },
+        "lowest_risk": {
+          "count": 226,
+          "capital": 3275675.0,
+          "expected_loss": 100663.71278596533,
+          "expected_net_value": 160327.40414987624
+        },
+        "highest_expected_value": {
+          "count": 163,
+          "capital": 3276150.0,
+          "expected_loss": 163454.77063744765,
+          "expected_net_value": 247740.19994745863
+        },
+        "random_mean": {
+          "count": 257.48,
+          "capital": 3276117.75,
+          "expected_loss": 171759.03563284624,
+          "expected_net_value": 154467.10742101626
+        },
+        "observed_charge_off_share_selected": 0.17269076305220885
+      },
+      "higher_loss_rate": {
+        "budget": 3276562.5,
+        "loss_limit": 327656.25,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 138,
+          "capital": 1947675.0,
+          "expected_loss": 177856.13300034986,
+          "expected_net_value": 66399.95541352573
+        },
+        "lowest_risk": {
+          "count": 138,
+          "capital": 1947675.0,
+          "expected_loss": 177856.13300034986,
+          "expected_net_value": 66399.95541352573
+        },
+        "highest_expected_value": {
+          "count": 138,
+          "capital": 1947675.0,
+          "expected_loss": 177856.13300034986,
+          "expected_net_value": 66399.95541352573
+        },
+        "random_mean": {
+          "count": 138.0,
+          "capital": 1947675.0,
+          "expected_loss": 177856.13300034992,
+          "expected_net_value": 66399.95541352573
+        },
+        "observed_charge_off_share_selected": 0.12318840579710146
+      },
+      "zero_cost": {
+        "budget": 3276562.5,
+        "loss_limit": 327656.25,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 1.5015485994808158e-05,
+        "portfolio": {
+          "count": 239,
+          "capital": 3276525.0,
+          "expected_loss": 216249.36337740583,
+          "expected_net_value": 480006.38469888095
+        },
+        "lowest_risk": {
+          "count": 204,
+          "capital": 3276250.0,
+          "expected_loss": 105672.54330585629,
+          "expected_net_value": 319492.3324065067
+        },
+        "highest_expected_value": {
+          "count": 129,
+          "capital": 3276300.0,
+          "expected_loss": 202620.86873894132,
+          "expected_net_value": 418198.6730038399
+        },
+        "random_mean": {
+          "count": 250.05,
+          "capital": 3276155.75,
+          "expected_loss": 236963.22967759945,
+          "expected_net_value": 288544.1252103526
+        },
+        "observed_charge_off_share_selected": 0.15481171548117154
+      },
+      "higher_cost": {
+        "budget": 3276562.5,
+        "loss_limit": 327656.25,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 30,
+          "capital": 405150.0,
+          "expected_loss": 24930.082432404386,
+          "expected_net_value": 9933.342728229632
+        },
+        "lowest_risk": {
+          "count": 30,
+          "capital": 405150.0,
+          "expected_loss": 24930.082432404386,
+          "expected_net_value": 9933.342728229632
+        },
+        "highest_expected_value": {
+          "count": 30,
+          "capital": 405150.0,
+          "expected_loss": 24930.082432404386,
+          "expected_net_value": 9933.342728229632
+        },
+        "random_mean": {
+          "count": 30.0,
+          "capital": 405150.0,
+          "expected_loss": 24930.08243240438,
+          "expected_net_value": 9933.34272822963
+        },
+        "observed_charge_off_share_selected": 0.3
+      }
+    },
+    "2015-02": {
+      "base": {
+        "budget": 3337112.5,
+        "loss_limit": 333711.25,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 4.063608845431645e-05,
+        "portfolio": {
+          "count": 241,
+          "capital": 3336725.0,
+          "expected_loss": 248075.0652007722,
+          "expected_net_value": 195198.43174955755
+        },
+        "lowest_risk": {
+          "count": 227,
+          "capital": 3336600.0,
+          "expected_loss": 180194.29746625165,
+          "expected_net_value": 143223.49000459036
+        },
+        "highest_expected_value": {
+          "count": 180,
+          "capital": 3336700.0,
+          "expected_loss": 249126.67556175368,
+          "expected_net_value": 187188.41596172232
+        },
+        "random_mean": {
+          "count": 245.33,
+          "capital": 3336533.75,
+          "expected_loss": 246924.53193416243,
+          "expected_net_value": 134948.56290464598
+        },
+        "observed_charge_off_share_selected": 0.22406639004149378
+      },
+      "smaller_budget": {
+        "budget": 1334845.0,
+        "loss_limit": 133484.5,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 2.2293207842724166e-05,
+        "portfolio": {
+          "count": 91,
+          "capital": 1334775.0,
+          "expected_loss": 89796.43601457134,
+          "expected_net_value": 119594.99445207848
+        },
+        "lowest_risk": {
+          "count": 91,
+          "capital": 1333875.0,
+          "expected_loss": 50844.58576420578,
+          "expected_net_value": 60559.65901371882
+        },
+        "highest_expected_value": {
+          "count": 51,
+          "capital": 1334800.0,
+          "expected_loss": 93147.24641518714,
+          "expected_net_value": 107543.35840301958
+        },
+        "random_mean": {
+          "count": 98.76,
+          "capital": 1334418.5,
+          "expected_loss": 98763.48863542182,
+          "expected_net_value": 53798.16566418994
+        },
+        "observed_charge_off_share_selected": 0.23076923076923078
+      },
+      "larger_budget": {
+        "budget": 6674225.0,
+        "loss_limit": 667422.5,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 399,
+          "capital": 5450900.0,
+          "expected_loss": 402992.7452174023,
+          "expected_net_value": 221552.67014834337
+        },
+        "lowest_risk": {
+          "count": 399,
+          "capital": 5450900.0,
+          "expected_loss": 402992.7452174023,
+          "expected_net_value": 221552.67014834337
+        },
+        "highest_expected_value": {
+          "count": 399,
+          "capital": 5450900.0,
+          "expected_loss": 402992.7452174023,
+          "expected_net_value": 221552.67014834337
+        },
+        "random_mean": {
+          "count": 399.0,
+          "capital": 5450900.0,
+          "expected_loss": 402992.7452174025,
+          "expected_net_value": 221552.67014834334
+        },
+        "observed_charge_off_share_selected": 0.17794486215538846
+      },
+      "tighter_loss_limit": {
+        "budget": 3337112.5,
+        "loss_limit": 166855.625,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 4.165516237858879e-05,
+        "portfolio": {
+          "count": 196,
+          "capital": 2728500.0,
+          "expected_loss": 166854.3593176316,
+          "expected_net_value": 172096.56475323468
+        },
+        "lowest_risk": {
+          "count": 221,
+          "capital": 3162600.0,
+          "expected_loss": 166837.7120432782,
+          "expected_net_value": 134029.9123047578
+        },
+        "highest_expected_value": {
+          "count": 95,
+          "capital": 2192000.0,
+          "expected_loss": 166848.02181652447,
+          "expected_net_value": 145723.3933059952
+        },
+        "random_mean": {
+          "count": 166.65,
+          "capital": 2255651.75,
+          "expected_loss": 166824.75861747563,
+          "expected_net_value": 91530.81422840671
+        },
+        "observed_charge_off_share_selected": 0.2193877551020408
+      },
+      "looser_loss_limit": {
+        "budget": 3337112.5,
+        "loss_limit": 500566.875,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 4.063608845431645e-05,
+        "portfolio": {
+          "count": 241,
+          "capital": 3336725.0,
+          "expected_loss": 248075.0652007722,
+          "expected_net_value": 195198.43174955755
+        },
+        "lowest_risk": {
+          "count": 227,
+          "capital": 3336600.0,
+          "expected_loss": 180194.29746625165,
+          "expected_net_value": 143223.49000459036
+        },
+        "highest_expected_value": {
+          "count": 180,
+          "capital": 3336700.0,
+          "expected_loss": 249126.67556175368,
+          "expected_net_value": 187188.41596172232
+        },
+        "random_mean": {
+          "count": 245.33,
+          "capital": 3336533.75,
+          "expected_loss": 246924.53193416243,
+          "expected_net_value": 134948.56290464598
+        },
+        "observed_charge_off_share_selected": 0.22406639004149378
+      },
+      "lower_loss_rate": {
+        "budget": 3337112.5,
+        "loss_limit": 333711.25,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 2.5152283352248358e-05,
+        "portfolio": {
+          "count": 246,
+          "capital": 3337000.0,
+          "expected_loss": 181930.97283606726,
+          "expected_net_value": 282501.63824550074
+        },
+        "lowest_risk": {
+          "count": 230,
+          "capital": 3336250.0,
+          "expected_loss": 109045.78474330291,
+          "expected_net_value": 171390.50121150585
+        },
+        "highest_expected_value": {
+          "count": 151,
+          "capital": 3336900.0,
+          "expected_loss": 178761.4846609991,
+          "expected_net_value": 258177.86586161982
+        },
+        "random_mean": {
+          "count": 256.04,
+          "capital": 3336649.0,
+          "expected_loss": 182707.8667369716,
+          "expected_net_value": 165127.56507722344
+        },
+        "observed_charge_off_share_selected": 0.1910569105691057
+      },
+      "higher_loss_rate": {
+        "budget": 3337112.5,
+        "loss_limit": 333711.25,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 134,
+          "capital": 1978550.0,
+          "expected_loss": 193200.84208825656,
+          "expected_net_value": 68355.65873525494
+        },
+        "lowest_risk": {
+          "count": 134,
+          "capital": 1978550.0,
+          "expected_loss": 193200.84208825656,
+          "expected_net_value": 68355.65873525494
+        },
+        "highest_expected_value": {
+          "count": 134,
+          "capital": 1978550.0,
+          "expected_loss": 193200.84208825656,
+          "expected_net_value": 68355.65873525494
+        },
+        "random_mean": {
+          "count": 134.0,
+          "capital": 1978550.0,
+          "expected_loss": 193200.84208825653,
+          "expected_net_value": 68355.65873525492
+        },
+        "observed_charge_off_share_selected": 0.21641791044776118
+      },
+      "zero_cost": {
+        "budget": 3337112.5,
+        "loss_limit": 333711.25,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 9.101087648830336e-05,
+        "portfolio": {
+          "count": 242,
+          "capital": 3336700.0,
+          "expected_loss": 227466.36267196154,
+          "expected_net_value": 489101.6049547433
+        },
+        "lowest_risk": {
+          "count": 219,
+          "capital": 3336275.0,
+          "expected_loss": 117209.29255301654,
+          "expected_net_value": 311483.1191147659
+        },
+        "highest_expected_value": {
+          "count": 128,
+          "capital": 3336925.0,
+          "expected_loss": 227859.40335302983,
+          "expected_net_value": 438205.6194901313
+        },
+        "random_mean": {
+          "count": 249.64,
+          "capital": 3336672.0,
+          "expected_loss": 249429.69234635073,
+          "expected_net_value": 287614.6733208453
+        },
+        "observed_charge_off_share_selected": 0.2190082644628099
+      },
+      "higher_cost": {
+        "budget": 3337112.5,
+        "loss_limit": 333711.25,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 33,
+          "capital": 482575.0,
+          "expected_loss": 33258.90099550163,
+          "expected_net_value": 13411.550996825992
+        },
+        "lowest_risk": {
+          "count": 33,
+          "capital": 482575.0,
+          "expected_loss": 33258.90099550163,
+          "expected_net_value": 13411.550996825992
+        },
+        "highest_expected_value": {
+          "count": 33,
+          "capital": 482575.0,
+          "expected_loss": 33258.90099550163,
+          "expected_net_value": 13411.550996825992
+        },
+        "random_mean": {
+          "count": 33.0,
+          "capital": 482575.0,
+          "expected_loss": 33258.90099550163,
+          "expected_net_value": 13411.550996825994
+        },
+        "observed_charge_off_share_selected": 0.3333333333333333
+      }
+    },
+    "2015-03": {
+      "base": {
+        "budget": 3203350.0,
+        "loss_limit": 320335.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 1.3225814721429723e-05,
+        "portfolio": {
+          "count": 247,
+          "capital": 3203350.0,
+          "expected_loss": 234776.6612961896,
+          "expected_net_value": 183118.7504556046
+        },
+        "lowest_risk": {
+          "count": 234,
+          "capital": 3202375.0,
+          "expected_loss": 176592.6862404187,
+          "expected_net_value": 134180.76183645945
+        },
+        "highest_expected_value": {
+          "count": 190,
+          "capital": 3203100.0,
+          "expected_loss": 231432.63330944872,
+          "expected_net_value": 176528.50986243627
+        },
+        "random_mean": {
+          "count": 247.97,
+          "capital": 3202913.25,
+          "expected_loss": 232921.8693857974,
+          "expected_net_value": 130143.0953070054
+        },
+        "observed_charge_off_share_selected": 0.17813765182186234
+      },
+      "smaller_budget": {
+        "budget": 1281340.0,
+        "loss_limit": 128134.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 5.321011412891093e-05,
+        "portfolio": {
+          "count": 102,
+          "capital": 1281325.0,
+          "expected_loss": 91185.04709510066,
+          "expected_net_value": 111171.78727623905
+        },
+        "lowest_risk": {
+          "count": 91,
+          "capital": 1281300.0,
+          "expected_loss": 50468.52646272522,
+          "expected_net_value": 51597.645423756694
+        },
+        "highest_expected_value": {
+          "count": 58,
+          "capital": 1281150.0,
+          "expected_loss": 85070.75134465138,
+          "expected_net_value": 98590.36920998152
+        },
+        "random_mean": {
+          "count": 100.75,
+          "capital": 1280951.75,
+          "expected_loss": 93031.09736921807,
+          "expected_net_value": 51917.4226028282
+        },
+        "observed_charge_off_share_selected": 0.20588235294117646
+      },
+      "larger_budget": {
+        "budget": 6406700.0,
+        "loss_limit": 640670.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 383,
+          "capital": 4969500.0,
+          "expected_loss": 361023.9084779937,
+          "expected_net_value": 202816.4385727243
+        },
+        "lowest_risk": {
+          "count": 383,
+          "capital": 4969500.0,
+          "expected_loss": 361023.9084779937,
+          "expected_net_value": 202816.4385727243
+        },
+        "highest_expected_value": {
+          "count": 383,
+          "capital": 4969500.0,
+          "expected_loss": 361023.9084779937,
+          "expected_net_value": 202816.4385727243
+        },
+        "random_mean": {
+          "count": 383.0,
+          "capital": 4969500.0,
+          "expected_loss": 361023.9084779936,
+          "expected_net_value": 202816.43857272426
+        },
+        "observed_charge_off_share_selected": 0.17493472584856398
+      },
+      "tighter_loss_limit": {
+        "budget": 3203350.0,
+        "loss_limit": 160167.5,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 5.759300039729976e-05,
+        "portfolio": {
+          "count": 201,
+          "capital": 2575650.0,
+          "expected_loss": 160164.30563984433,
+          "expected_net_value": 160842.8741139837
+        },
+        "lowest_risk": {
+          "count": 215,
+          "capital": 2992250.0,
+          "expected_loss": 160161.1293093042,
+          "expected_net_value": 126759.24429900569
+        },
+        "highest_expected_value": {
+          "count": 112,
+          "capital": 2263825.0,
+          "expected_loss": 160157.33539771836,
+          "expected_net_value": 140859.3511310195
+        },
+        "random_mean": {
+          "count": 172.33,
+          "capital": 2207886.0,
+          "expected_loss": 160154.25529687674,
+          "expected_net_value": 89950.51920064638
+        },
+        "observed_charge_off_share_selected": 0.16417910447761194
+      },
+      "looser_loss_limit": {
+        "budget": 3203350.0,
+        "loss_limit": 480502.5,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 1.3225814721429723e-05,
+        "portfolio": {
+          "count": 247,
+          "capital": 3203350.0,
+          "expected_loss": 234776.6612961896,
+          "expected_net_value": 183118.7504556046
+        },
+        "lowest_risk": {
+          "count": 234,
+          "capital": 3202375.0,
+          "expected_loss": 176592.6862404187,
+          "expected_net_value": 134180.76183645945
+        },
+        "highest_expected_value": {
+          "count": 190,
+          "capital": 3203100.0,
+          "expected_loss": 231432.63330944872,
+          "expected_net_value": 176528.50986243627
+        },
+        "random_mean": {
+          "count": 247.97,
+          "capital": 3202913.25,
+          "expected_loss": 232921.8693857974,
+          "expected_net_value": 130143.0953070054
+        },
+        "observed_charge_off_share_selected": 0.17813765182186234
+      },
+      "lower_loss_rate": {
+        "budget": 3203350.0,
+        "loss_limit": 320335.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 1.7270058314387287e-05,
+        "portfolio": {
+          "count": 245,
+          "capital": 3203300.0,
+          "expected_loss": 168971.4730186172,
+          "expected_net_value": 263684.23530035885
+        },
+        "lowest_risk": {
+          "count": 223,
+          "capital": 3202875.0,
+          "expected_loss": 103023.33599785477,
+          "expected_net_value": 141297.4465403229
+        },
+        "highest_expected_value": {
+          "count": 168,
+          "capital": 3203100.0,
+          "expected_loss": 161193.93672948412,
+          "expected_net_value": 246143.99984957388
+        },
+        "random_mean": {
+          "count": 257.61,
+          "capital": 3202983.25,
+          "expected_loss": 165794.78201906892,
+          "expected_net_value": 152797.77540192238
+        },
+        "observed_charge_off_share_selected": 0.19591836734693877
+      },
+      "higher_loss_rate": {
+        "budget": 3203350.0,
+        "loss_limit": 320335.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 142,
+          "capital": 1759500.0,
+          "expected_loss": 169215.80307870737,
+          "expected_net_value": 59914.99693067437
+        },
+        "lowest_risk": {
+          "count": 142,
+          "capital": 1759500.0,
+          "expected_loss": 169215.80307870737,
+          "expected_net_value": 59914.99693067437
+        },
+        "highest_expected_value": {
+          "count": 142,
+          "capital": 1759500.0,
+          "expected_loss": 169215.80307870737,
+          "expected_net_value": 59914.99693067437
+        },
+        "random_mean": {
+          "count": 142.0,
+          "capital": 1759500.0,
+          "expected_loss": 169215.80307870734,
+          "expected_net_value": 59914.99693067439
+        },
+        "observed_charge_off_share_selected": 0.176056338028169
+      },
+      "zero_cost": {
+        "budget": 3203350.0,
+        "loss_limit": 320335.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 3.957052579015259e-05,
+        "portfolio": {
+          "count": 246,
+          "capital": 3203325.0,
+          "expected_loss": 218712.0380134514,
+          "expected_net_value": 465862.2411305683
+        },
+        "lowest_risk": {
+          "count": 219,
+          "capital": 3202800.0,
+          "expected_loss": 114242.68792267915,
+          "expected_net_value": 295961.3457747148
+        },
+        "highest_expected_value": {
+          "count": 130,
+          "capital": 3203225.0,
+          "expected_loss": 206649.40392466716,
+          "expected_net_value": 407954.12695836753
+        },
+        "random_mean": {
+          "count": 250.69,
+          "capital": 3202930.5,
+          "expected_loss": 233601.97717155912,
+          "expected_net_value": 272673.81448932097
+        },
+        "observed_charge_off_share_selected": 0.17886178861788618
+      },
+      "higher_cost": {
+        "budget": 3203350.0,
+        "loss_limit": 320335.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 37,
+          "capital": 485700.0,
+          "expected_loss": 34091.34729151451,
+          "expected_net_value": 13626.997286494683
+        },
+        "lowest_risk": {
+          "count": 37,
+          "capital": 485700.0,
+          "expected_loss": 34091.34729151451,
+          "expected_net_value": 13626.997286494683
+        },
+        "highest_expected_value": {
+          "count": 37,
+          "capital": 485700.0,
+          "expected_loss": 34091.34729151451,
+          "expected_net_value": 13626.997286494683
+        },
+        "random_mean": {
+          "count": 37.0,
+          "capital": 485700.0,
+          "expected_loss": 34091.3472915145,
+          "expected_net_value": 13626.997286494674
+        },
+        "observed_charge_off_share_selected": 0.2972972972972973
+      }
+    },
+    "2015-04": {
+      "base": {
+        "budget": 3148131.25,
+        "loss_limit": 314813.125,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 7.438157399196846e-05,
+        "portfolio": {
+          "count": 246,
+          "capital": 3147950.0,
+          "expected_loss": 230082.5144298017,
+          "expected_net_value": 187040.21859583666
+        },
+        "lowest_risk": {
+          "count": 242,
+          "capital": 3148100.0,
+          "expected_loss": 175333.8289875252,
+          "expected_net_value": 129174.49223303839
+        },
+        "highest_expected_value": {
+          "count": 189,
+          "capital": 3148125.0,
+          "expected_loss": 227944.06526101762,
+          "expected_net_value": 179254.38055108843
+        },
+        "random_mean": {
+          "count": 252.9,
+          "capital": 3147712.25,
+          "expected_loss": 229982.23475071267,
+          "expected_net_value": 128453.30999709897
+        },
+        "observed_charge_off_share_selected": 0.14634146341463414
+      },
+      "smaller_budget": {
+        "budget": 1259252.5,
+        "loss_limit": 125925.25,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 8.359488677187707e-05,
+        "portfolio": {
+          "count": 89,
+          "capital": 1259250.0,
+          "expected_loss": 91822.45043751695,
+          "expected_net_value": 111516.97565493238
+        },
+        "lowest_risk": {
+          "count": 96,
+          "capital": 1258575.0,
+          "expected_loss": 50668.08072254884,
+          "expected_net_value": 45603.72669946673
+        },
+        "highest_expected_value": {
+          "count": 51,
+          "capital": 1259200.0,
+          "expected_loss": 94318.16745113692,
+          "expected_net_value": 101808.14568816168
+        },
+        "random_mean": {
+          "count": 101.84,
+          "capital": 1258836.75,
+          "expected_loss": 91925.61346631449,
+          "expected_net_value": 51084.114594257735
+        },
+        "observed_charge_off_share_selected": 0.1348314606741573
+      },
+      "larger_budget": {
+        "budget": 6296262.5,
+        "loss_limit": 629626.25,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 404,
+          "capital": 5085025.0,
+          "expected_loss": 372964.1775231806,
+          "expected_net_value": 207726.48107646423
+        },
+        "lowest_risk": {
+          "count": 404,
+          "capital": 5085025.0,
+          "expected_loss": 372964.1775231806,
+          "expected_net_value": 207726.48107646423
+        },
+        "highest_expected_value": {
+          "count": 404,
+          "capital": 5085025.0,
+          "expected_loss": 372964.1775231806,
+          "expected_net_value": 207726.48107646423
+        },
+        "random_mean": {
+          "count": 404.0,
+          "capital": 5085025.0,
+          "expected_loss": 372964.17752318067,
+          "expected_net_value": 207726.48107646423
+        },
+        "observed_charge_off_share_selected": 0.15346534653465346
+      },
+      "tighter_loss_limit": {
+        "budget": 3148131.25,
+        "loss_limit": 157406.5625,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 6.469530048331925e-05,
+        "portfolio": {
+          "count": 184,
+          "capital": 2382325.0,
+          "expected_loss": 157392.50927345827,
+          "expected_net_value": 158999.13548996486
+        },
+        "lowest_risk": {
+          "count": 223,
+          "capital": 2916925.0,
+          "expected_loss": 157337.30304195336,
+          "expected_net_value": 116275.86268028046
+        },
+        "highest_expected_value": {
+          "count": 107,
+          "capital": 2150350.0,
+          "expected_loss": 157404.28333471084,
+          "expected_net_value": 144482.17900092562
+        },
+        "random_mean": {
+          "count": 174.56,
+          "capital": 2161882.0,
+          "expected_loss": 157378.09952349248,
+          "expected_net_value": 88096.20698850411
+        },
+        "observed_charge_off_share_selected": 0.125
+      },
+      "looser_loss_limit": {
+        "budget": 3148131.25,
+        "loss_limit": 472219.6875,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 7.438157399196846e-05,
+        "portfolio": {
+          "count": 246,
+          "capital": 3147950.0,
+          "expected_loss": 230082.5144298017,
+          "expected_net_value": 187040.21859583666
+        },
+        "lowest_risk": {
+          "count": 242,
+          "capital": 3148100.0,
+          "expected_loss": 175333.8289875252,
+          "expected_net_value": 129174.49223303839
+        },
+        "highest_expected_value": {
+          "count": 189,
+          "capital": 3148125.0,
+          "expected_loss": 227944.06526101762,
+          "expected_net_value": 179254.38055108843
+        },
+        "random_mean": {
+          "count": 252.9,
+          "capital": 3147712.25,
+          "expected_loss": 229982.23475071267,
+          "expected_net_value": 128453.30999709897
+        },
+        "observed_charge_off_share_selected": 0.14634146341463414
+      },
+      "lower_loss_rate": {
+        "budget": 3148131.25,
+        "loss_limit": 314813.125,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 2.409746347467156e-05,
+        "portfolio": {
+          "count": 257,
+          "capital": 3148075.0,
+          "expected_loss": 168546.14503528312,
+          "expected_net_value": 266676.45505917305
+        },
+        "lowest_risk": {
+          "count": 233,
+          "capital": 3147925.0,
+          "expected_loss": 103856.15223724194,
+          "expected_net_value": 138341.02108016534
+        },
+        "highest_expected_value": {
+          "count": 162,
+          "capital": 3147750.0,
+          "expected_loss": 165176.9840321439,
+          "expected_net_value": 246217.43589600205
+        },
+        "random_mean": {
+          "count": 259.13,
+          "capital": 3147751.25,
+          "expected_loss": 168490.5394190667,
+          "expected_net_value": 152819.24808881633
+        },
+        "observed_charge_off_share_selected": 0.1517509727626459
+      },
+      "higher_loss_rate": {
+        "budget": 3148131.25,
+        "loss_limit": 314813.125,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 135,
+          "capital": 1712800.0,
+          "expected_loss": 175681.55023466796,
+          "expected_net_value": 58062.534051322
+        },
+        "lowest_risk": {
+          "count": 135,
+          "capital": 1712800.0,
+          "expected_loss": 175681.55023466796,
+          "expected_net_value": 58062.534051322
+        },
+        "highest_expected_value": {
+          "count": 135,
+          "capital": 1712800.0,
+          "expected_loss": 175681.55023466796,
+          "expected_net_value": 58062.534051322
+        },
+        "random_mean": {
+          "count": 135.0,
+          "capital": 1712800.0,
+          "expected_loss": 175681.55023466796,
+          "expected_net_value": 58062.534051322036
+        },
+        "observed_charge_off_share_selected": 0.0962962962962963
+      },
+      "zero_cost": {
+        "budget": 3148131.25,
+        "loss_limit": 314813.125,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 5.850881468276214e-05,
+        "portfolio": {
+          "count": 246,
+          "capital": 3148125.0,
+          "expected_loss": 223494.8146125931,
+          "expected_net_value": 463969.17072158796
+        },
+        "lowest_risk": {
+          "count": 220,
+          "capital": 3147675.0,
+          "expected_loss": 113982.24446547028,
+          "expected_net_value": 278042.5457534488
+        },
+        "highest_expected_value": {
+          "count": 128,
+          "capital": 3147925.0,
+          "expected_loss": 212144.0646726599,
+          "expected_net_value": 409349.7066469733
+        },
+        "random_mean": {
+          "count": 250.8,
+          "capital": 3147759.25,
+          "expected_loss": 235738.22206834424,
+          "expected_net_value": 270129.8832264039
+        },
+        "observed_charge_off_share_selected": 0.14634146341463414
+      },
+      "higher_cost": {
+        "budget": 3148131.25,
+        "loss_limit": 314813.125,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 33,
+          "capital": 483800.0,
+          "expected_loss": 37250.1287848611,
+          "expected_net_value": 14156.333995430972
+        },
+        "lowest_risk": {
+          "count": 33,
+          "capital": 483800.0,
+          "expected_loss": 37250.1287848611,
+          "expected_net_value": 14156.333995430972
+        },
+        "highest_expected_value": {
+          "count": 33,
+          "capital": 483800.0,
+          "expected_loss": 37250.1287848611,
+          "expected_net_value": 14156.333995430972
+        },
+        "random_mean": {
+          "count": 33.0,
+          "capital": 483800.0,
+          "expected_loss": 37250.1287848611,
+          "expected_net_value": 14156.333995430972
+        },
+        "observed_charge_off_share_selected": 0.18181818181818182
+      }
+    },
+    "2015-05": {
+      "base": {
+        "budget": 3205031.25,
+        "loss_limit": 320503.125,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 6.064116228664286e-05,
+        "portfolio": {
+          "count": 238,
+          "capital": 3204875.0,
+          "expected_loss": 228760.55444889254,
+          "expected_net_value": 189123.5806239856
+        },
+        "lowest_risk": {
+          "count": 227,
+          "capital": 3204900.0,
+          "expected_loss": 169492.62400753662,
+          "expected_net_value": 128836.26616788012
+        },
+        "highest_expected_value": {
+          "count": 176,
+          "capital": 3205025.0,
+          "expected_loss": 224140.970039189,
+          "expected_net_value": 180477.5197634015
+        },
+        "random_mean": {
+          "count": 247.18,
+          "capital": 3204561.75,
+          "expected_loss": 231354.34246467557,
+          "expected_net_value": 129710.06145723727
+        },
+        "observed_charge_off_share_selected": 0.21428571428571427
+      },
+      "smaller_budget": {
+        "budget": 1282012.5,
+        "loss_limit": 128201.25,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 2.7631465730443662e-05,
+        "portfolio": {
+          "count": 93,
+          "capital": 1282000.0,
+          "expected_loss": 94084.95964346896,
+          "expected_net_value": 112875.34715670209
+        },
+        "lowest_risk": {
+          "count": 92,
+          "capital": 1281825.0,
+          "expected_loss": 47335.41857688068,
+          "expected_net_value": 46916.89204530427
+        },
+        "highest_expected_value": {
+          "count": 51,
+          "capital": 1281700.0,
+          "expected_loss": 90807.2053709899,
+          "expected_net_value": 98608.52217030476
+        },
+        "random_mean": {
+          "count": 99.81,
+          "capital": 1281626.25,
+          "expected_loss": 92864.45839784174,
+          "expected_net_value": 51845.218596622304
+        },
+        "observed_charge_off_share_selected": 0.26881720430107525
+      },
+      "larger_budget": {
+        "budget": 6410062.5,
+        "loss_limit": 641006.25,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 414,
+          "capital": 5417650.0,
+          "expected_loss": 390933.53252020606,
+          "expected_net_value": 218399.13730657124
+        },
+        "lowest_risk": {
+          "count": 414,
+          "capital": 5417650.0,
+          "expected_loss": 390933.53252020606,
+          "expected_net_value": 218399.13730657124
+        },
+        "highest_expected_value": {
+          "count": 414,
+          "capital": 5417650.0,
+          "expected_loss": 390933.53252020606,
+          "expected_net_value": 218399.13730657124
+        },
+        "random_mean": {
+          "count": 414.0,
+          "capital": 5417650.0,
+          "expected_loss": 390933.53252020606,
+          "expected_net_value": 218399.13730657124
+        },
+        "observed_charge_off_share_selected": 0.1932367149758454
+      },
+      "tighter_loss_limit": {
+        "budget": 3205031.25,
+        "loss_limit": 160251.5625,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 1.4422188815892641e-05,
+        "portfolio": {
+          "count": 189,
+          "capital": 2587350.0,
+          "expected_loss": 160235.16871401115,
+          "expected_net_value": 164868.85943044603
+        },
+        "lowest_risk": {
+          "count": 218,
+          "capital": 3078950.0,
+          "expected_loss": 160215.255236673,
+          "expected_net_value": 122586.38790855606
+        },
+        "highest_expected_value": {
+          "count": 105,
+          "capital": 2290675.0,
+          "expected_loss": 160223.06777176211,
+          "expected_net_value": 144603.46177441653
+        },
+        "random_mean": {
+          "count": 171.45,
+          "capital": 2220917.0,
+          "expected_loss": 160227.79012574675,
+          "expected_net_value": 89550.4920610601
+        },
+        "observed_charge_off_share_selected": 0.21164021164021163
+      },
+      "looser_loss_limit": {
+        "budget": 3205031.25,
+        "loss_limit": 480754.6875,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 6.064116228664286e-05,
+        "portfolio": {
+          "count": 238,
+          "capital": 3204875.0,
+          "expected_loss": 228760.55444889254,
+          "expected_net_value": 189123.5806239856
+        },
+        "lowest_risk": {
+          "count": 227,
+          "capital": 3204900.0,
+          "expected_loss": 169492.62400753662,
+          "expected_net_value": 128836.26616788012
+        },
+        "highest_expected_value": {
+          "count": 176,
+          "capital": 3205025.0,
+          "expected_loss": 224140.970039189,
+          "expected_net_value": 180477.5197634015
+        },
+        "random_mean": {
+          "count": 247.18,
+          "capital": 3204561.75,
+          "expected_loss": 231354.34246467557,
+          "expected_net_value": 129710.06145723727
+        },
+        "observed_charge_off_share_selected": 0.21428571428571427
+      },
+      "lower_loss_rate": {
+        "budget": 3205031.25,
+        "loss_limit": 320503.125,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 2.440837618895204e-05,
+        "portfolio": {
+          "count": 247,
+          "capital": 3205025.0,
+          "expected_loss": 170815.1570270852,
+          "expected_net_value": 269714.3524113869
+        },
+        "lowest_risk": {
+          "count": 236,
+          "capital": 3204675.0,
+          "expected_loss": 101830.04103770464,
+          "expected_net_value": 147691.89583563886
+        },
+        "highest_expected_value": {
+          "count": 156,
+          "capital": 3204400.0,
+          "expected_loss": 162450.41075871035,
+          "expected_net_value": 248347.88362482737
+        },
+        "random_mean": {
+          "count": 251.91,
+          "capital": 3204647.25,
+          "expected_loss": 168616.93854295477,
+          "expected_net_value": 156211.55244331202
+        },
+        "observed_charge_off_share_selected": 0.242914979757085
+      },
+      "higher_loss_rate": {
+        "budget": 3205031.25,
+        "loss_limit": 320503.125,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 146,
+          "capital": 2035400.0,
+          "expected_loss": 202647.35145398206,
+          "expected_net_value": 60436.31054147538
+        },
+        "lowest_risk": {
+          "count": 146,
+          "capital": 2035400.0,
+          "expected_loss": 202647.35145398206,
+          "expected_net_value": 60436.31054147538
+        },
+        "highest_expected_value": {
+          "count": 146,
+          "capital": 2035400.0,
+          "expected_loss": 202647.35145398206,
+          "expected_net_value": 60436.31054147538
+        },
+        "random_mean": {
+          "count": 146.0,
+          "capital": 2035400.0,
+          "expected_loss": 202647.35145398206,
+          "expected_net_value": 60436.31054147538
+        },
+        "observed_charge_off_share_selected": 0.22602739726027396
+      },
+      "zero_cost": {
+        "budget": 3205031.25,
+        "loss_limit": 320503.125,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 2.0480909678955993e-05,
+        "portfolio": {
+          "count": 232,
+          "capital": 3205000.0,
+          "expected_loss": 217081.7634688735,
+          "expected_net_value": 472260.7944221491
+        },
+        "lowest_risk": {
+          "count": 225,
+          "capital": 3204375.0,
+          "expected_loss": 111121.93829991788,
+          "expected_net_value": 289212.1162389391
+        },
+        "highest_expected_value": {
+          "count": 122,
+          "capital": 3204925.0,
+          "expected_loss": 212430.74004685332,
+          "expected_net_value": 411846.9594225995
+        },
+        "random_mean": {
+          "count": 251.41,
+          "capital": 3204617.0,
+          "expected_loss": 233056.7312249713,
+          "expected_net_value": 282388.3116523858
+        },
+        "observed_charge_off_share_selected": 0.2025862068965517
+      },
+      "higher_cost": {
+        "budget": 3205031.25,
+        "loss_limit": 320503.125,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 38,
+          "capital": 549775.0,
+          "expected_loss": 39942.63691186601,
+          "expected_net_value": 10379.756208955245
+        },
+        "lowest_risk": {
+          "count": 38,
+          "capital": 549775.0,
+          "expected_loss": 39942.63691186601,
+          "expected_net_value": 10379.756208955245
+        },
+        "highest_expected_value": {
+          "count": 38,
+          "capital": 549775.0,
+          "expected_loss": 39942.63691186601,
+          "expected_net_value": 10379.756208955245
+        },
+        "random_mean": {
+          "count": 38.0,
+          "capital": 549775.0,
+          "expected_loss": 39942.63691186601,
+          "expected_net_value": 10379.756208955245
+        },
+        "observed_charge_off_share_selected": 0.3157894736842105
+      }
+    },
+    "2015-06": {
+      "base": {
+        "budget": 3054768.75,
+        "loss_limit": 305476.875,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 242,
+          "capital": 3054725.0,
+          "expected_loss": 216462.25997401215,
+          "expected_net_value": 187279.19855576713
+        },
+        "lowest_risk": {
+          "count": 229,
+          "capital": 3054125.0,
+          "expected_loss": 162257.07886160223,
+          "expected_net_value": 124623.21888543706
+        },
+        "highest_expected_value": {
+          "count": 183,
+          "capital": 3054700.0,
+          "expected_loss": 213387.77399576775,
+          "expected_net_value": 179255.27923592948
+        },
+        "random_mean": {
+          "count": 250.16,
+          "capital": 3054315.75,
+          "expected_loss": 217127.2706527611,
+          "expected_net_value": 129946.83359975893
+        },
+        "observed_charge_off_share_selected": 0.19421487603305784
+      },
+      "smaller_budget": {
+        "budget": 1221907.5,
+        "loss_limit": 122190.75,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 9.769249464011364e-05,
+        "portfolio": {
+          "count": 96,
+          "capital": 1221825.0,
+          "expected_loss": 91113.12985914768,
+          "expected_net_value": 111775.65741973637
+        },
+        "lowest_risk": {
+          "count": 91,
+          "capital": 1221775.0,
+          "expected_loss": 45901.72072451844,
+          "expected_net_value": 46760.698036406546
+        },
+        "highest_expected_value": {
+          "count": 48,
+          "capital": 1221425.0,
+          "expected_loss": 88577.8007267359,
+          "expected_net_value": 98851.96914091204
+        },
+        "random_mean": {
+          "count": 101.81,
+          "capital": 1221465.5,
+          "expected_loss": 86321.27868729511,
+          "expected_net_value": 51823.07516578289
+        },
+        "observed_charge_off_share_selected": 0.2708333333333333
+      },
+      "larger_budget": {
+        "budget": 6109537.5,
+        "loss_limit": 610953.75,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 398,
+          "capital": 4889175.0,
+          "expected_loss": 347341.5483740304,
+          "expected_net_value": 208017.55558789783
+        },
+        "lowest_risk": {
+          "count": 398,
+          "capital": 4889175.0,
+          "expected_loss": 347341.5483740304,
+          "expected_net_value": 208017.55558789783
+        },
+        "highest_expected_value": {
+          "count": 398,
+          "capital": 4889175.0,
+          "expected_loss": 347341.5483740304,
+          "expected_net_value": 208017.55558789783
+        },
+        "random_mean": {
+          "count": 398.0,
+          "capital": 4889175.0,
+          "expected_loss": 347341.5483740302,
+          "expected_net_value": 208017.55558789786
+        },
+        "observed_charge_off_share_selected": 0.18090452261306533
+      },
+      "tighter_loss_limit": {
+        "budget": 3054768.75,
+        "loss_limit": 152738.4375,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 5.0409925835547684e-05,
+        "portfolio": {
+          "count": 185,
+          "capital": 2409450.0,
+          "expected_loss": 152731.08361178444,
+          "expected_net_value": 161924.4924081523
+        },
+        "lowest_risk": {
+          "count": 224,
+          "capital": 2924525.0,
+          "expected_loss": 152727.37588696752,
+          "expected_net_value": 121459.09727524708
+        },
+        "highest_expected_value": {
+          "count": 114,
+          "capital": 2213425.0,
+          "expected_loss": 152697.05675198292,
+          "expected_net_value": 149280.30597933842
+        },
+        "random_mean": {
+          "count": 177.85,
+          "capital": 2156069.25,
+          "expected_loss": 152717.93299010408,
+          "expected_net_value": 92119.90761712844
+        },
+        "observed_charge_off_share_selected": 0.1891891891891892
+      },
+      "looser_loss_limit": {
+        "budget": 3054768.75,
+        "loss_limit": 458215.3125,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 242,
+          "capital": 3054725.0,
+          "expected_loss": 216462.25997401215,
+          "expected_net_value": 187279.19855576713
+        },
+        "lowest_risk": {
+          "count": 229,
+          "capital": 3054125.0,
+          "expected_loss": 162257.07886160223,
+          "expected_net_value": 124623.21888543706
+        },
+        "highest_expected_value": {
+          "count": 183,
+          "capital": 3054700.0,
+          "expected_loss": 213387.77399576775,
+          "expected_net_value": 179255.27923592948
+        },
+        "random_mean": {
+          "count": 250.16,
+          "capital": 3054315.75,
+          "expected_loss": 217127.2706527611,
+          "expected_net_value": 129946.83359975893
+        },
+        "observed_charge_off_share_selected": 0.19421487603305784
+      },
+      "lower_loss_rate": {
+        "budget": 3054768.75,
+        "loss_limit": 305476.875,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 1.3052785410030281e-05,
+        "portfolio": {
+          "count": 251,
+          "capital": 3054700.0,
+          "expected_loss": 158547.80665075342,
+          "expected_net_value": 262946.1962418577
+        },
+        "lowest_risk": {
+          "count": 222,
+          "capital": 3053875.0,
+          "expected_loss": 96638.44847871881,
+          "expected_net_value": 139640.35939717616
+        },
+        "highest_expected_value": {
+          "count": 159,
+          "capital": 3054625.0,
+          "expected_loss": 150313.99118616706,
+          "expected_net_value": 240020.1124995355
+        },
+        "random_mean": {
+          "count": 254.93,
+          "capital": 3054350.5,
+          "expected_loss": 159702.0043440065,
+          "expected_net_value": 148284.1112201508
+        },
+        "observed_charge_off_share_selected": 0.23107569721115537
+      },
+      "higher_loss_rate": {
+        "budget": 3054768.75,
+        "loss_limit": 305476.875,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 143,
+          "capital": 1911725.0,
+          "expected_loss": 194873.643886458,
+          "expected_net_value": 62173.29149731658
+        },
+        "lowest_risk": {
+          "count": 143,
+          "capital": 1911725.0,
+          "expected_loss": 194873.643886458,
+          "expected_net_value": 62173.29149731658
+        },
+        "highest_expected_value": {
+          "count": 143,
+          "capital": 1911725.0,
+          "expected_loss": 194873.643886458,
+          "expected_net_value": 62173.29149731658
+        },
+        "random_mean": {
+          "count": 143.0,
+          "capital": 1911725.0,
+          "expected_loss": 194873.64388645804,
+          "expected_net_value": 62173.29149731655
+        },
+        "observed_charge_off_share_selected": 0.1958041958041958
+      },
+      "zero_cost": {
+        "budget": 3054768.75,
+        "loss_limit": 305476.875,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 1.1969562377679766e-05,
+        "portfolio": {
+          "count": 242,
+          "capital": 3054725.0,
+          "expected_loss": 210437.27616467702,
+          "expected_net_value": 457113.3563227988
+        },
+        "lowest_risk": {
+          "count": 217,
+          "capital": 3053900.0,
+          "expected_loss": 105926.65457611973,
+          "expected_net_value": 262168.7610177486
+        },
+        "highest_expected_value": {
+          "count": 120,
+          "capital": 3054350.0,
+          "expected_loss": 201062.46264208358,
+          "expected_net_value": 391483.4974965928
+        },
+        "random_mean": {
+          "count": 247.8,
+          "capital": 3054332.75,
+          "expected_loss": 221996.0504548918,
+          "expected_net_value": 264825.7262221467
+        },
+        "observed_charge_off_share_selected": 0.19421487603305784
+      },
+      "higher_cost": {
+        "budget": 3054768.75,
+        "loss_limit": 305476.875,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 42,
+          "capital": 625850.0,
+          "expected_loss": 48524.7744512284,
+          "expected_net_value": 14747.315338339677
+        },
+        "lowest_risk": {
+          "count": 42,
+          "capital": 625850.0,
+          "expected_loss": 48524.7744512284,
+          "expected_net_value": 14747.315338339677
+        },
+        "highest_expected_value": {
+          "count": 42,
+          "capital": 625850.0,
+          "expected_loss": 48524.7744512284,
+          "expected_net_value": 14747.315338339677
+        },
+        "random_mean": {
+          "count": 42.0,
+          "capital": 625850.0,
+          "expected_loss": 48524.77445122841,
+          "expected_net_value": 14747.315338339678
+        },
+        "observed_charge_off_share_selected": 0.30952380952380953
+      }
+    },
+    "2015-07": {
+      "base": {
+        "budget": 3264225.0,
+        "loss_limit": 326422.5,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 6.139358684125337e-05,
+        "portfolio": {
+          "count": 246,
+          "capital": 3264025.0,
+          "expected_loss": 226915.82719910372,
+          "expected_net_value": 187451.0886865997
+        },
+        "lowest_risk": {
+          "count": 234,
+          "capital": 3264000.0,
+          "expected_loss": 170238.306900892,
+          "expected_net_value": 140490.3652373125
+        },
+        "highest_expected_value": {
+          "count": 181,
+          "capital": 3264200.0,
+          "expected_loss": 224449.5349387268,
+          "expected_net_value": 179263.3171878012
+        },
+        "random_mean": {
+          "count": 248.88,
+          "capital": 3263790.0,
+          "expected_loss": 229490.93508623692,
+          "expected_net_value": 131610.36783148683
+        },
+        "observed_charge_off_share_selected": 0.1910569105691057
+      },
+      "smaller_budget": {
+        "budget": 1305690.0,
+        "loss_limit": 130569.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 91,
+          "capital": 1305650.0,
+          "expected_loss": 86048.17003460534,
+          "expected_net_value": 111346.42633798924
+        },
+        "lowest_risk": {
+          "count": 89,
+          "capital": 1304950.0,
+          "expected_loss": 48437.077919271615,
+          "expected_net_value": 53856.17439068068
+        },
+        "highest_expected_value": {
+          "count": 56,
+          "capital": 1305150.0,
+          "expected_loss": 84571.57167966722,
+          "expected_net_value": 101637.5178535664
+        },
+        "random_mean": {
+          "count": 100.9,
+          "capital": 1305259.75,
+          "expected_loss": 91443.67501420056,
+          "expected_net_value": 52243.34152174688
+        },
+        "observed_charge_off_share_selected": 0.2087912087912088
+      },
+      "larger_budget": {
+        "budget": 6528450.0,
+        "loss_limit": 652845.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 394,
+          "capital": 5201950.0,
+          "expected_loss": 366461.2702090716,
+          "expected_net_value": 209231.7218871363
+        },
+        "lowest_risk": {
+          "count": 394,
+          "capital": 5201950.0,
+          "expected_loss": 366461.2702090716,
+          "expected_net_value": 209231.7218871363
+        },
+        "highest_expected_value": {
+          "count": 394,
+          "capital": 5201950.0,
+          "expected_loss": 366461.2702090716,
+          "expected_net_value": 209231.7218871363
+        },
+        "random_mean": {
+          "count": 394.0,
+          "capital": 5201950.0,
+          "expected_loss": 366461.2702090717,
+          "expected_net_value": 209231.72188713637
+        },
+        "observed_charge_off_share_selected": 0.17258883248730963
+      },
+      "tighter_loss_limit": {
+        "budget": 3264225.0,
+        "loss_limit": 163211.25,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 1.4955523161152757e-05,
+        "portfolio": {
+          "count": 196,
+          "capital": 2693825.0,
+          "expected_loss": 163205.96149633918,
+          "expected_net_value": 167680.2942790718
+        },
+        "lowest_risk": {
+          "count": 227,
+          "capital": 3170100.0,
+          "expected_loss": 163210.60805291316,
+          "expected_net_value": 137762.7097351319
+        },
+        "highest_expected_value": {
+          "count": 120,
+          "capital": 2450575.0,
+          "expected_loss": 163202.03925745227,
+          "expected_net_value": 152060.579587989
+        },
+        "random_mean": {
+          "count": 177.07,
+          "capital": 2325579.0,
+          "expected_loss": 163182.85797262585,
+          "expected_net_value": 93405.8108021221
+        },
+        "observed_charge_off_share_selected": 0.17857142857142858
+      },
+      "looser_loss_limit": {
+        "budget": 3264225.0,
+        "loss_limit": 489633.75,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 6.139358684125337e-05,
+        "portfolio": {
+          "count": 246,
+          "capital": 3264025.0,
+          "expected_loss": 226915.82719910372,
+          "expected_net_value": 187451.0886865997
+        },
+        "lowest_risk": {
+          "count": 234,
+          "capital": 3264000.0,
+          "expected_loss": 170238.306900892,
+          "expected_net_value": 140490.3652373125
+        },
+        "highest_expected_value": {
+          "count": 181,
+          "capital": 3264200.0,
+          "expected_loss": 224449.5349387268,
+          "expected_net_value": 179263.3171878012
+        },
+        "random_mean": {
+          "count": 248.88,
+          "capital": 3263790.0,
+          "expected_loss": 229490.93508623692,
+          "expected_net_value": 131610.36783148683
+        },
+        "observed_charge_off_share_selected": 0.1910569105691057
+      },
+      "lower_loss_rate": {
+        "budget": 3264225.0,
+        "loss_limit": 326422.5,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 5.1305437926526054e-05,
+        "portfolio": {
+          "count": 256,
+          "capital": 3263925.0,
+          "expected_loss": 165356.54108604422,
+          "expected_net_value": 266574.32097933337
+        },
+        "lowest_risk": {
+          "count": 226,
+          "capital": 3263750.0,
+          "expected_loss": 102940.54413444674,
+          "expected_net_value": 165976.34383800655
+        },
+        "highest_expected_value": {
+          "count": 159,
+          "capital": 3264100.0,
+          "expected_loss": 164480.25940797606,
+          "expected_net_value": 245351.62617428866
+        },
+        "random_mean": {
+          "count": 256.27,
+          "capital": 3263830.75,
+          "expected_loss": 170307.98114303395,
+          "expected_net_value": 158982.5999175815
+        },
+        "observed_charge_off_share_selected": 0.2109375
+      },
+      "higher_loss_rate": {
+        "budget": 3264225.0,
+        "loss_limit": 326422.5,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 136,
+          "capital": 1918450.0,
+          "expected_loss": 181485.96100262023,
+          "expected_net_value": 64184.53469865681
+        },
+        "lowest_risk": {
+          "count": 136,
+          "capital": 1918450.0,
+          "expected_loss": 181485.96100262023,
+          "expected_net_value": 64184.53469865681
+        },
+        "highest_expected_value": {
+          "count": 136,
+          "capital": 1918450.0,
+          "expected_loss": 181485.96100262023,
+          "expected_net_value": 64184.53469865681
+        },
+        "random_mean": {
+          "count": 136.0,
+          "capital": 1918450.0,
+          "expected_loss": 181485.9610026203,
+          "expected_net_value": 64184.5346986568
+        },
+        "observed_charge_off_share_selected": 0.17647058823529413
+      },
+      "zero_cost": {
+        "budget": 3264225.0,
+        "loss_limit": 326422.5,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 3.5166015407350256e-05,
+        "portfolio": {
+          "count": 241,
+          "capital": 3264075.0,
+          "expected_loss": 210947.02427413693,
+          "expected_net_value": 477611.50834541547
+        },
+        "lowest_risk": {
+          "count": 205,
+          "capital": 3264100.0,
+          "expected_loss": 99171.86261155661,
+          "expected_net_value": 287379.6813263907
+        },
+        "highest_expected_value": {
+          "count": 129,
+          "capital": 3263975.0,
+          "expected_loss": 204588.126474321,
+          "expected_net_value": 421499.5406338987
+        },
+        "random_mean": {
+          "count": 250.91,
+          "capital": 3263790.5,
+          "expected_loss": 228775.52234382325,
+          "expected_net_value": 280389.7768228315
+        },
+        "observed_charge_off_share_selected": 0.17842323651452283
+      },
+      "higher_cost": {
+        "budget": 3264225.0,
+        "loss_limit": 326422.5,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 36,
+          "capital": 447775.0,
+          "expected_loss": 30977.265222458416,
+          "expected_net_value": 10645.738486799906
+        },
+        "lowest_risk": {
+          "count": 36,
+          "capital": 447775.0,
+          "expected_loss": 30977.265222458416,
+          "expected_net_value": 10645.738486799906
+        },
+        "highest_expected_value": {
+          "count": 36,
+          "capital": 447775.0,
+          "expected_loss": 30977.265222458416,
+          "expected_net_value": 10645.738486799906
+        },
+        "random_mean": {
+          "count": 36.0,
+          "capital": 447775.0,
+          "expected_loss": 30977.265222458416,
+          "expected_net_value": 10645.738486799904
+        },
+        "observed_charge_off_share_selected": 0.3055555555555556
+      }
+    },
+    "2015-08": {
+      "base": {
+        "budget": 3293337.5,
+        "loss_limit": 329333.75,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 6.914827394387119e-05,
+        "portfolio": {
+          "count": 258,
+          "capital": 3293200.0,
+          "expected_loss": 230190.37182483682,
+          "expected_net_value": 176872.23761021785
+        },
+        "lowest_risk": {
+          "count": 242,
+          "capital": 3292575.0,
+          "expected_loss": 169328.25673379417,
+          "expected_net_value": 126004.13607371558
+        },
+        "highest_expected_value": {
+          "count": 196,
+          "capital": 3293150.0,
+          "expected_loss": 229851.4219239297,
+          "expected_net_value": 170805.2947641831
+        },
+        "random_mean": {
+          "count": 255.74,
+          "capital": 3292865.5,
+          "expected_loss": 229321.30863842194,
+          "expected_net_value": 120570.10440437477
+        },
+        "observed_charge_off_share_selected": 0.18992248062015504
+      },
+      "smaller_budget": {
+        "budget": 1317335.0,
+        "loss_limit": 131733.5,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 4.7386810985111724e-05,
+        "portfolio": {
+          "count": 105,
+          "capital": 1317200.0,
+          "expected_loss": 84737.25021979684,
+          "expected_net_value": 107814.68424734654
+        },
+        "lowest_risk": {
+          "count": 94,
+          "capital": 1316975.0,
+          "expected_loss": 49609.48559956171,
+          "expected_net_value": 53604.66605238594
+        },
+        "highest_expected_value": {
+          "count": 57,
+          "capital": 1317275.0,
+          "expected_loss": 89836.09445935085,
+          "expected_net_value": 94522.54841329521
+        },
+        "random_mean": {
+          "count": 103.92,
+          "capital": 1316895.75,
+          "expected_loss": 92031.39112642918,
+          "expected_net_value": 48163.17645852257
+        },
+        "observed_charge_off_share_selected": 0.23809523809523808
+      },
+      "larger_budget": {
+        "budget": 6586675.0,
+        "loss_limit": 658667.5,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 408,
+          "capital": 5288400.0,
+          "expected_loss": 368224.7596108555,
+          "expected_net_value": 194947.66470403378
+        },
+        "lowest_risk": {
+          "count": 408,
+          "capital": 5288400.0,
+          "expected_loss": 368224.7596108555,
+          "expected_net_value": 194947.66470403378
+        },
+        "highest_expected_value": {
+          "count": 408,
+          "capital": 5288400.0,
+          "expected_loss": 368224.7596108555,
+          "expected_net_value": 194947.66470403378
+        },
+        "random_mean": {
+          "count": 408.0,
+          "capital": 5288400.0,
+          "expected_loss": 368224.7596108554,
+          "expected_net_value": 194947.66470403373
+        },
+        "observed_charge_off_share_selected": 0.18137254901960784
+      },
+      "tighter_loss_limit": {
+        "budget": 3293337.5,
+        "loss_limit": 164666.875,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 6.337012897864586e-05,
+        "portfolio": {
+          "count": 197,
+          "capital": 2627050.0,
+          "expected_loss": 164660.85829442917,
+          "expected_net_value": 156943.15834926773
+        },
+        "lowest_risk": {
+          "count": 234,
+          "capital": 3228550.0,
+          "expected_loss": 164619.82006027573,
+          "expected_net_value": 123834.55478238854
+        },
+        "highest_expected_value": {
+          "count": 132,
+          "capital": 2471075.0,
+          "expected_loss": 164646.79897196568,
+          "expected_net_value": 147087.95932593103
+        },
+        "random_mean": {
+          "count": 184.87,
+          "capital": 2367693.5,
+          "expected_loss": 164648.75273155014,
+          "expected_net_value": 86586.08115640054
+        },
+        "observed_charge_off_share_selected": 0.19796954314720813
+      },
+      "looser_loss_limit": {
+        "budget": 3293337.5,
+        "loss_limit": 494000.625,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 6.914827394387119e-05,
+        "portfolio": {
+          "count": 258,
+          "capital": 3293200.0,
+          "expected_loss": 230190.37182483682,
+          "expected_net_value": 176872.23761021785
+        },
+        "lowest_risk": {
+          "count": 242,
+          "capital": 3292575.0,
+          "expected_loss": 169328.25673379417,
+          "expected_net_value": 126004.13607371558
+        },
+        "highest_expected_value": {
+          "count": 196,
+          "capital": 3293150.0,
+          "expected_loss": 229851.4219239297,
+          "expected_net_value": 170805.2947641831
+        },
+        "random_mean": {
+          "count": 255.74,
+          "capital": 3292865.5,
+          "expected_loss": 229321.30863842194,
+          "expected_net_value": 120570.10440437477
+        },
+        "observed_charge_off_share_selected": 0.18992248062015504
+      },
+      "lower_loss_rate": {
+        "budget": 3293337.5,
+        "loss_limit": 329333.75,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 2.974799217529669e-05,
+        "portfolio": {
+          "count": 260,
+          "capital": 3293300.0,
+          "expected_loss": 169020.34520893096,
+          "expected_net_value": 257234.25909800356
+        },
+        "lowest_risk": {
+          "count": 223,
+          "capital": 3292400.0,
+          "expected_loss": 97036.18931282498,
+          "expected_net_value": 137903.55975316226
+        },
+        "highest_expected_value": {
+          "count": 164,
+          "capital": 3292950.0,
+          "expected_loss": 167105.29321688582,
+          "expected_net_value": 235913.8327712008
+        },
+        "random_mean": {
+          "count": 257.36,
+          "capital": 3292975.25,
+          "expected_loss": 166704.24877831648,
+          "expected_net_value": 147965.89763847156
+        },
+        "observed_charge_off_share_selected": 0.20384615384615384
+      },
+      "higher_loss_rate": {
+        "budget": 3293337.5,
+        "loss_limit": 329333.75,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 127,
+          "capital": 1658950.0,
+          "expected_loss": 158073.69441090658,
+          "expected_net_value": 55818.75535595495
+        },
+        "lowest_risk": {
+          "count": 127,
+          "capital": 1658950.0,
+          "expected_loss": 158073.69441090658,
+          "expected_net_value": 55818.75535595495
+        },
+        "highest_expected_value": {
+          "count": 127,
+          "capital": 1658950.0,
+          "expected_loss": 158073.69441090658,
+          "expected_net_value": 55818.75535595495
+        },
+        "random_mean": {
+          "count": 127.0,
+          "capital": 1658950.0,
+          "expected_loss": 158073.69441090664,
+          "expected_net_value": 55818.755355954956
+        },
+        "observed_charge_off_share_selected": 0.1968503937007874
+      },
+      "zero_cost": {
+        "budget": 3293337.5,
+        "loss_limit": 329333.75,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 2.2031546578414795e-05,
+        "portfolio": {
+          "count": 260,
+          "capital": 3293300.0,
+          "expected_loss": 220357.5588416029,
+          "expected_net_value": 468558.1829068135
+        },
+        "lowest_risk": {
+          "count": 214,
+          "capital": 3293150.0,
+          "expected_loss": 106214.89787745874,
+          "expected_net_value": 290089.2249198324
+        },
+        "highest_expected_value": {
+          "count": 132,
+          "capital": 3293275.0,
+          "expected_loss": 203485.5637322118,
+          "expected_net_value": 414967.2140637267
+        },
+        "random_mean": {
+          "count": 251.08,
+          "capital": 3292955.0,
+          "expected_loss": 230077.90786210741,
+          "expected_net_value": 279053.2611932957
+        },
+        "observed_charge_off_share_selected": 0.18076923076923077
+      },
+      "higher_cost": {
+        "budget": 3293337.5,
+        "loss_limit": 329333.75,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 35,
+          "capital": 407425.0,
+          "expected_loss": 27932.40742751783,
+          "expected_net_value": 10581.623622589668
+        },
+        "lowest_risk": {
+          "count": 35,
+          "capital": 407425.0,
+          "expected_loss": 27932.40742751783,
+          "expected_net_value": 10581.623622589668
+        },
+        "highest_expected_value": {
+          "count": 35,
+          "capital": 407425.0,
+          "expected_loss": 27932.40742751783,
+          "expected_net_value": 10581.623622589668
+        },
+        "random_mean": {
+          "count": 35.0,
+          "capital": 407425.0,
+          "expected_loss": 27932.407427517814,
+          "expected_net_value": 10581.62362258967
+        },
+        "observed_charge_off_share_selected": 0.22857142857142856
+      }
+    },
+    "2015-09": {
+      "base": {
+        "budget": 3348150.0,
+        "loss_limit": 334815.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 245,
+          "capital": 3347925.0,
+          "expected_loss": 240785.49591118822,
+          "expected_net_value": 179434.22515024344
+        },
+        "lowest_risk": {
+          "count": 247,
+          "capital": 3347450.0,
+          "expected_loss": 181147.416612886,
+          "expected_net_value": 138541.58898390067
+        },
+        "highest_expected_value": {
+          "count": 189,
+          "capital": 3347350.0,
+          "expected_loss": 235680.35721215123,
+          "expected_net_value": 172447.5004436667
+        },
+        "random_mean": {
+          "count": 253.87,
+          "capital": 3347513.75,
+          "expected_loss": 236411.93676385123,
+          "expected_net_value": 131925.23667641758
+        },
+        "observed_charge_off_share_selected": 0.16326530612244897
+      },
+      "smaller_budget": {
+        "budget": 1339260.0,
+        "loss_limit": 133926.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 9.983549737471584e-05,
+        "portfolio": {
+          "count": 95,
+          "capital": 1339125.0,
+          "expected_loss": 90088.70762407586,
+          "expected_net_value": 107845.347941951
+        },
+        "lowest_risk": {
+          "count": 101,
+          "capital": 1339250.0,
+          "expected_loss": 49004.821501384344,
+          "expected_net_value": 45894.079131830804
+        },
+        "highest_expected_value": {
+          "count": 59,
+          "capital": 1338750.0,
+          "expected_loss": 92326.3923243143,
+          "expected_net_value": 97498.64830552533
+        },
+        "random_mean": {
+          "count": 102.15,
+          "capital": 1338748.25,
+          "expected_loss": 95547.50028341338,
+          "expected_net_value": 52722.51932757681
+        },
+        "observed_charge_off_share_selected": 0.17894736842105263
+      },
+      "larger_budget": {
+        "budget": 6696300.0,
+        "loss_limit": 669630.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 379,
+          "capital": 5023375.0,
+          "expected_loss": 354348.48558991647,
+          "expected_net_value": 197654.50588663603
+        },
+        "lowest_risk": {
+          "count": 379,
+          "capital": 5023375.0,
+          "expected_loss": 354348.48558991647,
+          "expected_net_value": 197654.50588663603
+        },
+        "highest_expected_value": {
+          "count": 379,
+          "capital": 5023375.0,
+          "expected_loss": 354348.48558991647,
+          "expected_net_value": 197654.50588663603
+        },
+        "random_mean": {
+          "count": 379.0,
+          "capital": 5023375.0,
+          "expected_loss": 354348.48558991635,
+          "expected_net_value": 197654.50588663603
+        },
+        "observed_charge_off_share_selected": 0.15567282321899736
+      },
+      "tighter_loss_limit": {
+        "budget": 3348150.0,
+        "loss_limit": 167407.5,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 9.43183040346023e-05,
+        "portfolio": {
+          "count": 200,
+          "capital": 2772225.0,
+          "expected_loss": 167405.83381974313,
+          "expected_net_value": 157803.09793785907
+        },
+        "lowest_risk": {
+          "count": 235,
+          "capital": 3175850.0,
+          "expected_loss": 167347.2665919179,
+          "expected_net_value": 131756.37810362098
+        },
+        "highest_expected_value": {
+          "count": 109,
+          "capital": 2320100.0,
+          "expected_loss": 167392.08667104202,
+          "expected_net_value": 136770.48664537832
+        },
+        "random_mean": {
+          "count": 179.66,
+          "capital": 2367495.0,
+          "expected_loss": 167380.0143365958,
+          "expected_net_value": 93175.61948438942
+        },
+        "observed_charge_off_share_selected": 0.16
+      },
+      "looser_loss_limit": {
+        "budget": 3348150.0,
+        "loss_limit": 502222.5,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 245,
+          "capital": 3347925.0,
+          "expected_loss": 240785.49591118822,
+          "expected_net_value": 179434.22515024344
+        },
+        "lowest_risk": {
+          "count": 247,
+          "capital": 3347450.0,
+          "expected_loss": 181147.416612886,
+          "expected_net_value": 138541.58898390067
+        },
+        "highest_expected_value": {
+          "count": 189,
+          "capital": 3347350.0,
+          "expected_loss": 235680.35721215123,
+          "expected_net_value": 172447.5004436667
+        },
+        "random_mean": {
+          "count": 253.87,
+          "capital": 3347513.75,
+          "expected_loss": 236411.93676385123,
+          "expected_net_value": 131925.23667641758
+        },
+        "observed_charge_off_share_selected": 0.16326530612244897
+      },
+      "lower_loss_rate": {
+        "budget": 3348150.0,
+        "loss_limit": 334815.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 2.5160232648475686e-05,
+        "portfolio": {
+          "count": 251,
+          "capital": 3348050.0,
+          "expected_loss": 173922.2143879729,
+          "expected_net_value": 262108.7532836132
+        },
+        "lowest_risk": {
+          "count": 237,
+          "capital": 3347600.0,
+          "expected_loss": 104687.06980534917,
+          "expected_net_value": 143455.84592475966
+        },
+        "highest_expected_value": {
+          "count": 162,
+          "capital": 3348000.0,
+          "expected_loss": 169021.53401412966,
+          "expected_net_value": 239556.44520277143
+        },
+        "random_mean": {
+          "count": 253.81,
+          "capital": 3347711.75,
+          "expected_loss": 173497.57864794982,
+          "expected_net_value": 150059.532904023
+        },
+        "observed_charge_off_share_selected": 0.1952191235059761
+      },
+      "higher_loss_rate": {
+        "budget": 3348150.0,
+        "loss_limit": 334815.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 140,
+          "capital": 1911950.0,
+          "expected_loss": 183207.10925121087,
+          "expected_net_value": 53658.721257733225
+        },
+        "lowest_risk": {
+          "count": 140,
+          "capital": 1911950.0,
+          "expected_loss": 183207.10925121087,
+          "expected_net_value": 53658.721257733225
+        },
+        "highest_expected_value": {
+          "count": 140,
+          "capital": 1911950.0,
+          "expected_loss": 183207.10925121087,
+          "expected_net_value": 53658.721257733225
+        },
+        "random_mean": {
+          "count": 140.0,
+          "capital": 1911950.0,
+          "expected_loss": 183207.10925121096,
+          "expected_net_value": 53658.72125773322
+        },
+        "observed_charge_off_share_selected": 0.12857142857142856
+      },
+      "zero_cost": {
+        "budget": 3348150.0,
+        "loss_limit": 334815.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 3.947221001184929e-06,
+        "portfolio": {
+          "count": 242,
+          "capital": 3348125.0,
+          "expected_loss": 229559.47714486,
+          "expected_net_value": 474976.09745131386
+        },
+        "lowest_risk": {
+          "count": 232,
+          "capital": 3347975.0,
+          "expected_loss": 110194.74132585005,
+          "expected_net_value": 303565.18455536437
+        },
+        "highest_expected_value": {
+          "count": 128,
+          "capital": 3347800.0,
+          "expected_loss": 228122.13890347164,
+          "expected_net_value": 414686.08013013814
+        },
+        "random_mean": {
+          "count": 249.33,
+          "capital": 3347732.25,
+          "expected_loss": 239013.75596361083,
+          "expected_net_value": 286540.2480558345
+        },
+        "observed_charge_off_share_selected": 0.16115702479338842
+      },
+      "higher_cost": {
+        "budget": 3348150.0,
+        "loss_limit": 334815.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 25,
+          "capital": 347925.0,
+          "expected_loss": 24792.339928430767,
+          "expected_net_value": 7428.943112145449
+        },
+        "lowest_risk": {
+          "count": 25,
+          "capital": 347925.0,
+          "expected_loss": 24792.339928430767,
+          "expected_net_value": 7428.943112145449
+        },
+        "highest_expected_value": {
+          "count": 25,
+          "capital": 347925.0,
+          "expected_loss": 24792.339928430767,
+          "expected_net_value": 7428.943112145449
+        },
+        "random_mean": {
+          "count": 25.0,
+          "capital": 347925.0,
+          "expected_loss": 24792.339928430774,
+          "expected_net_value": 7428.943112145448
+        },
+        "observed_charge_off_share_selected": 0.24
+      }
+    },
+    "2015-10": {
+      "base": {
+        "budget": 3190818.75,
+        "loss_limit": 319081.875,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 238,
+          "capital": 3190650.0,
+          "expected_loss": 220589.45103105163,
+          "expected_net_value": 168215.59962684478
+        },
+        "lowest_risk": {
+          "count": 235,
+          "capital": 3190650.0,
+          "expected_loss": 172354.117912587,
+          "expected_net_value": 128842.05092410288
+        },
+        "highest_expected_value": {
+          "count": 185,
+          "capital": 3190500.0,
+          "expected_loss": 217309.2803288566,
+          "expected_net_value": 162638.95791985607
+        },
+        "random_mean": {
+          "count": 246.29,
+          "capital": 3190336.25,
+          "expected_loss": 225397.0545641358,
+          "expected_net_value": 123523.66166472295
+        },
+        "observed_charge_off_share_selected": 0.20168067226890757
+      },
+      "smaller_budget": {
+        "budget": 1276327.5,
+        "loss_limit": 127632.75,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 7.534805452362146e-05,
+        "portfolio": {
+          "count": 101,
+          "capital": 1276325.0,
+          "expected_loss": 92721.59530099716,
+          "expected_net_value": 102163.36428928708
+        },
+        "lowest_risk": {
+          "count": 89,
+          "capital": 1276225.0,
+          "expected_loss": 48194.55408654228,
+          "expected_net_value": 41448.14100626421
+        },
+        "highest_expected_value": {
+          "count": 49,
+          "capital": 1276150.0,
+          "expected_loss": 87291.59873296026,
+          "expected_net_value": 85218.73892940528
+        },
+        "random_mean": {
+          "count": 99.62,
+          "capital": 1275889.5,
+          "expected_loss": 89893.05204850092,
+          "expected_net_value": 49555.82094987665
+        },
+        "observed_charge_off_share_selected": 0.24752475247524752
+      },
+      "larger_budget": {
+        "budget": 6381637.5,
+        "loss_limit": 638163.75,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 366,
+          "capital": 4766875.0,
+          "expected_loss": 337392.7146085032,
+          "expected_net_value": 183840.57892693128
+        },
+        "lowest_risk": {
+          "count": 366,
+          "capital": 4766875.0,
+          "expected_loss": 337392.7146085032,
+          "expected_net_value": 183840.57892693128
+        },
+        "highest_expected_value": {
+          "count": 366,
+          "capital": 4766875.0,
+          "expected_loss": 337392.7146085032,
+          "expected_net_value": 183840.57892693128
+        },
+        "random_mean": {
+          "count": 366.0,
+          "capital": 4766875.0,
+          "expected_loss": 337392.71460850316,
+          "expected_net_value": 183840.57892693137
+        },
+        "observed_charge_off_share_selected": 0.1885245901639344
+      },
+      "tighter_loss_limit": {
+        "budget": 3190818.75,
+        "loss_limit": 159540.9375,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 9.50011523566602e-05,
+        "portfolio": {
+          "count": 184,
+          "capital": 2603325.0,
+          "expected_loss": 159525.33807852736,
+          "expected_net_value": 150232.95605119495
+        },
+        "lowest_risk": {
+          "count": 218,
+          "capital": 3027850.0,
+          "expected_loss": 159523.13944863743,
+          "expected_net_value": 121307.18138138724
+        },
+        "highest_expected_value": {
+          "count": 115,
+          "capital": 2339850.0,
+          "expected_loss": 159536.21256531248,
+          "expected_net_value": 135639.7941229506
+        },
+        "random_mean": {
+          "count": 175.14,
+          "capital": 2261376.5,
+          "expected_loss": 159511.3670515366,
+          "expected_net_value": 87731.30719102148
+        },
+        "observed_charge_off_share_selected": 0.1793478260869565
+      },
+      "looser_loss_limit": {
+        "budget": 3190818.75,
+        "loss_limit": 478622.8125,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 238,
+          "capital": 3190650.0,
+          "expected_loss": 220589.45103105163,
+          "expected_net_value": 168215.59962684478
+        },
+        "lowest_risk": {
+          "count": 235,
+          "capital": 3190650.0,
+          "expected_loss": 172354.117912587,
+          "expected_net_value": 128842.05092410288
+        },
+        "highest_expected_value": {
+          "count": 185,
+          "capital": 3190500.0,
+          "expected_loss": 217309.2803288566,
+          "expected_net_value": 162638.95791985607
+        },
+        "random_mean": {
+          "count": 246.29,
+          "capital": 3190336.25,
+          "expected_loss": 225397.0545641358,
+          "expected_net_value": 123523.66166472295
+        },
+        "observed_charge_off_share_selected": 0.20168067226890757
+      },
+      "lower_loss_rate": {
+        "budget": 3190818.75,
+        "loss_limit": 319081.875,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 3.103214388149343e-05,
+        "portfolio": {
+          "count": 245,
+          "capital": 3190625.0,
+          "expected_loss": 162946.09450568908,
+          "expected_net_value": 245923.05543418406
+        },
+        "lowest_risk": {
+          "count": 226,
+          "capital": 3190750.0,
+          "expected_loss": 100922.09375690785,
+          "expected_net_value": 134325.3008709103
+        },
+        "highest_expected_value": {
+          "count": 158,
+          "capital": 3190275.0,
+          "expected_loss": 160697.437145481,
+          "expected_net_value": 226132.07290851872
+        },
+        "random_mean": {
+          "count": 254.16,
+          "capital": 3190395.0,
+          "expected_loss": 164276.12564699035,
+          "expected_net_value": 147618.10948659328
+        },
+        "observed_charge_off_share_selected": 0.2163265306122449
+      },
+      "higher_loss_rate": {
+        "budget": 3190818.75,
+        "loss_limit": 319081.875,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 138,
+          "capital": 1958575.0,
+          "expected_loss": 189777.08060538204,
+          "expected_net_value": 49976.38201603135
+        },
+        "lowest_risk": {
+          "count": 138,
+          "capital": 1958575.0,
+          "expected_loss": 189777.08060538204,
+          "expected_net_value": 49976.38201603135
+        },
+        "highest_expected_value": {
+          "count": 138,
+          "capital": 1958575.0,
+          "expected_loss": 189777.08060538204,
+          "expected_net_value": 49976.38201603135
+        },
+        "random_mean": {
+          "count": 138.0,
+          "capital": 1958575.0,
+          "expected_loss": 189777.08060538198,
+          "expected_net_value": 49976.38201603134
+        },
+        "observed_charge_off_share_selected": 0.1956521739130435
+      },
+      "zero_cost": {
+        "budget": 3190818.75,
+        "loss_limit": 319081.875,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 9.803503527403184e-06,
+        "portfolio": {
+          "count": 234,
+          "capital": 3190800.0,
+          "expected_loss": 205749.89005227166,
+          "expected_net_value": 451829.4102675293
+        },
+        "lowest_risk": {
+          "count": 213,
+          "capital": 3190450.0,
+          "expected_loss": 105551.98427822544,
+          "expected_net_value": 286723.4866797145
+        },
+        "highest_expected_value": {
+          "count": 122,
+          "capital": 3190175.0,
+          "expected_loss": 205022.9151053125,
+          "expected_net_value": 390544.51249448874
+        },
+        "random_mean": {
+          "count": 250.75,
+          "capital": 3190361.75,
+          "expected_loss": 226702.01696729317,
+          "expected_net_value": 265497.92876941076
+        },
+        "observed_charge_off_share_selected": 0.19658119658119658
+      },
+      "higher_cost": {
+        "budget": 3190818.75,
+        "loss_limit": 319081.875,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 33,
+          "capital": 425625.0,
+          "expected_loss": 32877.68653033492,
+          "expected_net_value": 8727.536433135896
+        },
+        "lowest_risk": {
+          "count": 33,
+          "capital": 425625.0,
+          "expected_loss": 32877.68653033492,
+          "expected_net_value": 8727.536433135896
+        },
+        "highest_expected_value": {
+          "count": 33,
+          "capital": 425625.0,
+          "expected_loss": 32877.68653033492,
+          "expected_net_value": 8727.536433135896
+        },
+        "random_mean": {
+          "count": 33.0,
+          "capital": 425625.0,
+          "expected_loss": 32877.686530334926,
+          "expected_net_value": 8727.536433135896
+        },
+        "observed_charge_off_share_selected": 0.2727272727272727
+      }
+    },
+    "2015-11": {
+      "base": {
+        "budget": 3224500.0,
+        "loss_limit": 322450.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 1.862339263018582e-05,
+        "portfolio": {
+          "count": 249,
+          "capital": 3224300.0,
+          "expected_loss": 221618.87107057747,
+          "expected_net_value": 161745.8678188185
+        },
+        "lowest_risk": {
+          "count": 230,
+          "capital": 3224175.0,
+          "expected_loss": 172081.77941540617,
+          "expected_net_value": 130136.97220511483
+        },
+        "highest_expected_value": {
+          "count": 194,
+          "capital": 3224150.0,
+          "expected_loss": 217936.86268519482,
+          "expected_net_value": 156707.62351408554
+        },
+        "random_mean": {
+          "count": 255.52,
+          "capital": 3224056.0,
+          "expected_loss": 216968.06822887997,
+          "expected_net_value": 122397.08477439998
+        },
+        "observed_charge_off_share_selected": 0.18875502008032127
+      },
+      "smaller_budget": {
+        "budget": 1289800.0,
+        "loss_limit": 128980.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 7.009013044629453e-05,
+        "portfolio": {
+          "count": 95,
+          "capital": 1289750.0,
+          "expected_loss": 82449.07025854447,
+          "expected_net_value": 103422.67668334935
+        },
+        "lowest_risk": {
+          "count": 84,
+          "capital": 1289750.0,
+          "expected_loss": 45471.16160105197,
+          "expected_net_value": 49316.67841496513
+        },
+        "highest_expected_value": {
+          "count": 55,
+          "capital": 1289575.0,
+          "expected_loss": 82976.3363666732,
+          "expected_net_value": 93120.96252124748
+        },
+        "random_mean": {
+          "count": 103.61,
+          "capital": 1289427.25,
+          "expected_loss": 87200.6468137567,
+          "expected_net_value": 49247.977432974076
+        },
+        "observed_charge_off_share_selected": 0.22105263157894736
+      },
+      "larger_budget": {
+        "budget": 6449000.0,
+        "loss_limit": 644900.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 355,
+          "capital": 4514100.0,
+          "expected_loss": 303447.285265006,
+          "expected_net_value": 172032.45876510657
+        },
+        "lowest_risk": {
+          "count": 355,
+          "capital": 4514100.0,
+          "expected_loss": 303447.285265006,
+          "expected_net_value": 172032.45876510657
+        },
+        "highest_expected_value": {
+          "count": 355,
+          "capital": 4514100.0,
+          "expected_loss": 303447.285265006,
+          "expected_net_value": 172032.45876510657
+        },
+        "random_mean": {
+          "count": 355.0,
+          "capital": 4514100.0,
+          "expected_loss": 303447.28526500607,
+          "expected_net_value": 172032.45876510657
+        },
+        "observed_charge_off_share_selected": 0.16619718309859155
+      },
+      "tighter_loss_limit": {
+        "budget": 3224500.0,
+        "loss_limit": 161225.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 6.386452997347712e-05,
+        "portfolio": {
+          "count": 202,
+          "capital": 2640800.0,
+          "expected_loss": 161201.73996141515,
+          "expected_net_value": 148183.49016752245
+        },
+        "lowest_risk": {
+          "count": 218,
+          "capital": 3088525.0,
+          "expected_loss": 161212.56651382535,
+          "expected_net_value": 123646.68524971613
+        },
+        "highest_expected_value": {
+          "count": 122,
+          "capital": 2409275.0,
+          "expected_loss": 161212.21846235218,
+          "expected_net_value": 134773.87242384662
+        },
+        "random_mean": {
+          "count": 190.12,
+          "capital": 2397469.0,
+          "expected_loss": 161197.93120607195,
+          "expected_net_value": 90764.0685832445
+        },
+        "observed_charge_off_share_selected": 0.18811881188118812
+      },
+      "looser_loss_limit": {
+        "budget": 3224500.0,
+        "loss_limit": 483675.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 1.862339263018582e-05,
+        "portfolio": {
+          "count": 249,
+          "capital": 3224300.0,
+          "expected_loss": 221618.87107057747,
+          "expected_net_value": 161745.8678188185
+        },
+        "lowest_risk": {
+          "count": 230,
+          "capital": 3224175.0,
+          "expected_loss": 172081.77941540617,
+          "expected_net_value": 130136.97220511483
+        },
+        "highest_expected_value": {
+          "count": 194,
+          "capital": 3224150.0,
+          "expected_loss": 217936.86268519482,
+          "expected_net_value": 156707.62351408554
+        },
+        "random_mean": {
+          "count": 255.52,
+          "capital": 3224056.0,
+          "expected_loss": 216968.06822887997,
+          "expected_net_value": 122397.08477439998
+        },
+        "observed_charge_off_share_selected": 0.18875502008032127
+      },
+      "lower_loss_rate": {
+        "budget": 3224500.0,
+        "loss_limit": 322450.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 6.068943273373104e-05,
+        "portfolio": {
+          "count": 249,
+          "capital": 3224175.0,
+          "expected_loss": 160783.66458008502,
+          "expected_net_value": 239140.72138283605
+        },
+        "lowest_risk": {
+          "count": 231,
+          "capital": 3224475.0,
+          "expected_loss": 97713.13608364735,
+          "expected_net_value": 128277.12931945697
+        },
+        "highest_expected_value": {
+          "count": 166,
+          "capital": 3224350.0,
+          "expected_loss": 158694.51313241522,
+          "expected_net_value": 222505.93380459468
+        },
+        "random_mean": {
+          "count": 257.8,
+          "capital": 3224054.0,
+          "expected_loss": 159858.1913046796,
+          "expected_net_value": 136656.8999417619
+        },
+        "observed_charge_off_share_selected": 0.20080321285140562
+      },
+      "higher_loss_rate": {
+        "budget": 3224500.0,
+        "loss_limit": 322450.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 119,
+          "capital": 1598050.0,
+          "expected_loss": 145119.85354944557,
+          "expected_net_value": 54070.31671276948
+        },
+        "lowest_risk": {
+          "count": 119,
+          "capital": 1598050.0,
+          "expected_loss": 145119.85354944557,
+          "expected_net_value": 54070.31671276948
+        },
+        "highest_expected_value": {
+          "count": 119,
+          "capital": 1598050.0,
+          "expected_loss": 145119.85354944557,
+          "expected_net_value": 54070.31671276948
+        },
+        "random_mean": {
+          "count": 119.0,
+          "capital": 1598050.0,
+          "expected_loss": 145119.8535494455,
+          "expected_net_value": 54070.31671276949
+        },
+        "observed_charge_off_share_selected": 0.17647058823529413
+      },
+      "zero_cost": {
+        "budget": 3224500.0,
+        "loss_limit": 322450.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 7.982138892973817e-06,
+        "portfolio": {
+          "count": 244,
+          "capital": 3224475.0,
+          "expected_loss": 206122.18409303,
+          "expected_net_value": 448492.036967177
+        },
+        "lowest_risk": {
+          "count": 206,
+          "capital": 3223950.0,
+          "expected_loss": 97824.47641903948,
+          "expected_net_value": 274443.2997782762
+        },
+        "highest_expected_value": {
+          "count": 125,
+          "capital": 3224425.0,
+          "expected_loss": 202871.00535252158,
+          "expected_net_value": 394235.41203984345
+        },
+        "random_mean": {
+          "count": 248.85,
+          "capital": 3224069.75,
+          "expected_loss": 220672.89316076922,
+          "expected_net_value": 266910.9527569217
+        },
+        "observed_charge_off_share_selected": 0.1885245901639344
+      },
+      "higher_cost": {
+        "budget": 3224500.0,
+        "loss_limit": 322450.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 30,
+          "capital": 402650.0,
+          "expected_loss": 28499.729512067446,
+          "expected_net_value": 10356.799950745852
+        },
+        "lowest_risk": {
+          "count": 30,
+          "capital": 402650.0,
+          "expected_loss": 28499.729512067446,
+          "expected_net_value": 10356.799950745852
+        },
+        "highest_expected_value": {
+          "count": 30,
+          "capital": 402650.0,
+          "expected_loss": 28499.729512067446,
+          "expected_net_value": 10356.799950745852
+        },
+        "random_mean": {
+          "count": 30.0,
+          "capital": 402650.0,
+          "expected_loss": 28499.72951206745,
+          "expected_net_value": 10356.799950745855
+        },
+        "observed_charge_off_share_selected": 0.3
+      }
+    },
+    "2015-12": {
+      "base": {
+        "budget": 3132487.5,
+        "loss_limit": 313248.75,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 1.1710772705247868e-05,
+        "portfolio": {
+          "count": 245,
+          "capital": 3132350.0,
+          "expected_loss": 224671.8538831325,
+          "expected_net_value": 153422.660083943
+        },
+        "lowest_risk": {
+          "count": 234,
+          "capital": 3132050.0,
+          "expected_loss": 164496.07595740387,
+          "expected_net_value": 112016.60484241185
+        },
+        "highest_expected_value": {
+          "count": 193,
+          "capital": 3132350.0,
+          "expected_loss": 221430.1745546427,
+          "expected_net_value": 149556.00628004083
+        },
+        "random_mean": {
+          "count": 246.85,
+          "capital": 3131981.25,
+          "expected_loss": 219735.18211886272,
+          "expected_net_value": 110889.9344492635
+        },
+        "observed_charge_off_share_selected": 0.2
+      },
+      "smaller_budget": {
+        "budget": 1252995.0,
+        "loss_limit": 125299.5,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 9.039124274074005e-05,
+        "portfolio": {
+          "count": 97,
+          "capital": 1252850.0,
+          "expected_loss": 89803.80369713032,
+          "expected_net_value": 96579.16674471521
+        },
+        "lowest_risk": {
+          "count": 93,
+          "capital": 1252550.0,
+          "expected_loss": 44469.57359977318,
+          "expected_net_value": 40269.83852096908
+        },
+        "highest_expected_value": {
+          "count": 53,
+          "capital": 1252425.0,
+          "expected_loss": 89619.56391278494,
+          "expected_net_value": 85575.86206038493
+        },
+        "random_mean": {
+          "count": 99.55,
+          "capital": 1252567.5,
+          "expected_loss": 87396.00535691268,
+          "expected_net_value": 44706.06367068777
+        },
+        "observed_charge_off_share_selected": 0.21649484536082475
+      },
+      "larger_budget": {
+        "budget": 6264975.0,
+        "loss_limit": 626497.5,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 366,
+          "capital": 4666125.0,
+          "expected_loss": 327475.1052939651,
+          "expected_net_value": 163771.71971859553
+        },
+        "lowest_risk": {
+          "count": 366,
+          "capital": 4666125.0,
+          "expected_loss": 327475.1052939651,
+          "expected_net_value": 163771.71971859553
+        },
+        "highest_expected_value": {
+          "count": 366,
+          "capital": 4666125.0,
+          "expected_loss": 327475.1052939651,
+          "expected_net_value": 163771.71971859553
+        },
+        "random_mean": {
+          "count": 366.0,
+          "capital": 4666125.0,
+          "expected_loss": 327475.1052939651,
+          "expected_net_value": 163771.71971859553
+        },
+        "observed_charge_off_share_selected": 0.18579234972677597
+      },
+      "tighter_loss_limit": {
+        "budget": 3132487.5,
+        "loss_limit": 156624.375,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 193,
+          "capital": 2535025.0,
+          "expected_loss": 156617.35879245936,
+          "expected_net_value": 136488.90003330976
+        },
+        "lowest_risk": {
+          "count": 230,
+          "capital": 3030850.0,
+          "expected_loss": 156580.6732715367,
+          "expected_net_value": 107206.63786748025
+        },
+        "highest_expected_value": {
+          "count": 115,
+          "capital": 2244600.0,
+          "expected_loss": 156578.78381047028,
+          "expected_net_value": 125809.29881413763
+        },
+        "random_mean": {
+          "count": 176.9,
+          "capital": 2240417.25,
+          "expected_loss": 156603.10243670232,
+          "expected_net_value": 79289.13021288693
+        },
+        "observed_charge_off_share_selected": 0.16062176165803108
+      },
+      "looser_loss_limit": {
+        "budget": 3132487.5,
+        "loss_limit": 469873.125,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 1.1710772705247868e-05,
+        "portfolio": {
+          "count": 245,
+          "capital": 3132350.0,
+          "expected_loss": 224671.8538831325,
+          "expected_net_value": 153422.660083943
+        },
+        "lowest_risk": {
+          "count": 234,
+          "capital": 3132050.0,
+          "expected_loss": 164496.07595740387,
+          "expected_net_value": 112016.60484241185
+        },
+        "highest_expected_value": {
+          "count": 193,
+          "capital": 3132350.0,
+          "expected_loss": 221430.1745546427,
+          "expected_net_value": 149556.00628004083
+        },
+        "random_mean": {
+          "count": 246.85,
+          "capital": 3131981.25,
+          "expected_loss": 219735.18211886272,
+          "expected_net_value": 110889.9344492635
+        },
+        "observed_charge_off_share_selected": 0.2
+      },
+      "lower_loss_rate": {
+        "budget": 3132487.5,
+        "loss_limit": 313248.75,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 7.702739643381033e-06,
+        "portfolio": {
+          "count": 248,
+          "capital": 3132425.0,
+          "expected_loss": 169664.63560322326,
+          "expected_net_value": 233218.83401905006
+        },
+        "lowest_risk": {
+          "count": 231,
+          "capital": 3132000.0,
+          "expected_loss": 94404.79092581486,
+          "expected_net_value": 122308.14338541373
+        },
+        "highest_expected_value": {
+          "count": 147,
+          "capital": 3131625.0,
+          "expected_loss": 166837.21951503505,
+          "expected_net_value": 209459.4738281268
+        },
+        "random_mean": {
+          "count": 256.67,
+          "capital": 3132068.25,
+          "expected_loss": 160918.96104143292,
+          "expected_net_value": 135399.62289705212
+        },
+        "observed_charge_off_share_selected": 0.24596774193548387
+      },
+      "higher_loss_rate": {
+        "budget": 3132487.5,
+        "loss_limit": 313248.75,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 106,
+          "capital": 1396700.0,
+          "expected_loss": 133486.7258901672,
+          "expected_net_value": 44969.22036394818
+        },
+        "lowest_risk": {
+          "count": 106,
+          "capital": 1396700.0,
+          "expected_loss": 133486.7258901672,
+          "expected_net_value": 44969.22036394818
+        },
+        "highest_expected_value": {
+          "count": 106,
+          "capital": 1396700.0,
+          "expected_loss": 133486.7258901672,
+          "expected_net_value": 44969.22036394818
+        },
+        "random_mean": {
+          "count": 106.0,
+          "capital": 1396700.0,
+          "expected_loss": 133486.72589016723,
+          "expected_net_value": 44969.2203639482
+        },
+        "observed_charge_off_share_selected": 0.22641509433962265
+      },
+      "zero_cost": {
+        "budget": 3132487.5,
+        "loss_limit": 313248.75,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 241,
+          "capital": 3132475.0,
+          "expected_loss": 210705.7741230508,
+          "expected_net_value": 430519.70347247005
+        },
+        "lowest_risk": {
+          "count": 207,
+          "capital": 3132050.0,
+          "expected_loss": 96192.0943131151,
+          "expected_net_value": 274517.608221602
+        },
+        "highest_expected_value": {
+          "count": 120,
+          "capital": 3131800.0,
+          "expected_loss": 202831.90920777502,
+          "expected_net_value": 380325.5669180619
+        },
+        "random_mean": {
+          "count": 249.21,
+          "capital": 3132146.0,
+          "expected_loss": 221865.10575205102,
+          "expected_net_value": 259133.51915613917
+        },
+        "observed_charge_off_share_selected": 0.1825726141078838
+      },
+      "higher_cost": {
+        "budget": 3132487.5,
+        "loss_limit": 313248.75,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "relative_gap": 0.0,
+        "portfolio": {
+          "count": 28,
+          "capital": 338500.0,
+          "expected_loss": 23768.15873153707,
+          "expected_net_value": 9212.13980615928
+        },
+        "lowest_risk": {
+          "count": 28,
+          "capital": 338500.0,
+          "expected_loss": 23768.15873153707,
+          "expected_net_value": 9212.13980615928
+        },
+        "highest_expected_value": {
+          "count": 28,
+          "capital": 338500.0,
+          "expected_loss": 23768.15873153707,
+          "expected_net_value": 9212.13980615928
+        },
+        "random_mean": {
+          "count": 28.0,
+          "capital": 338500.0,
+          "expected_loss": 23768.15873153706,
+          "expected_net_value": 9212.139806159279
+        },
+        "observed_charge_off_share_selected": 0.32142857142857145
+      }
+    }
+  }
+}

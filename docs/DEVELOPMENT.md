@@ -55,3 +55,7 @@ Trained all four classifiers, selected XGBoost by validation Brier score and eva
 ## Portfolio experiment implementation
 
 The portfolio command connects the selected model to monthly 2015 candidate pools, a binary mixed-integer solver and three benchmarks. Added exhaustive small-case tests. The private source and model workspace was unavailable during implementation. The empirical portfolio run and verification of its aggregate report are pending. Reproduce with the README command in the model environment.
+
+## 2026-11-25 portfolio validation
+
+Eight tests passed locally and CI passed on Python 3.10 and 3.12 after selecting compatible XGBoost wheels. Ran the selected XGBoost model on twelve monthly pools of 1,000 loans each. All 108 monthly scenario solutions and the reported benchmarks passed independent capital and loss-limit checks. All solver statuses were 0 and the maximum relative gap was below 0.0001. Aggregate results, assumptions and input fingerprints are in reports/monthly_portfolios_2015.json. The base scenario selected 2,934 loans with hypothetical expected net value of USD 2,158,215. Sensitivity results refer to the same monthly candidates, so counts across scenarios must not be added. Next examine uncertainty and calibration diagnostics for the research report.
