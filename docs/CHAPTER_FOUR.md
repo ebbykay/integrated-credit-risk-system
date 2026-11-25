@@ -1,0 +1,65 @@
+# Chapter Four — Results and discussion
+
+## 4.1 Study population and evaluation design
+
+This study examined whether estimated charge-off probabilities could guide the selection of whole loans under capital and risk constraints. The full LendingClub file contained 2,260,668 loan records and 33 summary or section rows. Among 589,635 loans issued from 2012 to 2015 with a 36-month term, 589,488 had an exact final status of Fully Paid or Charged Off. Restricting the analysis to individual applications removed a further 239 loans, leaving 589,249. Each observation represents one accepted loan.
+
+The models used 16 predictors. Loan amount, debt-to-income ratio and credit history were available as candidate origination characteristics. Repayment and recovery information was excluded. The cohort included 143,892 development loans from 2012–2013, 71,955 calibration loans from January–June 2014, 90,615 validation loans from July–December 2014 and 282,787 test loans from 2015. The reported experiments establish comparative predictive performance. Individual predictor effects and importance remain to be quantified before drawing conclusions about which characteristics matter most. [Data audit](../reports/DATA_AUDIT.md)
+
+## 4.2 Classification performance
+
+The model selection criterion was the validation Brier score, the average squared difference between a predicted probability and the recorded outcome (1 for Charged Off, 0 for Fully Paid). Smaller values indicate more accurate probabilities. This criterion reflects how the portfolio model uses the probability itself to calculate expected loss.
+
+| Model | Validation Brier | Test Brier | Test ROC-AUC | Test average precision | Test recall |
+|---|---:|---:|---:|---:|---:|
+| Logistic Regression | 0.11715 | 0.12234 | 0.6535 | 0.2296 | 58.8% |
+| Decision Tree | 0.11870 | 0.12407 | 0.6207 | 0.2011 | 47.6% |
+| Random Forest | 0.11694 | 0.12214 | 0.6573 | 0.2354 | 58.7% |
+| XGBoost | 0.11687 | 0.12204 | 0.6589 | 0.2389 | 59.6% |
+
+XGBoost had the lowest validation Brier score. On the test cohort, it also gave the strongest ranking of the four models, although its ROC-AUC of 0.659 shows substantial overlap between the scores of fully paid and charged-off loans. At the threshold chosen on validation to maximise F1, XGBoost flagged 25,095 of 42,089 eventual charge-offs and also flagged 89,321 loans that were fully paid. Its precision was 21.9%. This trade-off matters if an institution plans to refer flagged cases for review. The portfolio experiment used the continuous probabilities. [Classification results](../reports/four_model_comparison.json)
+
+## 4.3 Reliability of the selected probabilities
+
+Across the test cohort, XGBoost predicted a mean charge-off probability of 13.03%. The observed share was 14.88%, a gap of 1.85 percentage points. In the 20–25% predicted-risk band, the 27,862 loans had an average prediction of 22.14% and an observed charge-off share of 25.26%. Underprediction of this size can affect a funding decision because expected loss increases with the estimated probability of charge-off.
+
+The test Brier difference for XGBoost minus Random Forest was −0.000094. A paired bootstrap that resampled the twelve issue months 10,000 times gave a 95% interval of −0.000166 to −0.000018. The interval favours XGBoost within this cohort, but the absolute improvement is small. The calculation holds the fitted models fixed and treats the months as exchangeable. It gives limited evidence about performance in other lending periods. [Calibration and uncertainty results](../reports/diagnostics_2015.json)
+
+## 4.4 Changes across origination cohorts
+
+| Year of issue | Eligible loans | Eventually charged off | Share |
+|---|---:|---:|---:|
+| 2012 | 43,470 | 5,903 | 13.58% |
+| 2013 | 100,422 | 12,378 | 12.33% |
+| 2014 | 162,570 | 22,315 | 13.73% |
+| 2015 | 282,787 | 42,089 | 14.88% |
+
+The share fell in 2013 and rose in both subsequent cohorts. These figures group loans by the month or year they were issued and look ahead to their eventual outcomes. A lender forecasting in January 2015, for example, would have needed to know which earlier outcomes were already observable on that date. The data audit could not establish that timing. The study therefore reports descriptive cohort analysis. Historical forecasting remains conditional on a dated performance history. [Forecasting decision](DECISIONS.md)
+
+## 4.5 Portfolio selection and sensitivity
+
+The portfolio experiment drew 1,000 eligible loans per month from the 2015 cohort, giving 12,000 candidates. The optimiser could fund each loan in full or leave it unselected. Each month's base capital budget was 25% of candidate principal. Expected loss was limited to 10% of that budget, with a 60% loss of principal assumed on charge-off and a funding and servicing cost of 10% of principal over the term. Each alternative changed one assumption on the same candidate pools.
+
+| Setting | Loans selected | Capital used (USD) | Expected loss (USD) | Expected net value (USD) |
+|---|---:|---:|---:|---:|
+| Base | 2,934 | 38,676,625 | 2,749,157 | 2,158,215 |
+| Capital budget 10% | 1,145 | 15,470,700 | 1,064,712 | 1,306,208 |
+| Capital budget 50% | 4,690 | 60,720,100 | 4,325,431 | 2,396,532 |
+| Loss limit 5% | 2,329 | 31,312,175 | 1,933,803 | 1,904,486 |
+| Loss limit 15% | 2,934 | 38,676,625 | 2,749,157 | 2,158,215 |
+| Adverse loss rate 40% | 3,004 | 38,677,025 | 2,016,357 | 3,117,460 |
+| Adverse loss rate 100% | 1,604 | 21,788,325 | 2,104,626 | 698,021 |
+| Term cost 0% | 2,909 | 38,677,650 | 2,596,884 | 5,580,300 |
+| Term cost 20% | 400 | 5,402,750 | 386,845 | 133,208 |
+
+The 108 monthly solutions satisfied their respective constraints. Across the 12 base portfolios, the optimiser selected 2,934 loans and used about USD 38.68 million. Its expected net value of USD 2,158,215 exceeded the highest-expected-value ranking (USD 2,076,096) by USD 82,119, or about 4.0%. The lowest-risk ranking produced USD 1,582,062 and the random benchmark averaged USD 1,523,909. All comparisons used the same candidate pools, assumptions and limits. Whole-loan selection matters because the individually most attractive loans can leave part of the available budget difficult to allocate.
+
+Tightening the loss limit from 10% to 5% of budget reduced the selected count from 2,934 to 2,329 and reduced expected loss by about USD 815,354. Raising the limit to 15% yielded the same base totals. In this experiment, relaxing the risk limit provided no additional estimated value. The cost assumption also had a large effect. At 20% term cost, only 400 loans were selected.
+
+Of the 2,934 loans selected under the base assumptions, 551 eventually charged off (18.78%). This is a count of observed outcomes. Dollar losses depend on principal, repayments and recoveries. The USD 2.16 million figure is an expected value under simplified contractual cash-flow assumptions; realised profit was not measured. The underprediction in Section 4.3 also gives reason for caution when interpreting compliance with an expected-loss limit. [Monthly portfolio results](../reports/monthly_portfolios_2015.json)
+
+## 4.6 Implications and scope
+
+The prototype demonstrates that a lender can use estimated probabilities to compare funding choices under explicit constraints. The strongest classification model improved only slightly on Random Forest. The more consequential decision was how the allocation changed as the assumed cost or loss limit changed. The optimisation results reported here use the selected XGBoost model. Portfolio comparisons across all four classifiers remain outstanding.
+
+All empirical results concern resolved, accepted US consumer loans. The exclusion of rejected and unresolved loans limits generalisation. Chronological testing measures differences across origination cohorts, while historical availability of all training outcomes at deployment dates remains unverified. Applying the system in Ghana would require local borrower data, calibration and institutional validation.

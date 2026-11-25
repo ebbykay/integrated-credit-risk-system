@@ -67,3 +67,7 @@ Reproduced XGBoost and Random Forest test Brier scores within 1e-8 on the same l
 The XGBoost minus Random Forest Brier difference was −0.000094. A paired percentile bootstrap resampling the 12 issue months with replacement (10,000 draws, seed 42, fixed fitted models and loan-weighted scores) gave a 95% interval of [−0.000166, −0.000018]. This small advantage is conditional on the observed year and exchangeability of months. Training uncertainty and serial dependence are outside this interval.
 
 Reproduce from the repo root with `PYTHONPATH=src python -m credit_risk.diagnostics data/processed/modelling.csv.gz artifacts/comparison-v1/selected.joblib reports/four_model_comparison.json`. Aggregate output is in reports/diagnostics_2015.json. Next incorporate calibration and the descriptive cohort decision into the results chapter and defence.
+
+## Results chapter and defence notes
+
+Added the [Chapter Four draft](CHAPTER_FOUR.md) and [spoken results segment](DEFENCE_RESULTS.md). Model metrics and annual portfolio scenario totals were drawn from the committed aggregate reports. Predictor importance and cross-classifier allocation comparisons are outstanding proposal objectives. The Word proposal and slides have not been revised in this step.
