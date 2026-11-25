@@ -44,3 +44,9 @@ Use the 16 candidate predictors listed in reports/cohort_features.json. Derive c
 ## Four-model comparison protocol
 
 Use Brier score for selection because the allocation model takes charge-off probabilities as inputs. Compare depths 5/8 for Decision Tree, 8/14 for Random Forest and 3/5 for XGBoost, and C values 0.1/1 for Logistic Regression. Fit expanding development folds through December 2012 and June 2013, evaluating on the following six months each time. Choose among unadjusted, sigmoid and isotonic probabilities on validation. Freeze all choices before evaluating 2015. Treat this as a retrospective experiment on resolved US loans.
+
+## 2012–2015 cohort analysis and forecast feasibility
+
+Use retrospective cohort description for this dataset. The audited series records eventual outcomes grouped by month of issue. Historical availability of those labels at each forecast origin has not been established. The 2012–2013 development period provides only 24 issue months against the proposed minimum of 36 observable months. Reconsider forecasting if a dated performance history and a suitable evaluation window become available.
+
+Annual charge-off shares among eligible resolved loans were 5,903/43,470 (13.58%) in 2012, 12,378/100,422 (12.33%) in 2013, 22,315/162,570 (13.73%) in 2014 and 42,089/282,787 (14.88%) in 2015. These figures aggregate monthly counts in reports/full_file_audit_2026_11_21.json.

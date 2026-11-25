@@ -59,3 +59,11 @@ The portfolio command connects the selected model to monthly 2015 candidate pool
 ## 2026-11-25 portfolio validation
 
 Eight tests passed locally and CI passed on Python 3.10 and 3.12 after selecting compatible XGBoost wheels. Ran the selected XGBoost model on twelve monthly pools of 1,000 loans each. All 108 monthly scenario solutions and the reported benchmarks passed independent capital and loss-limit checks. All solver statuses were 0 and the maximum relative gap was below 0.0001. Aggregate results, assumptions and input fingerprints are in reports/monthly_portfolios_2015.json. The base scenario selected 2,934 loans with hypothetical expected net value of USD 2,158,215. Sensitivity results refer to the same monthly candidates, so counts across scenarios must not be added. Next examine uncertainty and calibration diagnostics for the research report.
+
+## 2015 calibration and uncertainty diagnostics
+
+Reproduced XGBoost and Random Forest test Brier scores within 1e-8 on the same loans. Eight unit tests passed. XGBoost predicted 13.03% charge-offs on average against 14.88% observed. The 20–25% band averaged 22.14% predicted against 25.26% observed. This underprediction can understate the optimiser's expected losses. Test labels were used for evaluation only.
+
+The XGBoost minus Random Forest Brier difference was −0.000094. A paired percentile bootstrap resampling the 12 issue months with replacement (10,000 draws, seed 42, fixed fitted models and loan-weighted scores) gave a 95% interval of [−0.000166, −0.000018]. This small advantage is conditional on the observed year and exchangeability of months. Training uncertainty and serial dependence are outside this interval.
+
+Reproduce from the repo root with `PYTHONPATH=src python -m credit_risk.diagnostics data/processed/modelling.csv.gz artifacts/comparison-v1/selected.joblib reports/four_model_comparison.json`. Aggregate output is in reports/diagnostics_2015.json. Next incorporate calibration and the descriptive cohort decision into the results chapter and defence.
