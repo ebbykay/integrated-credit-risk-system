@@ -71,3 +71,7 @@ Reproduce from the repo root with `PYTHONPATH=src python -m credit_risk.diagnost
 ## Results chapter and defence notes
 
 Added the [Chapter Four draft](CHAPTER_FOUR.md) and [spoken results segment](DEFENCE_RESULTS.md). Model metrics and annual portfolio scenario totals were drawn from the committed aggregate reports. Predictor importance and cross-classifier allocation comparisons are outstanding proposal objectives. The Word proposal and slides have not been revised in this step.
+
+## Predictor importance and funding decisions
+
+Completed both outstanding comparisons in [Chapter Four](CHAPTER_FOUR.md). The [aggregate results](../reports/model_decisions.json) record all five shuffles per predictor, allocation totals and six pairwise overlaps. Run `PYTHONPATH=src python -m credit_risk.model_decisions SOURCE_CSV_GZ data/processed/modelling.csv.gz artifacts/comparison-v1/selected.joblib reports` to print the report. Supply the audited compressed source file as the first argument.

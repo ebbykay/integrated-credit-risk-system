@@ -4,7 +4,7 @@
 
 This study examined whether estimated charge-off probabilities could guide the selection of whole loans under capital and risk constraints. The full LendingClub file contained 2,260,668 loan records and 33 summary or section rows. Among 589,635 loans issued from 2012 to 2015 with a 36-month term, 589,488 had an exact final status of Fully Paid or Charged Off. Restricting the analysis to individual applications removed a further 239 loans, leaving 589,249. Each observation represents one accepted loan.
 
-The models used 16 predictors. Loan amount, debt-to-income ratio and credit history were available as candidate origination characteristics. Repayment and recovery information was excluded. The cohort included 143,892 development loans from 2012–2013, 71,955 calibration loans from January–June 2014, 90,615 validation loans from July–December 2014 and 282,787 test loans from 2015. The reported experiments establish comparative predictive performance. Individual predictor effects and importance remain to be quantified before drawing conclusions about which characteristics matter most. [Data audit](../reports/DATA_AUDIT.md)
+The models used 16 predictors. Loan amount, debt-to-income ratio and credit history were available as candidate origination characteristics. Repayment and recovery information was excluded. The cohort included 143,892 development loans from 2012–2013, 71,955 calibration loans from January–June 2014, 90,615 validation loans from July–December 2014 and 282,787 test loans from 2015. The reported experiments establish comparative predictive performance.  [Data audit](../reports/DATA_AUDIT.md)
 
 ## 4.2 Classification performance
 
@@ -18,6 +18,19 @@ The model selection criterion was the validation Brier score, the average square
 | XGBoost | 0.11687 | 0.12204 | 0.6589 | 0.2389 | 59.6% |
 
 XGBoost had the lowest validation Brier score. On the test cohort, it also gave the strongest ranking of the four models, although its ROC-AUC of 0.659 shows substantial overlap between the scores of fully paid and charged-off loans. At the threshold chosen on validation to maximise F1, XGBoost flagged 25,095 of 42,089 eventual charge-offs and also flagged 89,321 loans that were fully paid. Its precision was 21.9%. This trade-off matters if an institution plans to refer flagged cases for review. The portfolio experiment used the continuous probabilities. [Classification results](../reports/four_model_comparison.json)
+
+### Which inputs carried predictive information?
+
+On a fixed random sample of 10,000 validation loans, each predictor was shuffled five times while the remaining inputs and fitted model were held fixed. The table ranks predictors by the mean increase in Brier score after shuffling. A larger increase means predictions became less accurate when the original values were disrupted.
+
+| Classifier | Largest increase | Second | Third |
+|---|---|---|---|
+| Logistic Regression | Origination FICO midpoint (0.00301) | Recent credit enquiries (0.00121) | Annual income (0.00110) |
+| Decision Tree | Origination FICO midpoint (0.00241) | Annual income (0.00129) | Debt-to-income ratio (0.00055) |
+| Random Forest | Origination FICO midpoint (0.00244) | Annual income (0.00128) | Debt-to-income ratio (0.00103) |
+| XGBoost | Origination FICO midpoint (0.00316) | Annual income (0.00199) | Loan amount (0.00167) |
+
+These rankings measure each fitted model’s reliance on a field in this sample. Correlated fields can share information, and the test does not establish the direction or causal effect of a predictor. [Feature results](../reports/model_decisions.json)
 
 ## 4.3 Reliability of the selected probabilities
 
@@ -58,8 +71,21 @@ Tightening the loss limit from 10% to 5% of budget reduced the selected count fr
 
 Of the 2,934 loans selected under the base assumptions, 551 eventually charged off (18.78%). This is a count of observed outcomes. Dollar losses depend on principal, repayments and recoveries. The USD 2.16 million figure is an expected value under simplified contractual cash-flow assumptions; realised profit was not measured. The underprediction in Section 4.3 also gives reason for caution when interpreting compliance with an expected-loss limit. [Monthly portfolio results](../reports/monthly_portfolios_2015.json)
 
+### How the classifier changed funding decisions
+
+Each classifier scored the same twelve monthly pools using its previously selected calibration method. The optimiser used identical budgets, loss limits, instalments and cost assumptions. Every model first reproduced its published test Brier score to within 0.00000001.
+
+| Model | Loans funded | In common with XGBoost | Capital used (USD) | Estimated net value (USD) | Observed charge-offs among selected |
+|---|---:|---:|---:|---:|---:|
+| Logistic Regression | 2,967 | 2,423 | 38,674,275 | 2,219,023 | 571 (19.25%) |
+| Decision Tree | 2,827 | 2,198 | 38,675,225 | 2,461,248 | 622 (22.00%) |
+| Random Forest | 2,761 | 2,470 | 38,676,250 | 2,281,584 | 524 (18.98%) |
+| XGBoost | 2,934 | 2,934 | 38,676,625 | 2,158,215 | 551 (18.78%) |
+
+The expected values use each classifier’s own probability estimates. A larger estimate alone cannot identify the most profitable allocation. The overlap count directly measures agreement on which loans to fund. Observed charge-offs describe outcomes in the selected pools; realised net profit would require cash-flow and recovery data. [Portfolio comparison](../reports/model_decisions.json)
+
 ## 4.6 Implications and scope
 
-The prototype demonstrates that a lender can use estimated probabilities to compare funding choices under explicit constraints. The strongest classification model improved only slightly on Random Forest. The more consequential decision was how the allocation changed as the assumed cost or loss limit changed. The optimisation results reported here use the selected XGBoost model. Portfolio comparisons across all four classifiers remain outstanding.
+The prototype demonstrates that a lender can use estimated probabilities to compare funding choices under explicit constraints. The strongest classification model improved only slightly on Random Forest. The more consequential decision was how the allocation changed as the assumed cost or loss limit changed. Across the four classifiers, the share of selected loans that eventually charged off ranged from 18.78% for XGBoost to 22.00% for Decision Tree. These descriptive differences apply to the historical pools.
 
 All empirical results concern resolved, accepted US consumer loans. The exclusion of rejected and unresolved loans limits generalisation. Chronological testing measures differences across origination cohorts, while historical availability of all training outcomes at deployment dates remains unverified. Applying the system in Ghana would require local borrower data, calibration and institutional validation.
