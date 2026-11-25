@@ -16,7 +16,6 @@ from scipy.optimize import Bounds, LinearConstraint, milp
 
 from .audit import fingerprint
 from .cohort import FEATURES, parse_month, transform
-from .comparison import calibrate
 
 
 def allocate(principal, instalment, probability, budget_share=.25, loss_share=.1,
@@ -94,6 +93,8 @@ def sample_pools(source):
 
 
 def run(source, model, audit):
+    from .comparison import calibrate
+
     manifest = json.loads(audit.read_text())
     digest = fingerprint(source)
     if digest != manifest['source']['sha256'] or manifest['data_quality_blockers']:

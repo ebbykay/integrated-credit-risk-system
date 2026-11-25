@@ -6,7 +6,18 @@ Research prototype by Ebenezer Kwakye. This repository is the working home for p
 
 ## Current status
 
-A streaming data-audit command and synthetic tests are implemented. No final-study trained models, validated model-performance results, optimisation implementation, or user interface are included yet. Time-series forecasting remains conditional on evidence of historically valid data.
+The research pipeline has audited the full LendingClub source, compared four classifiers on 589,249 eligible loans and evaluated constrained whole-loan selection on twelve 2015 candidate pools. [Chapter Four](docs/CHAPTER_FOUR.md) presents the findings and limitations. The full source dataset and fitted model are stored separately from Git. Forecasting remains conditional on dated performance histories.
+
+## Compare two lending policies
+
+From the repository root, run the following with Python 3.10 or newer. The review uses the committed aggregate report and requires only the Python standard library.
+
+```bash
+PYTHONPATH=src python -m credit_risk review tighter_loss_limit
+PYTHONPATH=src python -m credit_risk review higher_cost --reference base --month 2015-01
+```
+
+Omit `--month` for the full year. The change column subtracts the reference policy from the comparison policy before rounding. Each comparison uses the same candidate loans within each month. Scenarios are `base`, `smaller_budget`, `larger_budget`, `tighter_loss_limit`, `looser_loss_limit`, `lower_loss_rate`, `higher_loss_rate`, `zero_cost` and `higher_cost`.
 
 ## Intended workflow
 
@@ -39,7 +50,7 @@ LendingClub is international research data. Results must not be presented as val
 | docs/ | Requirements, methodology, decisions, progress, and research sources |
 | data/ | Data instructions and manifests; large datasets stored externally |
 
-The source and test directories now contain the data-audit component. Other implementation directories will be added with their working components.
+The research modules and their tests are in `src/credit_risk/` and `tests/`.
 
 ## Runnable data audit (2026-11-21)
 

@@ -9,6 +9,7 @@ import tempfile
 from pathlib import Path
 
 from .audit import audit
+from .review import review
 
 
 def main(argv=None):
@@ -17,7 +18,19 @@ def main(argv=None):
     scan = commands.add_parser('audit', help='Audit a complete CSV or CSV.gz; writes aggregates only')
     scan.add_argument('input', type=Path)
     scan.add_argument('--output', type=Path, required=True)
+    compare = commands.add_parser('review', help='Compare two recorded XGBoost portfolio policies')
+    compare.add_argument('scenario', help='Policy to compare against the reference')
+    compare.add_argument('--reference', default='base')
+    compare.add_argument('--month', help='Issue month, e.g. 2015-01 (default: all months)')
+    compare.add_argument('--report', type=Path, default=Path('reports/monthly_portfolios_2015.json'))
     args = parser.parse_args(argv)
+    if args.command == 'review':
+        try:
+            print(review(args.report, args.reference, args.scenario, args.month))
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            print(f'Review failed: {exc}', file=sys.stderr)
+            return 1
+        return 0
     if args.output.resolve() == args.input.resolve():
         parser.error('Output must not overwrite the source dataset')
     if args.output.exists():

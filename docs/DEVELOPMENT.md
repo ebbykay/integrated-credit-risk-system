@@ -1,6 +1,10 @@
 # Development roadmap and handoff
 
-Updated: 2026-11-21.
+Updated 2026-11-25.
+
+## Current handoff
+
+The four-model comparison, portfolio evaluation and Chapter Four results are complete. The `review` command compares recorded allocations by policy and issue month. The next step is to exercise the batch workflow from a clean checkout with the private inputs and verify that a newly generated report can be reviewed through the same command. Historical outcome timing and validation on Ghanaian loans remain open.
 
 ## Completed
 
@@ -10,7 +14,7 @@ Updated: 2026-11-21.
 - Implemented synthetic tests for split boundaries, duplicates, unresolved labels, source summary rows, compressed/uncompressed equivalence, malformed schema and source/output overwrite protection.
 - Added GitHub Actions checks for Python 3.10 and 3.12; remote execution status must be checked separately.
 
-## Current status
+## Initial audit status (2026-11-21)
 
 Data foundation implemented. See `reports/full_file_audit_2026_11_21.json` for the complete scan and `reports/DATA_AUDIT.md` for interpretation. Source records and original datasets are kept outside Git.
 
@@ -25,7 +29,7 @@ No final-study models have been trained. Earlier package models used a different
 - Full-source audit executed against the 392,582,231-byte original compressed dataset. The first pass flagged an undated section heading; inspection identified the exact non-loan heading, which was added to the tested exclusion rule before the final rerun.
 - Report includes the source SHA-256 and auditor source-code SHA-256. Exact counts and scan status are in the report.
 
-## Next concrete task
+## Planned work after the initial audit
 
 Build and test the approved-feature transformation and modelling-cohort export. Validate field availability and essential ranges; derive FICO midpoint and credit-history age; exclude outcome and post-origination fields from predictors. Keep source record references private. Fit imputers and encoders only on development data.
 
@@ -75,3 +79,7 @@ Added the [Chapter Four draft](CHAPTER_FOUR.md) and [spoken results segment](DEF
 ## Predictor importance and funding decisions
 
 Completed both outstanding comparisons in [Chapter Four](CHAPTER_FOUR.md). The [aggregate results](../reports/model_decisions.json) record all five shuffles per predictor, allocation totals and six pairwise overlaps. Run `PYTHONPATH=src python -m credit_risk.model_decisions SOURCE_CSV_GZ data/processed/modelling.csv.gz artifacts/comparison-v1/selected.joblib reports` to print the report. Supply the audited compressed source file as the first argument.
+
+## Portfolio policy review
+
+Added the standard-library `review` command and updated the repository entry point documentation. A test run exposed an eager XGBoost import in the allocation module. Loading calibration code when model scoring starts lets the independent solver tests run without XGBoost. All ten local tests and syntax checks passed on Python 3.12. Verified a monthly review with third-party packages disabled and an annual comparison against the published totals.
