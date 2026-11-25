@@ -51,3 +51,7 @@ The private cohort export ran on the fingerprinted full source. All four partiti
 ## Four-model evaluation completed
 
 Trained all four classifiers, selected XGBoost by validation Brier score and evaluated the locked choices on 282,787 test loans. Aggregate results and version details are in reports/four_model_comparison.json. Six unit tests passed, the F1 threshold check matched exhaustive enumeration on a small example, and the saved local model produced probabilities after reload. Next implement the binary portfolio allocation experiment with independent feasibility checks. Uncertainty estimates and calibration diagnostics remain for the final research report.
+
+## Portfolio experiment implementation
+
+The portfolio command connects the selected model to monthly 2015 candidate pools, a binary mixed-integer solver and three benchmarks. Added exhaustive small-case tests. The private source and model workspace was unavailable during implementation. The empirical portfolio run and verification of its aggregate report are pending. Reproduce with the README command in the model environment.
