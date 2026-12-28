@@ -13,6 +13,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 
 from .audit import fingerprint
+from .cohort import verified_cohort_hash
 from .comparison import FEATURES, calibrate, candidates, logits, preprocessing
 from .portfolio import allocate, sample_pools, transform
 
@@ -59,8 +60,9 @@ def run(source, cohort, model_path, reports):
         return json.loads((reports / name).read_text())
     audit = read('full_file_audit_2026_11_21.json')
     spec = read('four_model_comparison.json')
-    if fingerprint(source) != audit['source']['sha256'] or fingerprint(cohort) != spec['cohort_sha256']:
+    if fingerprint(source) != audit['source']['sha256']:
         raise ValueError('Input fingerprint mismatch')
+    cohort_hash = verified_cohort_hash(cohort, spec)
     data = pd.read_csv(cohort)
     dev, cal, val, test = [data[data.partition == k] for k in ('development','calibration','validation','test')]
     sample = val.sample(n=10000, random_state=42)
@@ -89,7 +91,7 @@ def run(source, cohort, model_path, reports):
             summary[name]['observed_charge_offs'] += int(labels[mask].sum())
         for a,b in combinations(models,2):
             overlap[a+' / '+b] += int((masks[a] & masks[b]).sum())
-    return dict(source_sha256=audit['source']['sha256'], cohort_sha256=spec['cohort_sha256'],
+    return dict(source_sha256=audit['source']['sha256'], cohort_sha256=cohort_hash,
                 model_sha256=fingerprint(model_path), validation_sample=10000, sample_seed=42,
                 permutation_brier_increases=changes, base_portfolios=summary, intersection_counts=overlap)
 

@@ -1,10 +1,10 @@
 # Development roadmap and handoff
 
-Updated 2026-11-25.
+Updated 2026-12-28.
 
 ## Current handoff
 
-The four-model comparison, portfolio evaluation and Chapter Four results are complete. The `review` command compares recorded allocations by policy and issue month. The next step is to exercise the batch workflow from a clean checkout with the private inputs and verify that a newly generated report can be reviewed through the same command. Historical outcome timing and validation on Ghanaian loans remain open.
+The four-model comparison, portfolio evaluation and Chapter Four results are complete. The `review` command compares recorded allocations by policy and issue month. The full replay passed. Next, expose the verified monthly comparisons in a local interactive decision-support view. Historical outcome timing and validation on Ghanaian loans remain open.
 
 ## Completed
 
@@ -83,3 +83,9 @@ Completed both outstanding comparisons in [Chapter Four](CHAPTER_FOUR.md). The [
 ## Portfolio policy review
 
 Added the standard-library `review` command and updated the repository entry point documentation. A test run exposed an eager XGBoost import in the allocation module. Loading calibration code when model scoring starts lets the independent solver tests run without XGBoost. All ten local tests and syntax checks passed on Python 3.12. Verified a monthly review with third-party packages disabled and an annual comparison against the published totals.
+
+## 2026-12-28 full replay
+
+Retrieved the research modules and reference reports at ed0573a from GitHub into a clean workspace. Removed the random filename and timestamp from gzip exports. Two exports of the audited source produced identical compressed bytes for 589,249 loans. The original cohort fingerprint remains valid alongside the verified replay fingerprint. Diagnostics and model comparisons record the actual input hash.
+
+All four test metric sets matched exactly. The selected XGBoost binary and the entire 108-result portfolio report matched the original bytes. The review command read the regenerated report and showed 605 fewer funded loans under the tighter limit. The new verifier passed, as did 13 local tests and compilation. See the [replay instructions](../README.md#verify-a-full-replay). Historical observability and Ghanaian validation remain open.

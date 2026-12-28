@@ -2,6 +2,7 @@
 import argparse
 import csv
 import gzip
+import io
 import json
 import math
 import os
@@ -68,7 +69,12 @@ def export(source, output, manifest):
     os.close(fd)
     try:
         opener = gzip.open if source.suffix == '.gz' else open
-        with opener(source, 'rt', encoding='utf-8-sig', newline='') as src, gzip.open(name, 'wt', newline='') as dst:
+        with (
+            opener(source, 'rt', encoding='utf-8-sig', newline='') as src,
+            open(name, 'wb') as raw,
+            gzip.GzipFile(filename='', mode='wb', fileobj=raw, mtime=0, compresslevel=9) as compressed,
+            io.TextIOWrapper(compressed, encoding='utf-8', newline='') as dst,
+        ):
             reader = csv.reader(src)
             header = next(reader)
             indexes = {field: header.index(field) for field in REQUIRED}
@@ -93,6 +99,14 @@ def export(source, output, manifest):
         Path(name).unlink(missing_ok=True)
     return {'source_sha256': expected['source']['sha256'], 'partitions': splits,
             'missing_or_invalid_counts': counts, 'features': FEATURES}
+
+
+def verified_cohort_hash(path, comparison):
+    """Accept only the recorded original export or its verified deterministic replay."""
+    digest = fingerprint(path)
+    if digest not in (comparison['cohort_sha256'], comparison.get('replay_cohort_sha256')):
+        raise ValueError('Cohort differs from model comparison')
+    return digest
 
 
 def main():

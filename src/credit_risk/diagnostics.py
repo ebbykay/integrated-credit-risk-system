@@ -10,13 +10,13 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 
 from .audit import fingerprint
+from .cohort import verified_cohort_hash
 from .comparison import FEATURES, calibrate, candidates, logits, preprocessing
 
 
 def run(cohort, model, comparison):
     prior = json.loads(comparison.read_text())
-    if fingerprint(cohort) != prior['cohort_sha256']:
-        raise ValueError('Cohort differs from model comparison')
+    cohort_hash = verified_cohort_hash(cohort, prior)
     data = pd.read_csv(cohort)
     dev, cal, test = [data.loc[data.partition == split] for split in ('development', 'calibration', 'test')]
     saved = joblib.load(model)
@@ -47,7 +47,7 @@ def run(cohort, model, comparison):
     draws = rng.integers(len(monthly), size=(10000, len(monthly)))
     boot = monthly['sum'].to_numpy()[draws].sum(axis=1) / monthly['count'].to_numpy()[draws].sum(axis=1)
     slope = LogisticRegression(C=1e6).fit(logits(xgb), y)
-    return dict(test_loans=len(y), cohort_sha256=prior['cohort_sha256'], model_sha256=fingerprint(model),
+    return dict(test_loans=len(y), cohort_sha256=cohort_hash, model_sha256=fingerprint(model),
                 calibration_bands=bands, mean_prediction=float(xgb.mean()), observed=float(y.mean()),
                 calibration_intercept=float(slope.intercept_[0]), calibration_slope=float(slope.coef_[0,0]),
                 brier_difference_xgb_minus_rf=float(delta.mean()),

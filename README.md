@@ -102,3 +102,18 @@ PYTHONPATH=src python -m credit_risk.portfolio data/raw/accepted_2007_to_2018Q4.
 ```
 
 Each 2015 month supplies up to 1,000 randomly sampled eligible loans. For each candidate, the model scores the original feature list and the solver separately uses principal and contractual instalment. Each run reports capital used, expected loss, hypothetical expected net value, observed charge-off share among selected loans, solver status and gap. Compare the optimiser with lowest-risk and highest-expected-value rankings and the mean of 100 random orderings under the same constraints. All benchmarks skip negative-value loans. The nine scenarios vary one budget, loss or cost assumption at a time. A positive solver gap gives a feasible incumbent with a stated bound on optimality.
+
+## Verify a full replay
+
+Use the original audited gzip file and a fresh output directory. The verified Linux run used Python 3.12.16, NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0, SciPy 1.17.0 and xgboost-cpu 3.4.1. From the repository root run
+
+```bash
+export PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2
+python -m credit_risk.cohort data/raw/accepted_2007_to_2018Q4.csv.gz data/processed/replay.csv.gz reports/full_file_audit_2026_11_21.json
+python -m credit_risk.comparison data/processed/replay.csv.gz artifacts/replay
+python -m credit_risk.portfolio data/raw/accepted_2007_to_2018Q4.csv.gz artifacts/replay/selected.joblib reports/full_file_audit_2026_11_21.json > artifacts/replay/monthly.json
+python -m credit_risk.verify data/processed/replay.csv.gz artifacts/replay
+python -m credit_risk review tighter_loss_limit --report artifacts/replay/monthly.json
+```
+
+Verification checks the cohort and fitted model fingerprints, software versions, model metrics and all monthly results. Counts and identifiers must match exactly. Floating-point comparisons allow relative tolerance 1e-12 or absolute tolerance 1e-10. Different compression or serialisation environments may produce a fingerprint mismatch even with comparable metrics.
