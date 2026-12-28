@@ -4,7 +4,7 @@ Updated 2026-12-28.
 
 ## Current handoff
 
-The four-model comparison, portfolio evaluation and Chapter Four results are complete. The `review` command compares recorded allocations by policy and issue month. The full replay passed. Next, expose the verified monthly comparisons in a local interactive decision-support view. Historical outcome timing and validation on Ghanaian loans remain open.
+The four-model comparison, portfolio evaluation and Chapter Four results are complete. The `review` command compares recorded allocations by policy and issue month. The full replay passed. The offline dashboard now displays verified monthly comparisons. Next, review usability with a lending practitioner and check which assumptions need local calibration. Historical outcome timing and validation on Ghanaian loans remain open.
 
 ## Completed
 
@@ -89,3 +89,7 @@ Added the standard-library `review` command and updated the repository entry poi
 Retrieved the research modules and reference reports at ed0573a from GitHub into a clean workspace. Removed the random filename and timestamp from gzip exports. Two exports of the audited source produced identical compressed bytes for 589,249 loans. The original cohort fingerprint remains valid alongside the verified replay fingerprint. Diagnostics and model comparisons record the actual input hash.
 
 All four test metric sets matched exactly. The selected XGBoost binary and the entire 108-result portfolio report matched the original bytes. The review command read the regenerated report and showed 605 fewer funded loans under the tighter limit. The new verifier passed, as did 13 local tests and compilation. See the [replay instructions](../README.md#verify-a-full-replay). Historical observability and Ghanaian validation remain open.
+
+## Offline dashboard
+
+Added an offline HTML builder using the two published aggregate reports. The default view compares the base policy with the tighter expected-loss limit. Chromium checks covered all 117 combinations of nine policies and thirteen issue periods against the monthly data, mobile navigation, all eight chart measures and the four-model table. All 14 local tests and compilation passed. The dashboard displays historical policy runs. New assumptions require a fresh optimisation run.

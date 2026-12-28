@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credit Risk | Portfolio review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f8;color:#142e41;font:15px/1.5 Inter,Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102c3c;color:white}
+nav,main{width:min(1180px,92%);margin:auto}
+nav,.row,.legend,.brand{display:flex;align-items:center;gap:20px}
+nav{height:72px;gap:34px}
+.brand{font-weight:700;font-size:19px;gap:10px;margin-right:20px}
+.logo{display:flex;align-items:end;gap:3px;height:26px;transform:skew(-12deg)}
+.logo i{width:6px;background:#55d8b8;height:45%}
+.logo i:nth-child(2){height:72%}.logo i:last-child{height:100%}
+button,select{font:inherit;cursor:pointer}
+nav button{height:100%;border:0;border-bottom:3px solid transparent;background:none;color:#bbccd5;padding:3px 0 0}
+nav button[aria-pressed=true]{color:white;border-color:#55d8b8}
+main{padding:30px 0 50px}
+h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-1px}h2{font-size:18px;letter-spacing:-.3px}
+p,small,label,th,.legend{color:#546b7a;font-size:14px}
+.row{justify-content:space-between;flex-wrap:wrap}
+.filters,.cards{display:grid;gap:16px;margin:20px 0}
+.filters{grid-template-columns:1fr 1fr .75fr}
+label{display:block;font-weight:600;font-size:13px}
+select,.panel,.cards article{background:white;border:1px solid #dbe3e7;border-radius:12px}
+select{color:#163647;display:block;width:100%;padding:11px;font-size:15px;font-weight:500;margin-top:5px;border-radius:7px}
+.cards{grid-template-columns:repeat(4,1fr)}
+.cards article{padding:18px 20px}
+strong{display:block;font-size:clamp(22px,2.2vw,32px);letter-spacing:-1px;margin:5px 0}
+small{font-size:13px}
+.panel{padding:22px;margin:18px 0}
+.legend{gap:16px;margin:14px 0;flex-wrap:wrap;font-size:13px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
+#metric{width:auto;margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap}
+td,th{text-align:right;padding:12px;border-bottom:1px solid #e7edf0}
+th{font-size:13px;font-weight:600;background:#f5f8fa}
+td:first-child,th:first-child{text-align:left}
+tbody tr:last-child td{border:0}
+#chart{display:flex;min-width:610px;height:232px;padding:20px 0 28px 70px;position:relative;gap:1%}
+.grid{position:absolute;left:70px;right:0;border-top:1px solid #e1e8eb}
+.grid span{position:absolute;right:calc(100% + 9px);top:-10px;color:#597080;font-size:12px}
+.group{position:relative;flex:1;display:flex;align-items:end;justify-content:center;gap:4px}
+.bar{width:33%;max-width:52px;border-radius:4px 4px 0 0;z-index:1}
+.group small{position:absolute;top:103%}
+.group:hover,.group:focus{background:#e7eff3}
+#detail{min-height:23px;text-align:center;font-size:13px}
+#summary{color:#176457;font-weight:600;margin-top:14px}
+#models .panel{margin-top:24px}
+footer{font-size:13px;color:#536977;margin-top:22px}
+@media(max-width:800px){.cards{grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr 1fr}.filters label:last-child{grid-column:span 2}nav{gap:18px}.brand{margin:0;font-size:16px}nav button{font-size:14px}.panel{padding:15px}.cards article{padding:12px}.cards,.filters{gap:9px}h1{font-size:26px}strong{font-size:20px}.cards p{font-size:13px}main{padding-top:20px}}
+@media(max-width:480px){nav{gap:13px}.brand{font-size:15px}.logo{display:none}select{font-size:13px;padding:9px 5px}.filters label{min-width:0}strong{font-size:18px}.cards small{font-size:11px}#chart.single{min-width:0}}
+</style>
+<header><nav><div class="brand"><span class="logo"><i></i><i></i><i></i></span>Credit Risk</div>
+<button id="portfolioTab" aria-pressed="true">Portfolio</button><button id="modelsTab" aria-pressed="false">Model performance</button></nav></header>
+<main>
+<section id="portfolio">
+<h1>Portfolio comparison</h1>
+<p>2015 LendingClub loans · XGBoost · 1,000 candidates per month</p>
+<div class="filters">
+<label>Reference policy<select id="reference"></select></label>
+<label>Comparison policy<select id="comparison"></select></label>
+<label>Issue period<select id="period"><option value="">Full year 2015</option></select></label>
+</div>
+<div class="cards" id="cards" aria-live="polite"></div>
+<div class="panel">
+<div class="row"><h2>Policy outcomes</h2><select aria-label="Chart measure" id="metric"></select></div>
+<div id="legend" class="legend"></div>
+<div class="scroll"><div id="chart"></div></div><p id="detail"></p>
+</div>
+<div class="panel"><h2>Funding and risk</h2><p id="summary"></p>
+<div class="scroll"><table><thead><tr><th>Measure</th><th>Reference</th><th>Comparison</th><th>Change</th></tr></thead><tbody id="results"></tbody></table></div>
+</div>
+<p>Base assumptions use 25% of requested capital, an expected-loss limit of 10% of budget, a 60% loss rate on charged-off principal and 10% cost over the term. Each alternative changes one assumption.</p>
+</section>
+<section id="models" hidden>
+<h1>Model performance</h1><p>2015 test cohort · 282,787 resolved loans · 36-month term</p>
+<div class="panel"><h2>Charge-off prediction</h2><div class="scroll"><table><thead><tr><th>Classifier</th><th>Brier score</th><th>ROC AUC</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody id="scores"></tbody></table></div></div>
+<div class="panel"><h2>Why XGBoost?</h2><p>XGBoost had the lowest validation Brier score. A lower score means the predicted probabilities were closer to the observed outcomes. On the test cohort, XGBoost predicted 13.03% charge-offs on average and 14.88% occurred. Underestimating risk can also understate expected portfolio losses.</p></div>
+<p>Precision measures how often a flagged loan charged off. Recall measures the share of all charge-offs flagged. F1 balances the two. ROC AUC measures how well the model ranks risky loans. Portfolio selection uses probabilities directly.</p>
+</section>
+<footer>US research data · All amounts in USD · Expected net value and loss are estimates. Observed charge-offs count loans that eventually charged off. Ghanaian lending requires local validation.</footer>
+</main>
+<script>
+const data = /*REPORT_DATA*/;
+const el = id => document.getElementById(id);
+const labels = {base:'Base policy',smaller_budget:'10% budget',larger_budget:'50% budget',tighter_loss_limit:'5% loss limit',looser_loss_limit:'15% loss limit',lower_loss_rate:'40% loss rate',higher_loss_rate:'100% loss rate',zero_cost:'Zero term cost',higher_cost:'20% term cost'};
+const measures = {count:'Loans funded',capital:'Capital used',expected_loss:'Expected loss',expected_net_value:'Expected net value',charged:'Observed charge-offs',rate:'Charge-off share',budget:'Capital budget',limit:'Expected-loss limit'};
+const months = Object.keys(data.months);
+const monthName = key => new Date(key+'-01T12:00:00Z').toLocaleString('en-US',{month:'short',timeZone:'UTC'});
+const colors = ['#345978','#008975'];
+const number = new Intl.NumberFormat('en-US',{maximumFractionDigits:0});
+function format(key,value,change=false){
+    const sign = value < 0 ? '−' : change && value > 0 ? '+' : '';
+    if(value === null) return '—';
+    if(key==='rate') return sign+(Math.abs(value)*100).toFixed(2)+(change?' pp':'%');
+    const prefix = ['count','charged'].includes(key) ? '' : '$';
+    return sign+prefix+number.format(Math.abs(value));
+}
+function total(keys,policy){
+    const result = {};
+    for(const month of keys){
+        for(const [field,value] of Object.entries(data.months[month][policy])){
+            result[field] = (result[field] || 0) + value;
+        }
+    }
+    result.rate = result.count ? result.charged/result.count : null;
+    return result;
+}
+function chart(keys,policies){
+    const metric = el('metric').value;
+    const pairs = keys.map(key=>policies.map(policy=>total([key],policy)[metric]));
+    const max = Math.max(1e-6,...pairs.flat());
+    const unit = 10**Math.floor(Math.log10(max/4));
+    const step = Math.ceil(max/4/unit)*unit;
+    const area = el('chart');
+    area.replaceChildren();
+    area.classList.toggle('single',keys.length===1);
+    for(let i=0;i<=4;i++){
+        const grid = document.createElement('div');
+        grid.className='grid';
+        grid.style.bottom=(28+46*i)+'px';
+        const value=i*step;
+        const tick = value>=1000000 ? '$'+(value/1e6).toFixed(1)+'M' : value>=1000 ? '$'+value/1000+'k' : format(metric,value);
+        grid.innerHTML='<span>'+tick+'</span>';
+        area.append(grid);
+    }
+    el('legend').innerHTML=policies.map((p,i)=>'<span><i class="dot" style="background:'+colors[i]+'"></i>'+labels[p]+'</span>').join('');
+    pairs.forEach((values,index)=>{
+        const group=document.createElement('div');
+        group.className='group';
+        group.tabIndex=0;
+        const name=monthName(keys[index]);
+        const description=name+' · '+values.map((v,i)=>labels[policies[i]]+' '+format(metric,v)).join('  /  ');
+        group.setAttribute('aria-label',description);
+        group.onfocus=group.onmouseenter=group.onclick=()=>el('detail').textContent=description;
+        values.forEach((value,i)=>{
+            const bar=document.createElement('div');
+            bar.className='bar';
+            bar.style.background=colors[i];
+            bar.style.height=value/(4*step)*100+'%';
+            group.append(bar);
+        });
+        group.insertAdjacentHTML('beforeend','<small>'+name+'</small>');
+        area.append(group);
+    });
+    area.lastElementChild.onfocus();
+}
+function render(){
+    const keys=el('period').value ? [el('period').value] : months;
+    const policies=[el('reference').value,el('comparison').value];
+    const [a,b]=policies.map(policy=>total(keys,policy));
+    const diff=key=>format(key,a[key]===null || b[key]===null ? null : b[key]-a[key],true);
+    el('cards').innerHTML=Object.keys(measures).slice(0,4).map(key=>
+        '<article><p>'+measures[key]+'</p><strong>'+format(key,b[key])+'</strong><small>'+diff(key)+' vs reference</small></article>').join('');
+    el('results').innerHTML=Object.keys(measures).map(key=>
+        '<tr><td>'+measures[key]+'</td><td>'+format(key,a[key])+'</td><td>'+format(key,b[key])+'</td><td>'+diff(key)+'</td></tr>').join('');
+    el('summary').textContent=labels[policies[1]]+' used '+(100*b.capital/b.budget).toFixed(1)+'% of the budget and '+(100*b.expected_loss/b.limit).toFixed(1)+'% of the expected-loss limit.';
+    chart(keys,policies);
+}
+for(const [key,name] of Object.entries(labels)){
+    for(const id of ['reference','comparison']) el(id).add(new Option(name,key));
+}
+el('comparison').value='tighter_loss_limit';
+for(const key of months) el('period').add(new Option(monthName(key)+' 2015',key));
+for(const [key,name] of Object.entries(measures)) el('metric').add(new Option(name,key));
+el('metric').value='expected_net_value';
+document.querySelectorAll('select').forEach(select=>select.onchange=render);
+for(const id of ['portfolio','models']){
+    el(id+'Tab').onclick=()=>{
+        for(const page of ['portfolio','models']){
+            el(page).hidden=page!==id;
+            el(page+'Tab').setAttribute('aria-pressed',String(page===id));
+        }
+    };
+}
+el('scores').innerHTML=Object.entries(data.models).map(([name,m])=>
+    '<tr><td>'+name+'</td><td>'+m.brier.toFixed(6)+'</td><td>'+m.roc_auc.toFixed(4)+'</td><td>'+format('rate',m.precision)+'</td><td>'+format('rate',m.recall)+'</td><td>'+m.f1.toFixed(4)+'</td></tr>').join('');
+render();
+</script>
+</html>

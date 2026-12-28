@@ -8,6 +8,12 @@ Research prototype by Ebenezer Kwakye. This repository is the working home for p
 
 The research pipeline has audited the full LendingClub source, compared four classifiers on 589,249 eligible loans and evaluated constrained whole-loan selection on twelve 2015 candidate pools. [Chapter Four](docs/CHAPTER_FOUR.md) presents the findings and limitations. The full source dataset and fitted model are stored separately from Git. Forecasting remains conditional on dated performance histories.
 
+## Offline dashboard
+
+Run `python app/build.py artifacts/dashboard.html` from the repository root and open the generated file in your browser. Choose a new filename for each build. Python's standard library and the two committed aggregate reports are sufficient.
+
+Choose a reference policy, a comparison policy and an issue period. The cards show the comparison policy and its change from the reference. Hover, tap or focus a group of bars for exact monthly values. The model tab covers the full 2015 test cohort. Portfolio controls apply to the sampled XGBoost pools. Annual charge-off shares use total charge-offs divided by total funded loans.
+
 ## Compare two lending policies
 
 From the repository root, run the following with Python 3.10 or newer. The review uses the committed aggregate report and requires only the Python standard library.
@@ -46,7 +52,7 @@ LendingClub is international research data. Results must not be presented as val
 | notebooks/ | Exploration; reusable logic belongs in source modules |
 | tests/ | Leakage, split, probability, optimisation, and integration checks |
 | reports/ | Traceable metrics, figures, model cards, and research outputs |
-| app/ | Decision-support interface once core components are validated |
+| app/ | Offline portfolio dashboard and build script |
 | docs/ | Requirements, methodology, decisions, progress, and research sources |
 | data/ | Data instructions and manifests; large datasets stored externally |
 

@@ -50,3 +50,7 @@ Use Brier score for selection because the allocation model takes charge-off prob
 Use retrospective cohort description for this dataset. The audited series records eventual outcomes grouped by month of issue. Historical availability of those labels at each forecast origin has not been established. The 2012–2013 development period provides only 24 issue months against the proposed minimum of 36 observable months. Reconsider forecasting if a dated performance history and a suitable evaluation window become available.
 
 Annual charge-off shares among eligible resolved loans were 5,903/43,470 (13.58%) in 2012, 12,378/100,422 (12.33%) in 2013, 22,315/162,570 (13.73%) in 2014 and 42,089/282,787 (14.88%) in 2015. These figures aggregate monthly counts in reports/full_file_audit_2026_11_21.json.
+
+## Offline portfolio review
+
+Use a self-contained local HTML file so a reviewer can explore verified comparisons without installing modelling dependencies or accessing loan records. Restrict controls to recorded policies. Keep the full-cohort model metrics separate from the sampled XGBoost allocations.
