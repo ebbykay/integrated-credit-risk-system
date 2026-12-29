@@ -35,7 +35,7 @@ def load_pool(month, rows, saved):
     problems = {
         'payment_components_disagree': int((np.abs(cash['total_pymnt'] - parts) > 1).sum()),
         'funded_amount_differs': int((cash['funded_amnt'] != principal).sum())}
-    return dict(month=month, principal=principal, instalment=column('installment'),
+    return dict(month=month, rows=rows, principal=principal, instalment=column('installment'),
                 probability=score_pool(saved, month, rows),
                 charged=np.array([r['loan_status'] == 'Charged Off' for r in rows]),
                 received=cash['total_pymnt'] - cash['collection_recovery_fee']), problems
@@ -100,8 +100,8 @@ def summarise(totals, limits):
             bool(r['realised_charge_off_loss'] > cap) for r, cap in zip(totals, limits)))
 
 
-def evaluate(pools, multiplier=1.0):
-    """Apply the base policy and two rankings to every pool."""
+def monthly_outcomes(pools, multiplier=1.0):
+    """Apply the base policy and two rankings to every pool, keeping months separate."""
     totals, limits = {}, []
     for pool in pools:
         a, m = pool['principal'], pool['instalment']
@@ -116,7 +116,21 @@ def evaluate(pools, multiplier=1.0):
             masks[name] = fill(order, a, loss, value, report['budget'], report['loss_limit'])
         for name, mask in masks.items():
             totals.setdefault(name, []).append(outcome(pool, mask, p))
+    return totals, limits
+
+
+def evaluate(pools, multiplier=1.0):
+    totals, limits = monthly_outcomes(pools, multiplier)
     return {name: summarise(rows, limits) for name, rows in totals.items()}
+
+
+def selection_multiplier(result):
+    """Capital-weighted observed over predicted rate among the optimiser's loans."""
+    chosen = result['optimiser']
+    multiplier = ratio(chosen['observed_charged_capital'], chosen['predicted_charged_capital'])
+    if not multiplier:
+        raise ValueError('No charge-offs among loans selected from validation pools')
+    return multiplier
 
 
 def price_bands(pools, bands=5):
@@ -144,11 +158,7 @@ def run(source, model, reports):
         return load_pools(source, saved, first, last, sum(audit['partitions'][name].values()))
     earlier, earlier_checks = cohort('validation', '2014-07', '2014-12')
     before = evaluate(earlier)
-    # Capital weights match the quantity limited by the expected-loss constraint.
-    multiplier = ratio(before['optimiser']['observed_charged_capital'],
-                       before['optimiser']['predicted_charged_capital'])
-    if not multiplier:
-        raise ValueError('No charge-offs among loans selected from validation pools')
+    multiplier = selection_multiplier(before)
     pools, checks = cohort('test', '2015-01', '2015-12')
     return dict(
         source_sha256=audit['source']['sha256'], model_sha256=monthly['model_sha256'],

@@ -61,7 +61,26 @@ Report predicted and observed charge-off rates among selected loans beside every
 
 Keep the published allocations and feature policy unchanged. Payment and recovery fields may be read for evaluation and never as model inputs. The backtest estimates a probability multiplier on loans selected from July–December 2014 and applies it unchanged to 2015. This is an additional experiment and does not replace the published results.
 
-Awaiting approval: adding the contractual rate to a model used for allocation, charging the term cost on charged-off loans, and discounting cash flows. The 2015 outcomes have now informed this analysis, so a later remedy evaluated on them must be described as a follow-up.
+Awaiting approval: adopting a model that uses the contractual rate, charging the term cost on charged-off loans, and discounting cash flows. The 2015 outcomes have now informed this analysis, so a later remedy evaluated on them must be described as a follow-up.
+
+## 2026-12-29 interest rate experiment protocol
+
+The project owner approved testing the interest rate as a separate experiment. The published model, its 16 features and all published results stay unchanged. This protocol was written before any run on real loans.
+
+**Question.** Does adding the contractual interest rate reduce the gap between predicted and observed risk among the loans the optimiser selects?
+
+**Design.** Fit the published XGBoost settings on the same 2012–2013 loans with one added input, `int_rate`. Calibrate with the sigmoid method on January–June 2014. Apply the base policy to the same monthly pools. Compare against the published model, a model using the rate alone, and the published model with the 2014 probability multiplier.
+
+**Rule, using July–December 2014 only.** The rate model is supported if both conditions hold:
+
+1. The 95% interval for the paired change in Brier score lies below zero (across loans).
+2. Its selection gap is smaller in absolute size, and the 95% interval for the change lies below zero (resampling issue months).
+
+**Reporting.** Report the 2015 selection gap and realised net value with paired month intervals, whichever way the rule falls. The 2015 outcomes prompted this question, so these results are a follow-up and not an untouched test. Six validation months give an imprecise interval. Any adoption needs separate approval.
+
+An earlier version of the rule compared point estimates. On synthetic lenders whose rates were random, it wrongly supported the rate model in 4 of 25 cases. The rule above did so in none, and still supported it in all 25 cases where the rate carried strong risk information. A weaker real effect could be missed.
+
+**Interpretation limits.** The rate is known when the optimiser runs, because the instalment already depends on it. It also contains the lender's own risk assessment, so a gain would partly reflect LendingClub's judgement. An institution could use such a model to choose among priced loans, but not to set the price itself. The Brier interval treats loans as independent.
 
 ## 2026-12-29 research assessment
 

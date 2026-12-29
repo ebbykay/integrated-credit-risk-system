@@ -175,6 +175,16 @@ PYTHONPATH=src python -m credit_risk.evaluation data/processed/replay.csv.gz art
 
 The backtest measures losses and repayments from recorded cash flows, compares prediction errors across price bands, and tests a probability adjustment estimated on 2014 portfolios. The evaluation adds log loss, KS and Gini for all four classifiers. Both write aggregates only. Neither has yet been run on the real data.
 
+## Test the interest rate as a model input
+
+This separate experiment adds the contractual interest rate to the published XGBoost settings and changes nothing else. The [protocol and decision rule](docs/DECISIONS.md) were fixed before any run on real loans. It needs the same private files and environment as the backtest:
+
+```bash
+PYTHONPATH=src python -m credit_risk.rate_experiment data/raw/accepted_2007_to_2018Q4.csv.gz artifacts/replay/selected.joblib > artifacts/rate_experiment.json
+```
+
+Read `decision_2014` first, then `test_change_from_published`. The command first confirms that it can reproduce the published test Brier score. It has not yet been run on the real data and does not alter any published result.
+
 ## Verify a full replay
 
 Use the original audited gzip file and a fresh output directory. The verified Linux run used Python 3.12.16, NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0, SciPy 1.17.0 and xgboost-cpu 3.4.1. Install these with `python -m pip install -r requirements-replay.txt`. From the repository root run
