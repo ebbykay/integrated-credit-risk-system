@@ -1,0 +1,24 @@
+# Changelog
+
+Notable changes for users of the research code and prototype. Session notes are in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+
+## Unreleased
+
+- Risk engine: default correlation, loss distribution, stress tests and risk grades
+- Measurement of loss severity, exposure, repayment and default timing, awaiting the real data
+- Vintage analysis and forecasting gates fixed in advance
+- Notebook replays the published portfolios and measures outcomes
+- Status, roadmap, architecture, data, validation, risk and optimisation documents
+
+## 2026-12-29
+
+- Case list with search and status filters (#4)
+- Interest rate experiment and Colab notebook (#3)
+- Selection risk analysis, corrected Chapter Four, loan-level backtest and extended metrics (#2)
+- Fixed a server error on oversized record numbers (#2)
+
+## Earlier
+
+- Local workspace with accounts, review, linked corrections and case timeline
+- Offline dashboard, batch planner, plan assistant and supervised risk review
+- Whole-loan portfolio selection, four-model comparison and full source audit (#1)

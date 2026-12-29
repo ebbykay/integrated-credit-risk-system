@@ -1,0 +1,39 @@
+# Project status — 2026-12-29
+
+What works, what is only partly shown, and what is missing. Evidence links follow each claim. Work order is in the [roadmap](DEVELOPMENT_ROADMAP.md).
+
+**Validated** means run on the real LendingClub file with results committed. **Tested** means the code passes tests on synthetic loans and has not yet run on the real file.
+
+| Component | Status | Evidence or gap |
+|---|---|---|
+| Source audit | Validated | 2,260,701 rows, fingerprinted. [Audit](../reports/DATA_AUDIT.md) |
+| Cohort and 16 features | Validated | 589,249 loans in four time-ordered partitions. [Dictionary](DATA_DICTIONARY.md) |
+| Four classifiers | Validated | Test ROC-AUC 0.659 for XGBoost. [Validation](MODEL_VALIDATION.md) |
+| Probability calibration | Validated, weak in 2015 | Predicts 13.0% against 14.9% observed |
+| Extended metrics (log loss, KS) | Tested | Needs the Colab run |
+| Portfolio optimiser | Validated as an algorithm | Matches exhaustive search on small cases. [Method](OPTIMISATION_METHODOLOGY.md) |
+| Risk of the selected loans | **Defective** | 18.8% charged off against 11.8% predicted. Chance is a very unlikely explanation. [Risk method](RISK_METHODOLOGY.md) |
+| Correction using the interest rate | Tested | Protocol fixed, needs the Colab run |
+| Loss given default, exposure at default | Tested | The 60% loss rate remains an assumption until measured |
+| Expected loss, unexpected loss, stress tests | Computed from published totals | [Report](../reports/credit_risk_engine.json) |
+| Risk grades and score | Computed from published totals | Observed rates rise with every grade |
+| Vintage analysis and default timing | Tested | Needs the Colab run |
+| Time series forecasting | **Missing**, conditional | Must pass the [gates](DECISIONS.md) first |
+| Survival analysis | Missing | Follows the timing check |
+| Local workspace and dashboard | Working prototype | Synthetic cases only. [Guide](../app/WORKSPACE.md) |
+| Plan assistant and risk review | Working prototype | Rule-based, runs offline |
+| Fairness assessment | Missing | The source has no protected attributes |
+| Validation outside US loans | Missing | Needs local lender data |
+
+## Research objectives
+
+| Objective in the title | Position |
+|---|---|
+| Credit risk prediction | Met, with modest discrimination |
+| Portfolio optimisation | Implemented. Its risk inputs are not yet reliable for the loans it selects |
+| Integration of the two | Implemented. Testing it exposed the project's main finding |
+| Time series analysis | **Not met.** Only descriptive cohorts exist |
+
+## Blocked
+
+The real-data checks need the 390 MB source file. The Drive connector stops at 10 MB, so the file must be processed in the [Colab notebook](../notebooks/run_private_checks.ipynb). The fitted model was retrieved and matches its published fingerprint.

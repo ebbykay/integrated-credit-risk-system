@@ -12,5 +12,6 @@ Aggregate results only. Keep borrower-level predictions and large artifacts outs
 | [monthly_portfolios_2015.json](monthly_portfolios_2015.json) | Nine policies across twelve months | `credit_risk.portfolio` |
 | [model_decisions.json](model_decisions.json) | Predictor importance and allocations by classifier | `credit_risk.model_decisions` |
 | [selection_risk_2015.json](selection_risk_2015.json) | Predicted and observed risk among selected loans | `credit_risk.selection` |
+| [credit_risk_engine.json](credit_risk_engine.json) | Loss distribution, stress tests and risk grades | `credit_risk.risk` |
 
 Each new result must identify the data fingerprint, configuration and code commit.
