@@ -4,7 +4,7 @@ Updated 2026-12-29.
 
 ## Current handoff
 
-The four-model comparison, portfolio evaluation and Chapter Four results are complete. The `review` command compares recorded allocations by policy and issue month. The full replay passed. The dashboard supports historical comparisons and, with the verified model, individual assessment, batch optimisation, a rule-based plan assistant and supervised portfolio reviews. The optional local server adds officer and reviewer access, persistent application snapshots and an audit history. Next, review usability with a lending practitioner and check which assumptions need local calibration. Historical outcome timing and validation on Ghanaian loans remain open.
+The four-model comparison, portfolio evaluation and Chapter Four results are complete. The `review` command compares recorded allocations by policy and issue month. The full replay passed. The dashboard supports historical comparisons and, with the verified model, individual assessment, batch optimisation, a rule-based plan assistant and supervised portfolio reviews. The optional local server adds officer and reviewer access, persistent application snapshots and an audit history. The [project audit](PROJECT_AUDIT.md) found that the optimiser's selected loans charged off at 18.8% against a predicted 11.8%. Next, run `credit_risk.backtest` and `credit_risk.evaluation` on the private source and model, then choose a remedy. The audit holds the prioritised backlog. Historical outcome timing and validation on Ghanaian loans remain open.
 
 ## Completed
 
@@ -147,3 +147,15 @@ Open [Case timeline](../app/WORKSPACE.md#follow-a-case-across-revisions) from an
 All 35 local tests passed. New coverage includes a 23-version case, identical timestamps, unrelated applications, both final outcomes, audit entries and cross-officer access restrictions. Python compilation and the JavaScript syntax check passed. Chromium checks on the extracted package covered the original workflow, a revision across a restart, refresh, a jump to the latest version on a 375-pixel viewport, feedback preservation on cancelled navigation and literal rendering of markup in notes. Windows execution remains unverified.
 
 Next, add a case list with one row per linked case, search by application number and filters for the latest review status. The records list still shows each version individually. This prototype uses synthetic cases. Ghana calibration and historical outcome timing remain open.
+
+## Repository audit and selection risk
+
+Audited the repository at 4224168 and recorded findings and a backlog in [PROJECT_AUDIT.md](PROJECT_AUDIT.md). Added `credit_risk.selection`, which compares predicted and observed risk among selected loans from the committed reports. Revised Chapter Four and the defence notes with the result. The dashboard, batch planner and downloaded review now show it.
+
+Added `credit_risk.backtest` and `credit_risk.evaluation` for the private data. Both were tested on synthetic loans only. In that test the lender prices a risk the model cannot see. The backtest detected the resulting error, and the 2014 multiplier reduced it without removing it. This shows that the code works and says nothing about LendingClub loans.
+
+The shared allocation helpers gave identical selections and reports to the previous code on 40 random pools. A full replay of the published results is still needed after this refactor. Fixed a server error on oversized record identifiers.
+
+All 49 local tests passed on Python 3.12, and the selection tests passed on 3.10 and 3.11. Chromium checks covered the aggregate dashboard and, with a synthetic stand-in model, the planner and downloaded review at 1280 and 375 pixels.
+
+Blocked: the source file and fitted model were not available in this session. The case list described above remains planned.

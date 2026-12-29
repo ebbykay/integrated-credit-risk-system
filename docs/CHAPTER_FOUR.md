@@ -17,7 +17,9 @@ The model selection criterion was the validation Brier score, the average square
 | Random Forest | 0.11694 | 0.12214 | 0.6573 | 0.2354 | 58.7% |
 | XGBoost | 0.11687 | 0.12204 | 0.6589 | 0.2389 | 59.6% |
 
-XGBoost had the lowest validation Brier score. On the test cohort, it also gave the strongest ranking of the four models, although its ROC-AUC of 0.659 shows substantial overlap between the scores of fully paid and charged-off loans. At the threshold chosen on validation to maximise F1, XGBoost flagged 25,095 of 42,089 eventual charge-offs and also flagged 89,321 loans that were fully paid. Its precision was 21.9%. This trade-off matters if an institution plans to refer flagged cases for review. The portfolio experiment used the continuous probabilities. [Classification results](../reports/four_model_comparison.json)
+XGBoost had the lowest validation Brier score. On the test cohort, it also gave the strongest ranking of the four models, although its ROC-AUC of 0.659 shows substantial overlap between the scores of fully paid and charged-off loans. At the threshold chosen on validation to maximise F1, XGBoost flagged 25,095 of 42,089 eventual charge-offs and also flagged 89,321 loans that were fully paid. Its precision was 21.9%. This trade-off matters if an institution plans to refer flagged cases for review. The portfolio experiment used the continuous probabilities.
+
+A constant prediction equal to the development charge-off share (12.70%) gives a test Brier score of 0.12716. XGBoost reduced this by 4.0%, Random Forest by 3.9%, Logistic Regression by 3.8% and Decision Tree by 2.4%. The predictors therefore add information, but the gain is modest. XGBoost's Gini coefficient was 0.318. Its accuracy at the F1 threshold was 62.4%, below the 85.1% obtained by labelling every loan as repaid. Accuracy rewards ignoring the minority class, so it was not used to compare models. [Classification results](../reports/four_model_comparison.json)
 
 ### Which inputs carried predictive information?
 
@@ -65,11 +67,32 @@ The portfolio experiment drew 1,000 eligible loans per month from the 2015 cohor
 | Term cost 0% | 2,909 | 38,677,650 | 2,596,884 | 5,580,300 |
 | Term cost 20% | 400 | 5,402,750 | 386,845 | 133,208 |
 
-The 108 monthly solutions satisfied their respective constraints. Across the 12 base portfolios, the optimiser selected 2,934 loans and used about USD 38.68 million. Its expected net value of USD 2,158,215 exceeded the highest-expected-value ranking (USD 2,076,096) by USD 82,119, or about 4.0%. The lowest-risk ranking produced USD 1,582,062 and the random benchmark averaged USD 1,523,909. All comparisons used the same candidate pools, assumptions and limits. Whole-loan selection matters because the individually most attractive loans can leave part of the available budget difficult to allocate.
+The 108 monthly solutions satisfied their respective constraints as measured by the predicted probabilities. Across the 12 base portfolios, the optimiser selected 2,934 loans and used about USD 38.68 million. Its expected net value of USD 2,158,215 exceeded the highest-expected-value ranking (USD 2,076,096) by USD 82,119, or about 4.0%. The lowest-risk ranking produced USD 1,582,062 and the random benchmark averaged USD 1,523,909. All comparisons used the same candidate pools, assumptions and limits. Whole-loan selection matters because the individually most attractive loans can leave part of the available budget difficult to allocate.
 
-Tightening the loss limit from 10% to 5% of budget reduced the selected count from 2,934 to 2,329 and reduced expected loss by about USD 815,354. Raising the limit to 15% yielded the same base totals. In this experiment, relaxing the risk limit provided no additional estimated value. The cost assumption also had a large effect. At 20% term cost, only 400 loans were selected.
+Tightening the loss limit from 10% to 5% of budget reduced the selected count from 2,934 to 2,329 and reduced expected loss by about USD 815,354. Raising the limit to 15% yielded the same base totals. The 10% limit did not bind in any month, so capital alone determined the base selection. Relaxing the limit provided no additional estimated value. The cost assumption also had a large effect. At 20% term cost, only 400 loans were selected.
 
-Of the 2,934 loans selected under the base assumptions, 551 eventually charged off (18.78%). This is a count of observed outcomes. Dollar losses depend on principal, repayments and recoveries. The USD 2.16 million figure is an expected value under simplified contractual cash-flow assumptions; realised profit was not measured. The underprediction in Section 4.3 also gives reason for caution when interpreting compliance with an expected-loss limit. [Monthly portfolio results](../reports/monthly_portfolios_2015.json)
+Of the 2,934 loans selected under the base assumptions, 551 eventually charged off (18.78%). This is a count of observed outcomes. Dollar losses depend on principal, repayments and recoveries. The USD 2.16 million figure is an expected value under simplified contractual cash-flow assumptions; realised profit was not measured. The next subsection compares those outcomes with the predictions. [Monthly portfolio results](../reports/monthly_portfolios_2015.json)
+
+### Did the selected loans carry the predicted risk?
+
+The optimiser's estimates depend on the probabilities being reliable for the loans it selects. Reliability across the whole cohort does not guarantee this. The table compares predicted and observed charge-off rates among funded loans.
+
+| Setting | Predicted | Observed | Gap (percentage points) | 95% interval |
+|---|---:|---:|---:|---:|
+| All 2015 test loans | 13.03% | 14.88% | 1.8 | – |
+| Base | 11.85% | 18.78% | 6.9 | 5.7 to 8.1 |
+| Capital budget 10% | 11.47% | 21.57% | 10.1 | 7.9 to 12.1 |
+| Capital budget 50% | 11.87% | 17.40% | 5.5 | 4.8 to 6.3 |
+| Loss limit 5% | 10.29% | 17.65% | 7.4 | 5.8 to 8.8 |
+| Term cost 20% | 11.93% | 28.50% | 16.6 | 13.8 to 18.9 |
+
+The selected loans were predicted to be safer than the average candidate and turned out to be riskier. The gap among them was almost four times the gap across the cohort. It appeared under all nine settings and for all four classifiers, with base-policy gaps between 6.9 points for XGBoost and 10.0 points for Decision Tree. The intervals resample the twelve issue months and share the limitations described in Section 4.3.
+
+The financial consequence is substantial. Applying the observed rate to the base portfolio with the same 60% loss assumption gives an estimated loss of USD 4.36 million. The model expected USD 2.75 million and the limit was USD 3.87 million. Estimated net value falls from USD 2.16 million to approximately USD 0.16 million, close to the break-even charge-off rate of about 19.4%. The Decision Tree portfolio had the largest estimated value in the classifier comparison below, and falls to approximately −USD 0.45 million.
+
+Two mechanisms may contribute. First, selecting the highest estimates favours loans whose risk happens to be underestimated, an effect Smith and Winkler (2006) call the optimizer's curse. Second, the classifiers exclude the interest rate, while the objective rewards larger instalments. If the lender charged more for risks that the 16 predictors do not capture, the optimiser would favour those loans. The large gap at a 20% term cost, where only the highest-yielding loans remain profitable, is consistent with this. These explanations have not been tested on loan-level data.
+
+Predicted rates in the table weight loans by principal and observed rates weight loans equally, because the stored reports contain only these totals. The adjusted dollar figures treat loans within a portfolio as alike. They are approximations and do not measure realised profit. [Selection results](../reports/selection_risk_2015.json)
 
 ### How the classifier changed funding decisions
 
@@ -86,6 +109,10 @@ The expected values use each classifier’s own probability estimates. A larger 
 
 ## 4.6 Implications and scope
 
-The prototype demonstrates that a lender can use estimated probabilities to compare funding choices under explicit constraints. The strongest classification model improved only slightly on Random Forest. The more consequential decision was how the allocation changed as the assumed cost or loss limit changed. Across the four classifiers, the share of selected loans that eventually charged off ranged from 18.78% for XGBoost to 22.00% for Decision Tree. These descriptive differences apply to the historical pools.
+The prototype demonstrates that a lender can use estimated probabilities to compare funding choices under explicit constraints. The strongest classification model improved only slightly on Random Forest. The probabilities were reasonably reliable across the cohort but not among the loans selected by the optimiser. The estimated net values should therefore not be read as achievable returns, and an expected-loss limit based on these probabilities did not control the loss implied by later outcomes. A lender would need to check calibration on selected loans before using such a system. The more consequential decision was how the allocation changed as the assumed cost or loss limit changed. Across the four classifiers, the share of selected loans that eventually charged off ranged from 18.78% for XGBoost to 22.00% for Decision Tree. These descriptive differences apply to the historical pools.
 
 All empirical results concern resolved, accepted US consumer loans. The exclusion of rejected and unresolved loans limits generalisation. Chronological testing measures differences across origination cohorts, while historical availability of all training outcomes at deployment dates remains unverified. Applying the system in Ghana would require local borrower data, calibration and institutional validation.
+
+## Reference
+
+Smith, J. E., & Winkler, R. L. (2006). The optimizer's curse: Skepticism and postdecision surprise in decision analysis. *Management Science*, *52*(3), 311–322. https://doi.org/10.1287/mnsc.1050.0451
