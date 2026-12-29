@@ -99,6 +99,41 @@ function setupWorkspace(user) {
         #recordList b {font-size:13px}
         #recordList small {width:100%}
         #recordList li {gap:3px 8px}
+        #caseTimeline {width:min(94%,670px);max-height:88vh;padding:0;border:1px solid #c9dadd;
+            border-radius:14px;background:#f4f7f8;color:#142e41;overscroll-behavior:contain}
+        #caseTimeline::backdrop {background:#102c3c88}
+        #caseTimeline .row {flex-wrap:wrap;gap:6px 12px}
+        #caseTimeline :is(h2,h3) {margin:0 auto 0 0}
+        #caseTimeline h3 {font-size:16px}
+        #caseTimeline button {border:0;background:transparent;font-size:14px;font-weight:600;
+            color:#006753;padding:8px 2px}
+        #caseTimeline button:hover {text-decoration:underline}
+        .caseHeader {position:sticky;top:0;z-index:1;padding:12px 20px;background:white;
+            border-bottom:1px solid #d4e1e6}
+        #caseSummary {margin:4px 0 0}
+        #caseTimeline #jumpLatest {font-size:inherit;padding:0;text-decoration:underline}
+        #caseVersions {list-style:none;padding:0 16px;margin:14px 0}
+        .caseVersion {border:1px solid #dbe3e7;border-radius:10px;background:white;
+            margin:12px 0;padding:15px 18px 6px;overflow-wrap:anywhere}
+        .caseVersion[aria-current] {border-color:#147869}
+        .versionStatus {color:#23586a;background:#edf4f6;font-size:13px;font-weight:bold;
+            border-radius:5px;padding:3px 8px}
+        .caseVersion:last-child .versionStatus {color:#006753;background:#e4f6ef}
+        .caseEvents {list-style:none;padding:0 0 0 5px;margin:16px 0 0}
+        .caseEvents li {position:relative;padding:0 0 16px 18px;border-left:2px solid #d8e7e6}
+        .caseEvents li:last-child {border-color:transparent;padding-bottom:6px}
+        .caseEvents li::before {content:"";position:absolute;left:-6px;top:6px;width:10px;
+            height:10px;border-radius:50%;background:#147869}
+        .caseEvents small {display:block}
+        .caseEvents p {margin:5px 0 0}
+        .caseNote {white-space:pre-wrap;color:#183445}
+        .caseChanges {font-size:13px}
+        @media(max-width:540px) {
+            #caseVersions {padding:0 9px}
+            .caseVersion {padding:12px 12px 4px}
+            .caseHeader {padding:10px 12px}
+            #caseTimeline h2 {font-size:17px}
+        }
     `;
     document.head.append(style);
 
@@ -113,6 +148,13 @@ function setupWorkspace(user) {
     const reason = el('revisionReason');
     let activeRecord;
     let source;
+
+    function fieldLabel(key) {
+        return key === 'instalment' ? 'Monthly instalment ($)'
+            : form.elements[key]?.labels[0]?.firstChild.textContent ?? key;
+    }
+
+    const showTimeline = setupCaseTimeline(api, openRecord, fieldLabel);
 
     function applicationValues() {
         const inputs = Object.fromEntries(new FormData(form));
@@ -138,8 +180,7 @@ function setupWorkspace(user) {
         for (const [key, value] of Object.entries(fields(current))) {
             if (value === saved[key]) continue;
             const row = body.insertRow();
-            const label = key === 'instalment' ? 'Monthly instalment ($)'
-                : form.elements[key].labels[0].firstChild.textContent;
+            const label = fieldLabel(key);
             row.insertCell().textContent = label;
             for (const item of [saved[key], value]) {
                 const formatted = typeof item === 'number' && label.includes('($)')
@@ -158,7 +199,11 @@ function setupWorkspace(user) {
         activeRecord = {id, version: history.length, snapshot};
         source = officer && ['Draft', 'Clarification requested'].includes(status) ? activeRecord : null;
         const links = el('versionLinks');
-        links.replaceChildren();
+        const caseButton = document.createElement('button');
+        caseButton.textContent = 'Case timeline';
+        caseButton.setAttribute('aria-haspopup', 'dialog');
+        caseButton.onclick = () => showTimeline(id);
+        links.replaceChildren(caseButton);
         for (const [label, target] of [['Previous', revision.parent], ['Replaced by', revision.child]]) {
             if (!target) continue;
             const button = document.createElement('button');
@@ -421,4 +466,108 @@ function setupWorkspace(user) {
     window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
     setTimeout(() => location.replace('/'), Math.max(0, user.expires * 1000 - Date.now()));
 }
+
+// Each opening reads a fresh snapshot. A closed dialog must ignore later responses.
+function setupCaseTimeline(api, navigate, fieldLabel) {
+    document.body.insertAdjacentHTML('beforeend', `
+        <dialog id="caseTimeline" aria-labelledby="caseTitle">
+            <div class="caseHeader">
+                <div class="row">
+                    <h2 id="caseTitle">Case timeline</h2>
+                    <button id="refreshCase">Refresh</button>
+                    <button id="closeCase" autofocus>Close</button>
+                </div>
+                <p id="caseSummary" role="status"></p>
+            </div>
+            <ol id="caseVersions"></ol>
+        </dialog>`);
+    const dialog = el('caseTimeline');
+    const entries = el('caseVersions');
+    const summary = el('caseSummary');
+    let selected;
+    let request = 0;
+
+    function append(parent, tag, text, className) {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        if (className) node.className = className;
+        parent.append(node);
+        return node;
+    }
+
+    function addEvent(list, action, actor, created, note) {
+        const item = append(list, 'li', '');
+        append(item, 'b', action);
+        append(item, 'small', actor + ' · ' + created + ' UTC');
+        if (note) append(item, 'p', note, 'caseNote');
+        return item;
+    }
+
+    function addVersion(record, index) {
+        const card = append(entries, 'li', '', 'caseVersion');
+        const heading = append(card, 'div', '', 'row');
+        append(heading, 'h3', 'Version ' + (index + 1) + ' · #' + record.id);
+        append(heading, 'span', record.status, 'versionStatus');
+        if (selected === record.id) {
+            card.setAttribute('aria-current', 'true');
+            append(card, 'small', 'Currently open');
+        }
+        const events = append(card, 'ol', '', 'caseEvents');
+        const title = record.parent ? 'Revision saved · replaces #' + record.parent : 'Draft saved';
+        const first = addEvent(events, title, record.owner, record.created, record.reason);
+        if (record.changes.length) {
+            append(first, 'p', 'Changed fields · ' + record.changes.map(fieldLabel).join(', '), 'caseChanges');
+        }
+        for (const event of record.events) {
+            addEvent(events, event.action, event.actor, event.created, event.note);
+        }
+        const button = append(card, 'button', 'Open application #' + record.id);
+        button.onclick = () => {
+            if (el('feedback').value.trim() && !confirm('Discard the unsaved feedback and open this version?')) return;
+            dialog.close();
+            navigate(record.id);
+        };
+    }
+
+    async function load() {
+        const current = ++request;
+        entries.replaceChildren();
+        summary.textContent = 'Loading case history…';
+        dialog.scrollTop = 0;
+        try {
+            const versions = await api('/applications/' + selected + '/timeline');
+            if (current !== request || !dialog.open) return;
+            const last = versions.at(-1);
+            summary.textContent = 'Case #' + versions[0].id + ' · ' + versions.length +
+                (versions.length === 1 ? ' version' : ' versions') + ' · ';
+            versions.forEach(addVersion);
+            const latest = append(summary, 'button', 'Latest #' + last.id);
+            latest.id = 'jumpLatest';
+            latest.onclick = () => {
+                const card = entries.lastElementChild;
+                card.tabIndex = -1;
+                card.focus({preventScroll:true});
+                dialog.scrollTop = card.offsetTop - dialog.querySelector('.caseHeader').offsetHeight - 8;
+            };
+            summary.append(' · ' + last.status);
+        } catch (error) {
+            if (current === request && dialog.open) summary.textContent = error.message;
+        }
+    }
+
+    el('closeCase').onclick = () => dialog.close();
+    el('refreshCase').onclick = load;
+    dialog.onclose = () => {
+        if (dialog.open) return;
+        request++;
+        entries.replaceChildren();
+        summary.textContent = '';
+    };
+    return id => {
+        selected = id;
+        dialog.showModal();
+        load();
+    };
+}
+
 setupWorkspace(account);

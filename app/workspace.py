@@ -175,6 +175,59 @@ def review_history(db, record_id):
     return [dict(row) for row in rows]
 
 
+def case_timeline(db, user, record_id):
+    """Read the entire linked case in workflow order, even when timestamps tie."""
+    if not 0 < record_id < 2**63:
+        raise HTTPException(404, 'Application unavailable.')
+    visible_record(db, user, record_id)
+    # Each revision has exactly one predecessor and IDs increase along a chain.
+    rows = db.execute("""
+        WITH RECURSIVE earlier(id) AS (
+            SELECT ?
+            UNION ALL
+            SELECT r.parent FROM revisions r JOIN earlier ON r.child=earlier.id
+        ), chain(id) AS (
+            SELECT min(id) FROM earlier
+            UNION ALL
+            SELECT r.child FROM revisions r JOIN chain ON r.parent=chain.id
+        )
+        SELECT a.id,a.owner,a.created,a.payload,r.parent,r.reason,
+               e.version,e.actor,e.status,e.note,e.created AS reviewed
+        FROM chain JOIN applications a ON a.id=chain.id
+        LEFT JOIN revisions r ON r.child=a.id
+        LEFT JOIN review_events e ON e.application=a.id
+        ORDER BY a.id,e.version
+    """, (record_id,))
+    versions = []
+    previous = None
+    for row in rows:
+        if not versions or versions[-1]['id'] != row['id']:
+            # Reject inconsistent links rather than expose another officer's history.
+            if versions and row['owner'] != versions[0]['owner']:
+                raise HTTPException(404, 'Application unavailable.')
+            payload = json.loads(row['payload'])
+            fields = {**payload['inputs'], 'instalment': payload['instalment']}
+            changes = []
+            if previous is not None:
+                versions[-1]['status'] = 'Superseded'
+                changes = [key for key, value in fields.items() if previous.get(key) != value]
+            previous = fields
+            versions.append({
+                'id': row['id'], 'owner': row['owner'], 'created': row['created'],
+                'parent': row['parent'], 'reason': row['reason'], 'changes': changes,
+                'status': 'Draft', 'events': [],
+            })
+        if row['version'] is not None:
+            action = row['status']
+            if action == 'Pending':
+                action = 'Submitted' if row['version'] == 1 else 'Responded and resubmitted'
+            versions[-1]['status'] = row['status']
+            versions[-1]['events'].append({
+                'action': action, 'actor': row['actor'], 'created': row['reviewed'], 'note': row['note'],
+            })
+    return versions
+
+
 def revision_details(db, user, record_id):
     link = db.execute('SELECT parent,reason FROM revisions WHERE child=?', (record_id,)).fetchone()
     following = db.execute('SELECT child FROM revisions WHERE parent=?', (record_id,)).fetchone()
@@ -369,6 +422,15 @@ def create_app(path, dashboard):
                 result['history'] = review_history(db, record_id)
                 result['revision'] = revision_details(db, user, record_id)
             return result
+
+    @app.get('/applications/{record_id}/timeline')
+    def timeline(request: Request, record_id: int):
+        with connect(path) as db:
+            db.execute('BEGIN IMMEDIATE')
+            user = identity(db, request)
+            versions = case_timeline(db, user, record_id)
+            log(db, user['name'], 'Case timeline opened', record_id)
+            return versions
 
     @app.post('/applications/{record_id}/review')
     def review(request: Request, record_id: int, body: dict):

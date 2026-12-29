@@ -90,3 +90,11 @@ Officers can replace their own drafts and records awaiting clarification. They m
 Each revision links one earlier record to one new record. A unique successor and increasing application IDs prevent branches and cycles. The queue displays Superseded when a successor exists, preserving the original review history. The new draft needs explicit submission. A single transaction checks the original review version and ownership, saves the application, creates the link and writes the audit entries. Retrying an identical save returns the existing ID. We never infer links between earlier independent records from similar loan values.
 
 The comparison uses the two saved sets of inputs. Correction reasons stay in the application view and are excluded from the general audit log. This change leaves model training, scoring and portfolio selection unchanged.
+
+## Unified case history
+
+Use the original application ID as the case number. Build the timeline on demand from explicit revision links, saved applications and review events. A correction starts a new version. A reply with unchanged inputs stays in its current version. Independent records stay separate even if they have identical fields.
+
+Follow the version chain and then the review sequence within each version. This preserves the workflow order when several events share a timestamp. Display recorded UTC times. No new history table or migration is required.
+
+A timeline read checks access to the selected application and rejects inconsistent ownership across the chain. It returns changes by field name, correction reasons and review notes. Amounts and other structured input values stay in the individual application view. One audit entry records each successful timeline request without copying the notes.

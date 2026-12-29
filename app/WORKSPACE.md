@@ -52,11 +52,21 @@ Opening a saved application recalculates its score. **Add to my batch** brings i
 
 The comparison shows changes relative to the immediately preceding version. A pending application needs a clarification request before the officer can revise it. Approved, declined and superseded versions are closed. Editing those inputs only changes the local simulation. Saving an independent case does not alter the earlier review.
 
+## Follow a case across revisions
+
+Open **Records**, select any saved application and choose **Case timeline**. The first application number identifies the case. The header shows how many versions exist and the latest status. Select **Latest** to jump to the newest version.
+
+Read from top to bottom. Each version lists its original save or correction, changed field names, submissions, clarification requests, replies and decisions. Every entry includes the account and time in UTC. A version marked **Currently open** is the one on your assessment screen. **Superseded** means that a newer draft replaced it.
+
+Choose **Open application** on a version to see its inputs and comparison with the previous version. If you have typed feedback, cancel the prompt to keep it. **Close** returns to your current application. **Refresh** reloads the timeline only. Reopen the relevant application before acting if its status has changed.
+
+The timeline follows explicit revision links, including links saved before this update. Independent applications remain separate. Officers see only their own cases. Reviewers can inspect all cases. The timeline records no new decisions and does not change a submission.
+
 ## Data and access
 
 The workspace keeps account data, sessions, submitted application fields, instalments, revision links and reasons, review notes, decisions and audit events in `artifacts/workspace/records.sqlite`. Keep the folder private. The database uses ordinary SQLite storage. Anyone with direct access to the files can read or change the records. Operating-system users who control this directory can also provision accounts. Keep the service on the local computer.
 
-Sign-in sessions last up to eight hours. The audit history records account creation, sign-ins, unsuccessful sign-ins, explicit sign-outs, application saves, revisions, list access, record opens, review actions and audit views. It excludes passwords, loan input values and the text of notes and correction reasons. Notes remain visible in the application history. The model-enabled dashboard includes fitted parameters. Keep the generated file with the local project.
+Sign-in sessions last up to eight hours. The audit history records account creation, sign-ins, unsuccessful sign-ins, explicit sign-outs, application saves, revisions, list access, record opens, timeline views, review actions and audit views. It excludes passwords, loan input values and the text of notes and correction reasons. Notes remain visible in the application history. The model-enabled dashboard includes fitted parameters. Keep the generated file with the local project.
 
 ## Build from the GitHub repository
 

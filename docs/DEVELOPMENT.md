@@ -139,3 +139,11 @@ Officers can correct an eligible record, preview changes and explain why its rep
 All 32 local tests passed. Revision checks covered ownership, concurrent saves, retries, unchanged values, invalid or stale requests, rollback, a three-version chain and an upgrade retaining a pending review. Python compilation and the JavaScript syntax check passed. Chromium tests against the extracted package covered the original review flow, a cancelled correction, a revised submission, comparison after restart, navigation between versions and approval at a 375-pixel viewport. Windows execution remains unverified.
 
 Next, add a single case timeline spanning all revisions, with submission dates, reviewer questions and decisions visible together. The current comparison covers adjacent versions only. The local prototype remains for synthetic research cases. Ghana calibration and historical outcome timing remain open.
+
+## Unified case timeline
+
+Open [Case timeline](../app/WORKSPACE.md#follow-a-case-across-revisions) from any saved version. A single view groups submissions, questions, replies, corrections and decisions by application version. Each entry identifies the account and UTC time. The heading shows the original case number and latest status. Users can jump to the newest version or open an earlier record for comparison.
+
+All 35 local tests passed. New coverage includes a 23-version case, identical timestamps, unrelated applications, both final outcomes, audit entries and cross-officer access restrictions. Python compilation and the JavaScript syntax check passed. Chromium checks on the extracted package covered the original workflow, a revision across a restart, refresh, a jump to the latest version on a 375-pixel viewport, feedback preservation on cancelled navigation and literal rendering of markup in notes. Windows execution remains unverified.
+
+Next, add a case list with one row per linked case, search by application number and filters for the latest review status. The records list still shows each version individually. This prototype uses synthetic cases. Ghana calibration and historical outcome timing remain open.

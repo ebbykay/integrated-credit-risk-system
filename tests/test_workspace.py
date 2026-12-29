@@ -309,3 +309,89 @@ class WorkspaceTests(unittest.TestCase):
         restored.headers['X-Workspace'] = owner.headers['X-Workspace']
         self.assertEqual(restored.get('/applications?status=Pending').json()[0]['id'], first)
         self.assertEqual(restored.get(url + '?with_review=true').json()['history'], history)
+
+    def test_case_timeline_from_any_version_with_tied_timestamps(self):
+        owner = self.login('officer')
+        reviewer = self.login('reviewer', 'reviewer')
+
+        def save(body):
+            key = {'Idempotency-Key': secrets.token_hex(16)}
+            return owner.post('/applications', headers=key, json=body).json()['id']
+
+        def act(client, record, version, action, note):
+            result = client.post(f'/applications/{record}/review',
+                                 json={'version': version, 'action': action, 'note': note})
+            self.assertEqual(result.status_code, 200)
+
+        first = save(self.body)
+        act(owner, first, 0, 'submit', 'Initial application')
+        act(reviewer, first, 1, 'clarify', 'Check payment')
+        unrelated = save(self.body)
+        second = save(self.revision(first, version=2))
+        third = save(dict(self.revision(second), inputs=dict(self.inputs, loan_amnt=11000),
+                          revision={'parent': second, 'version': 0, 'reason': 'Corrected principal'}))
+        act(owner, third, 0, 'submit', 'New amount')
+        act(reviewer, third, 1, 'clarify', 'Confirm term')
+        act(owner, third, 2, 'respond', '36 months')
+        act(reviewer, third, 3, 'approve', 'Reviewed')
+        with connect(self.path) as db:
+            for table in ('applications', 'review_events'):
+                db.execute(f"UPDATE {table} SET created='2026-01-01 00:00:00'")
+        timeline = reviewer.get(f'/applications/{second}/timeline').json()
+        for record in (first, second, third):
+            self.assertEqual(owner.get(f'/applications/{record}/timeline').json(), timeline)
+        self.assertEqual([v['id'] for v in timeline], [first, second, third])
+        self.assertEqual([v['parent'] for v in timeline], [None, first, second])
+        self.assertEqual([v['status'] for v in timeline], ['Superseded', 'Superseded', 'Approved'])
+        self.assertEqual([v['changes'] for v in timeline], [[], ['instalment'], ['loan_amnt']])
+        self.assertEqual(timeline[1]['reason'], 'Corrected monthly payment.')
+        self.assertEqual(timeline[2]['reason'], 'Corrected principal')
+        self.assertEqual(timeline[1]['events'], [])
+        self.assertEqual(timeline[0]['events'][1]['note'], 'Check payment')
+        self.assertEqual([e['action'] for e in timeline[2]['events']],
+                         ['Submitted', 'Clarification requested', 'Responded and resubmitted', 'Approved'])
+        self.assertEqual(timeline[2]['events'][2]['actor'], 'officer')
+        self.assertEqual(timeline[2]['events'][2]['note'], '36 months')
+        self.assertEqual(timeline[2]['events'][3]['created'], '2026-01-01 00:00:00')
+        self.assertNotIn('11000', json.dumps(timeline))
+        self.assertNotIn('inputs', json.dumps(timeline))
+        solo = owner.get(f'/applications/{unrelated}/timeline').json()
+        self.assertEqual([(v['id'], v['status'], v['events']) for v in solo], [(unrelated, 'Draft', [])])
+        audit = reviewer.get('/audit').json()
+        self.assertEqual(sum(e['action'] == 'Case timeline opened' for e in audit), 5)
+        self.assertNotIn('Corrected principal', json.dumps(audit))
+        self.assertNotIn('36 months', json.dumps(audit))
+
+    def test_case_timeline_requires_access_to_every_record(self):
+        owner, other = self.login('one'), self.login('two')
+        first = owner.post('/applications', json=self.body, headers=self.key).json()['id']
+        other_id = other.post('/applications', json=self.body, headers=self.key).json()['id']
+        url = f'/applications/{first}/timeline'
+        self.assertEqual(self.client().get(url).status_code, 401)
+        self.assertEqual(other.get(url).status_code, 404)
+        self.assertEqual(owner.get('/applications/9999/timeline').status_code, 404)
+        self.assertEqual(owner.get(f'/applications/{2**64}/timeline').status_code, 404)
+        with connect(self.path) as db:
+            db.execute('INSERT INTO revisions(parent,child,version,reason) VALUES (?,?,0,?)',
+                       (first, other_id, 'Invalid cross-owner link'))
+        self.assertEqual(owner.get(url).status_code, 404)
+        self.assertEqual(other.get(f'/applications/{other_id}/timeline').status_code, 404)
+        with connect(self.path) as db:
+            reads = db.execute("SELECT count(*) FROM audit WHERE action='Case timeline opened'")
+            self.assertEqual(reads.fetchone()[0], 0)
+
+    def test_case_timeline_spans_record_pages_and_refreshes(self):
+        owner = self.login('one')
+        reviewer = self.login('review', 'reviewer')
+        first = owner.post('/applications', json=self.body, headers=self.key).json()['id']
+        last = first
+        for i in range(22):
+            last = owner.post('/applications', json=self.revision(last, payment=400+i),
+                              headers={'Idempotency-Key': secrets.token_hex(16)}).json()['id']
+        url = f'/applications/{first}/timeline'
+        self.assertEqual(len(owner.get(url).json()), 23)
+        review = f'/applications/{last}/review'
+        owner.post(review, json={'action': 'submit', 'version': 0})
+        self.assertEqual(reviewer.get(url).json()[-1]['status'], 'Pending')
+        reviewer.post(review, json={'action': 'decline', 'version': 1, 'note': 'Reviewed'})
+        self.assertEqual(owner.get(url).json()[-1]['status'], 'Declined')
