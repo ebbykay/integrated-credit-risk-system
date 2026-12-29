@@ -4,7 +4,7 @@ Updated 2026-12-29.
 
 ## Current handoff
 
-The four-model comparison, portfolio evaluation and Chapter Four results are complete. The `review` command compares recorded allocations by policy and issue month. The full replay passed. The offline dashboard now displays verified monthly comparisons. Next, review usability with a lending practitioner and check which assumptions need local calibration. Historical outcome timing and validation on Ghanaian loans remain open.
+The four-model comparison, portfolio evaluation and Chapter Four results are complete. The `review` command compares recorded allocations by policy and issue month. The full replay passed. The dashboard supports historical comparisons and, with the verified model, individual assessment and batch optimisation. Next, review usability with a lending practitioner and check which assumptions need local calibration. Historical outcome timing and validation on Ghanaian loans remain open.
 
 ## Completed
 
@@ -97,3 +97,9 @@ Added an offline HTML builder using the two published aggregate reports. The def
 ## 2026-12-29 individual assessment
 
 Chromium probabilities on 1,000 complete 2015 test loans sampled with seed 42 differed from Python by at most 7.62e-8. Checked synthetic example, stale result clearing, account consistency, reset, portfolio navigation and 360px layout. All 15 local tests and compilation passed. Next, test synthetic applications together under explicit portfolio constraints. Ghanaian validation remains open.
+
+## Offline batch planning
+
+Added a six-loan synthetic example and separate session-only custom batches. The two dollar limits apply to the entire batch. Chromium tests checked desktop and mobile controls, adding, inspecting and removing applications, invalid and zero limits, the 20-loan boundary and the aggregate-only dashboard. The browser matched the Python solver's objective within USD 0.000001 across 50 generated batches (seed 42). All 16 local unit tests and compilation passed. The cross-language test uses Node when available.
+
+Next, evaluate the form and lending assumptions with a practitioner. Calibration on local data and reliable historical forecasting inputs remain open.

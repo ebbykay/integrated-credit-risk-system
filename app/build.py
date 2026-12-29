@@ -47,7 +47,8 @@ def build(model=None):
     scoring = export_model(model, portfolio["model_sha256"]) if model else None
     data = json.dumps(dict(months=months, models=models, scoring=scoring), allow_nan=False).replace('<', r'\u003c')
     template = Path(__file__).with_name('dashboard.html').read_text(encoding='utf-8')
-    return template.replace('/*REPORT_DATA*/', data)
+    planner = Path(__file__).with_name('planner.js').read_text(encoding='utf-8') if model else ''
+    return template.replace('/*PLANNER*/', planner).replace('/*REPORT_DATA*/', data)
 
 
 if __name__ == '__main__':

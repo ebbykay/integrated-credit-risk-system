@@ -58,3 +58,7 @@ Use a self-contained local HTML file so a reviewer can explore verified comparis
 ## 2026-12-29 research assessment
 
 Embed the verified model's standardisation, categories, trees and sigmoid coefficients only when requested at build time. Require complete inputs. Display probabilities and expected loss without using the classification threshold for approval. Keep applications out of stored reports.
+
+## Offline whole-loan selection
+
+Limit interactive batches to 20 loans so the browser can enumerate feasible combinations locally. Use integer cents for capital, unrounded expected losses for the loss constraint and the portfolio module's objective. For principal A, monthly instalment M and calibrated charge-off probability p, expected net value equals (1 − p) × (36M − 1.10A) − 0.60pA. Exclude nonpositive contributions and allow an empty portfolio. Monthly payments enter only the objective. Applications stay in memory, isolated from historical results.

@@ -20,6 +20,14 @@ After the verified replay, run `python app/build.py artifacts/assessment.html --
 
 Enter all 16 fields for a 36-month individual loan. Use the origination FICO midpoint, credit history in months and percentages in percentage points. Estimated loss equals principal times charge-off probability times the assumed 60% loss rate. The browser calculates locally. The model underestimated risk in 2015 and requires local validation before operational use.
 
+## Plan a batch of applications
+
+The model-enabled build opens **Batch planner** with six synthetic loans. Set the available capital and maximum total expected loss in USD. The planner recalculates immediately. With the example budget of $15,000, reducing the loss limit from $1,200 to $600 changes the selection from loans 2, 3 and 4 to loans 1 and 4.
+
+Select **Add to my batch** to enter your own application. Supply the monthly instalment in addition to the 16 model inputs, then add the loan. Choose an application number to inspect or copy its inputs. Adding a copy creates a new entry. Use **Remove** to discard an entry. Switch between **My batch** and **Synthetic example** without mixing the two. Custom applications stay in memory for the current page and clear on reload.
+
+The offline optimiser supports up to 20 whole loans. It maximises total expected net value under both limits. A loan outside the best mix may be individually affordable. The research model uses 36 equal monthly payments, a 10% term cost and a 60% loss rate on charged-off principal. Use these estimates for research review.
+
 ## Compare two lending policies
 
 From the repository root, run the following with Python 3.10 or newer. The review uses the committed aggregate report and requires only the Python standard library.
