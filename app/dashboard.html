@@ -93,6 +93,19 @@ summary{cursor:pointer;font-weight:600}
 #reply{margin-top:16px;border-top:1px solid #dbe3e7;padding-top:14px;font-size:16px;line-height:1.6;color:#17384b}
 #planner .removeLoan{margin-left:10px;color:#9d342f}
 #planner button:hover{text-decoration:underline}
+#reviewPanel{border-top:3px solid #008975}
+#reviewForm{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#reviewForm h2{margin-bottom:4px}
+#reviewControls,#reviewButtons{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+#reviewControls input{display:block;font:16px Arial;color:#163647;border:1px solid #c6d3da;border-radius:7px;padding:10px;margin-top:4px;width:134px}
+#planner .primary{background:#007763;color:white;padding:11px 16px;border-radius:7px}
+#reviewNotice:not(:empty){color:#14384b;margin-top:16px}
+#comparisonTable{margin:14px 0}
+#comparisonTable table{table-layout:fixed;white-space:normal}
+#comparisonTable td{overflow-wrap:anywhere}
+#reviewButtons{align-items:center;margin-top:12px}
+#reviewButtons small{margin-right:auto}
+@media(max-width:580px){#comparisonTable td,#comparisonTable th{padding:8px 3px;font-size:12px}#reviewControls{gap:8px}#reviewControls input{width:112px}#reviewPanel{padding:12px}#planner .primary{padding:11px}}
 </style>
 <header><nav><div class="brand"><span class="logo"><i></i><i></i><i></i></span>Credit Risk</div>
 <button hidden id="plannerTab" aria-pressed="false">Batch planner</button><button id="portfolioTab" aria-pressed="true">Portfolio</button><button id="modelsTab" aria-pressed="false">Model performance</button><button hidden id="assessmentTab" aria-pressed="false">Assess loan</button></nav></header>
@@ -112,6 +125,24 @@ summary{cursor:pointer;font-weight:600}
 </div>
 </div>
 <div id="planCards" class="cards"></div>
+<section class="panel" id="reviewPanel" aria-labelledby="reviewTitle" hidden>
+<form id="reviewForm" autocomplete="off">
+<div><h2 id="reviewTitle">Portfolio risk review</h2>
+<p>Find the lowest loss limit that keeps your target share of estimated net value.</p></div>
+<div id="reviewControls">
+<label>Keep at least (%)<input type="number" min="1" max="100" required step="1" value="90" id="retain"></label>
+<button type="submit" class="primary">Run review</button>
+</div>
+</form>
+<p id="reviewNotice" role="status"></p>
+<div id="reviewOutput" hidden>
+<div id="comparisonTable"></div>
+<div id="reviewButtons"><small id="reviewTrace"></small>
+<button type="button" id="saveReview">Download report</button>
+<button type="button" id="applyLimit" class="primary"></button>
+</div>
+</div>
+</section>
 <section class="panel" id="assistant" aria-labelledby="assistantTitle" hidden>
 <div class="row"><h2 id="assistantTitle">Plan assistant</h2><small>Offline · Rule-based · Previews leave your limits in place</small></div>
 <form id="askPlan" autocomplete="off">

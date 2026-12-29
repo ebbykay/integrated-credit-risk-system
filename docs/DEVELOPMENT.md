@@ -4,7 +4,7 @@ Updated 2026-12-29.
 
 ## Current handoff
 
-The four-model comparison, portfolio evaluation and Chapter Four results are complete. The `review` command compares recorded allocations by policy and issue month. The full replay passed. The dashboard supports historical comparisons and, with the verified model, individual assessment, batch optimisation and a rule-based plan assistant. Next, review usability with a lending practitioner and check which assumptions need local calibration. Historical outcome timing and validation on Ghanaian loans remain open.
+The four-model comparison, portfolio evaluation and Chapter Four results are complete. The `review` command compares recorded allocations by policy and issue month. The full replay passed. The dashboard supports historical comparisons and, with the verified model, individual assessment, batch optimisation, a rule-based plan assistant and supervised portfolio reviews. Next, review usability with a lending practitioner and check which assumptions need local calibration. Historical outcome timing and validation on Ghanaian loans remain open.
 
 ## Completed
 
@@ -109,3 +109,9 @@ Next, evaluate the form and lending assumptions with a practitioner. Calibration
 Added offline explanations, risk ranking and dollar-limit previews to the model-enabled batch planner. The default synthetic plan selects Demo 2, 3 and 4. Requiring Demo 1 reduces estimated net value by $64.64. All 19 local tests and compilation passed. Browser checks covered both batch modes, aggregate-only mode, mobile layout, invalid limits, stale-answer clearing and a repeat comparison with the Python solver across 50 generated batches.
 
 Next, evaluate the questions and explanations with prospective users. The assistant currently supports a fixed set of question patterns. Local calibration and historical observability remain open.
+
+## Supervised portfolio review
+
+Added local model rescoring, adaptive loss-limit search, proposal validation, report downloads and explicit apply and restore controls. All 21 local tests passed, including a comparison with independent subset enumeration on 44 generated and boundary cases. Chromium checks covered the demo, custom applications, 100% retention, zero loss capacity, invalidation, mobile layout, aggregate-only mode, apply and restore. The demo report opened independently and printed on one A4 page.
+
+Next, review whether users understand the distinction between a stricter limit and lower expected losses. Local calibration, user evaluation and historical outcome timing remain open.

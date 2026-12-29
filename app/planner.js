@@ -60,6 +60,7 @@ function setupPlanner(model, example) {
     const message = el('planMessage');
     const cards = el('planCards');
     const assistant = setupAssistant();
+    const updateReview = setupReview(model);
 
     function showApplication(loan) {
         form.reset();
@@ -78,7 +79,9 @@ function setupPlanner(model, example) {
         const budget = el('budget').valueAsNumber;
         const limit = el('lossCap').valueAsNumber;
         const result = valid ? optimise(loans, budget, limit) : null;
-        assistant.update(valid && loans.length ? {loans, budget, limit, plan: result} : null);
+        const context = valid && loans.length ? {loans, budget, limit, plan: result, isDemo} : null;
+        assistant.update(context);
+        updateReview(context);
         let count = 0;
         body.replaceChildren();
         el('newLoan').disabled = custom.length >= batchLimit;

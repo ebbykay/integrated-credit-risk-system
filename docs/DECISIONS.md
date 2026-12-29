@@ -66,3 +66,7 @@ Limit interactive batches to 20 loans so the browser can enumerate feasible comb
 ## Offline plan explanations
 
 Use a deterministic question parser with explicit USD amounts. Compute previews locally on the active batch without changing the controls. Explain allocation trade-offs by excluding a selected loan or requiring a feasible, positive-value omitted loan and rerunning the optimiser. Report individual constraint violations and nonpositive contributions directly. A tie can admit multiple optimal plans. These calculations describe portfolio selection and do not attribute a borrower's risk score to individual features.
+
+## Supervised review policy
+
+The review agent uses the verified classifier and a deterministic goal-directed search. Its goal is the lowest expected-loss ceiling, in USD cents, that preserves a user-selected share of the original optimal estimated net value. The 90% starting point is illustrative. The optimiser can always reuse a feasible allocation under a looser limit, so the best achievable value is non-decreasing with the limit. This permits binary search and an explicit one-cent boundary check. The original budget, 60% loss rate and 10% term cost stay fixed. The user decides whether to apply a proposed limit to the local simulation. Exported reports label synthetic batches and contain estimates for human review.

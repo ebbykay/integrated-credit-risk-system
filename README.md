@@ -28,6 +28,17 @@ Select **Add to my batch** to enter your own application. Supply the monthly ins
 
 The offline optimiser supports up to 20 whole loans. It maximises total expected net value under both limits. A loan outside the best mix may be individually affordable. The research model uses 36 equal monthly payments, a 10% term cost and a 60% loss rate on charged-off principal. Use these estimates for research review.
 
+## Run a supervised portfolio review
+
+In **Batch planner**, set the capital budget and maximum expected loss. Under **Portfolio risk review**, choose how much of the current plan's estimated net value to retain (1–100%, default 90%) and select **Run review**.
+
+The offline review agent scores the active applications again, checks the original plan and searches for the lowest loss limit in cents that meets the target. It keeps the budget fixed. Each trial uses the whole-loan optimiser. The review checks the proposed allocation against both constraints and tests the next lower cent. If the original plan funds no loans, it reports that outcome and keeps the existing limit.
+
+- **Download report** saves a standalone HTML comparison with application IDs, amounts, risk estimates and proposed selections. Open it in a browser and print to PDF if desired. It includes neither the trained model nor the underlying application forms.
+- **Use … limit** applies the proposal to the local simulation. **Restore** reverses that change. Changing the batch or limits clears the review, so download a copy first.
+
+In the synthetic example, a 90% target and $15,000 budget yield a $514.22 loss limit. This selects Demo 1 and Demo 4 and retains 93.37% of the original estimated net value. At $514.21 the best mix retains 80.94%.
+
 ## Ask about the active batch
 
 The model-enabled dashboard includes an offline, rule-based **Plan assistant**. Try the suggested questions, or choose **Why?** beside a particular loan. The explanation compares the best plan with and without that loan when feasible. It describes the allocation decision. The underlying charge-off estimate comes from the fitted classifier.

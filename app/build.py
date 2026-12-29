@@ -50,7 +50,7 @@ def build(model=None):
     planner = ''
     if model:
         planner = '\n'.join(Path(__file__).with_name(script).read_text(encoding='utf-8')
-                            for script in ('planner.js', 'assistant.js'))
+                            for script in ('planner.js', 'assistant.js', 'review.js'))
     return template.replace('/*PLANNER*/', planner).replace('/*REPORT_DATA*/', data)
 
 
