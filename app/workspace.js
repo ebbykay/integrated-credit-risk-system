@@ -39,13 +39,30 @@ function setupWorkspace(user) {
                 <option value="">All statuses</option>
                 <option>Draft</option><option>Pending</option>
                 <option>Clarification requested</option>
-                <option>Approved</option><option>Declined</option>
+                <option>Approved</option><option>Declined</option><option>Superseded</option>
             </select>
         </label>`);
+    save.parentElement.insertAdjacentHTML('beforebegin', `
+        <section id="revisionEditor" hidden>
+            <h2 id="editTitle"></h2>
+            <p>Saving replaces the earlier version with a new draft. Its review history stays available.
+               Use Clear form to start an unrelated application.</p>
+            <div id="changePreview"></div>
+            <label>Reason for correction
+                <textarea id="revisionReason" rows="2" maxlength="1000"></textarea>
+            </label>
+            <button type="button" id="cancelRevision">Discard changes</button>
+        </section>`);
     message.insertAdjacentHTML('afterend', `
         <section class="panel" id="recordReview" hidden>
             <div class="row"><h2 id="reviewHeading"></h2><b id="recordStatus"></b></div>
             <p>Research simulation only. Decisions record a human review of this saved application.</p>
+            <div id="versionLinks"></div>
+            <div id="savedChanges" hidden>
+                <h3>Changes from the previous version</h3>
+                <p id="correctionNote"></p>
+                <div id="fieldChanges"></div>
+            </div>
             <ol id="decisionHistory"></ol>
             <form id="decisionForm" autocomplete="off">
                 <label id="decisionLabel">Review action
@@ -65,7 +82,17 @@ function setupWorkspace(user) {
         #decisionHistory li {border-top:1px solid #dae4ea;padding:12px 0}
         #decisionHistory small {display:block;overflow-wrap:anywhere}
         #decisionHistory p {white-space:pre-wrap;overflow-wrap:anywhere;color:#183445;margin-top:6px}
-        #feedback {display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #c6d3da;border-radius:7px;font:15px Arial}
+        #revisionReason, #feedback {display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #c6d3da;border-radius:7px;font:15px Arial}
+        #revisionEditor {margin:16px 0;border-top:1px solid #c6d3da;padding-top:14px}
+        #revisionEditor button, #versionLinks button {margin:10px 8px 0 0}
+        #correctionNote {overflow-wrap:anywhere;white-space:pre-wrap;color:#183445}
+        .changedFields {table-layout:fixed;white-space:normal;margin:12px 0;font-variant-numeric:tabular-nums}
+        .changedFields :is(th,td) {overflow-wrap:anywhere;padding:10px 6px}
+        .changedFields td:last-child {background:#edf7f4;color:#006753;font-weight:bold}
+        @media(max-width:540px) {
+            .changedFields :is(th,td) {font-size:12px;padding:8px 3px}
+            #recordReview .row, #loan .actions {flex-wrap:wrap;gap:10px}
+        }
         #recordStatus {color:#006753;background:#edf7f4;padding:4px 10px;border-radius:6px}
         #decisionMessage {margin-top:10px;color:#006753}
         #decisionMessage.error {color:#9d342f}
@@ -82,11 +109,74 @@ function setupWorkspace(user) {
     const feedback = el('feedback');
     const submit = el('postDecision');
     const outcome = el('decisionMessage');
+    const editor = el('revisionEditor');
+    const reason = el('revisionReason');
     let activeRecord;
+    let source;
 
-    function displayReview(id, history) {
-        const status = history.length ? history[history.length - 1].status : 'Draft';
-        activeRecord = {id, version: history.length};
+    function applicationValues() {
+        const inputs = Object.fromEntries(new FormData(form));
+        for (const field of data.scoring.fields) {
+            inputs[field] = inputs[field] === '' ? null : Number(inputs[field]);
+        }
+        return {inputs, instalment: payment.value === '' ? null : payment.valueAsNumber};
+    }
+
+    function compare(container, original, current, before, after) {
+        const table = document.createElement('table');
+        table.className = 'changedFields';
+        const header = table.createTHead().insertRow();
+        for (const title of ['Changed field', '#' + before, after]) {
+            const th = document.createElement('th');
+            th.scope = 'col';
+            th.textContent = title;
+            header.append(th);
+        }
+        const body = table.createTBody();
+        const fields = record => ({...record.inputs, instalment:record.instalment});
+        const saved = fields(original);
+        for (const [key, value] of Object.entries(fields(current))) {
+            if (value === saved[key]) continue;
+            const row = body.insertRow();
+            const label = key === 'instalment' ? 'Monthly instalment ($)'
+                : form.elements[key].labels[0].firstChild.textContent;
+            row.insertCell().textContent = label;
+            for (const item of [saved[key], value]) {
+                const formatted = typeof item === 'number' && label.includes('($)')
+                    ? item.toLocaleString('en-US', {style:'currency', currency:'USD'})
+                    : String(item ?? '').replaceAll('_', ' ');
+                row.insertCell().textContent = formatted || '—';
+            }
+        }
+        container.replaceChildren(body.rows.length ? table : 'No values changed.');
+        return body.rows.length;
+    }
+
+    function displayReview(id, history, snapshot) {
+        const revision = snapshot.revision || {};
+        const status = revision.child ? 'Superseded' : (history.at(-1)?.status ?? 'Draft');
+        activeRecord = {id, version: history.length, snapshot};
+        source = officer && ['Draft', 'Clarification requested'].includes(status) ? activeRecord : null;
+        const links = el('versionLinks');
+        links.replaceChildren();
+        for (const [label, target] of [['Previous', revision.parent], ['Replaced by', revision.child]]) {
+            if (!target) continue;
+            const button = document.createElement('button');
+            button.textContent = label + ' #' + target;
+            button.onclick = () => openRecord(target);
+            links.append(button);
+        }
+        el('savedChanges').hidden = !revision.parent;
+        if (revision.parent) {
+            el('correctionNote').textContent = revision.reason;
+            compare(el('fieldChanges'), revision.original, snapshot, revision.parent, '#' + id);
+        }
+        if (source) {
+            const edit = document.createElement('button');
+            edit.textContent = 'Revise application';
+            edit.onclick = () => form.elements.loan_amnt.focus();
+            links.append(edit);
+        }
         reviewPanel.hidden = false;
         el('reviewHeading').textContent = 'Application #' + id;
         el('recordStatus').textContent = status;
@@ -150,7 +240,7 @@ function setupWorkspace(user) {
                 body: JSON.stringify({version:record.version, action, note:feedback.value})
             });
             if (record !== activeRecord) return;
-            displayReview(record.id, history);
+            displayReview(record.id, history, record.snapshot);
             outcome.textContent = 'Review history updated.';
             reviewPanel.scrollIntoView({block:'nearest'});
         } catch (error) {
@@ -162,6 +252,13 @@ function setupWorkspace(user) {
     };
 
     function resetSave() {
+        source = null;
+        editor.hidden = true;
+        reason.value = '';
+        clearReview();
+    }
+
+    function clearReview() {
         activeRecord = null;
         reviewPanel.hidden = true;
         el('decisionHistory').replaceChildren();
@@ -170,7 +267,15 @@ function setupWorkspace(user) {
         save.textContent = 'Save application';
         save.disabled = false;
     }
-    form.addEventListener('input', resetSave);
+    form.addEventListener('input', () => {
+        clearReview();
+        if (!source) return;
+        editor.hidden = false;
+        el('editTitle').textContent = 'Revision of #' + source.id;
+        save.textContent = 'Save revision';
+        save.disabled = !compare(el('changePreview'), source.snapshot, applicationValues(), source.id, 'Draft');
+    });
+    el('cancelRevision').onclick = () => openRecord(source.id);
     form.addEventListener('reset', resetSave);
     el('example').addEventListener('click', resetSave);
 
@@ -179,8 +284,16 @@ function setupWorkspace(user) {
         const valid = form.reportValidity();
         payment.required = false;
         if (!valid) return;
-        const inputs = Object.fromEntries(new FormData(form));
-        for (const field of data.scoring.fields) inputs[field] = Number(inputs[field]);
+        const payload = applicationValues();
+        if (source) {
+            if (!reason.value.trim()) {
+                message.textContent = 'Enter a reason for this correction.';
+                reason.focus();
+                return;
+            }
+            if (!confirm('Supersede #' + source.id + ' and save a new draft for separate submission?')) return;
+            payload.revision = {parent:source.id, version:source.version, reason:reason.value.trim()};
+        }
         requestId ??= crypto.randomUUID().replaceAll('-', '');
         const key = requestId;
         save.disabled = true;
@@ -188,12 +301,17 @@ function setupWorkspace(user) {
             const result = await api('/applications', {
                 method: 'POST',
                 headers: {'Content-Type':'application/json', 'Idempotency-Key':key},
-                body: JSON.stringify({inputs, instalment:payment.valueAsNumber})
+                body: JSON.stringify(payload)
             });
             if (requestId !== key) return;
             save.textContent = 'Saved';
             message.textContent = 'Application #' + result.id + ' saved.';
-            displayReview(result.id, []);
+            if (payload.revision) {
+                payload.revision.original = {inputs:source.snapshot.inputs, instalment:source.snapshot.instalment};
+            }
+            editor.hidden = true;
+            reason.value = '';
+            displayReview(result.id, [], payload);
             reviewPanel.scrollIntoView({block:'nearest'});
         } catch (error) {
             if (requestId !== key) return;
@@ -203,22 +321,27 @@ function setupWorkspace(user) {
     };
 
     async function openRecord(id, version) {
+        const fromList = version !== undefined;
+        const previous = activeRecord;
+        const editing = source;
         try {
             const record = await api('/applications/' + id + '?with_review=true');
-            if (listing !== version || !dialog.open) return;
+            if (fromList ? (listing !== version || !dialog.open)
+                : (previous !== activeRecord || editing !== source || dialog.open)) return;
             form.reset();
             for (const [name, value] of Object.entries(record.inputs)) form.elements[name].value = value;
             payment.value = record.instalment;
-            dialog.close();
+            if (fromList) dialog.close();
             el('assessmentTab').click();
             form.requestSubmit(form.querySelector('[type=submit]'));
             save.textContent = 'Saved #' + id;
             save.disabled = true;
-            displayReview(id, record.history);
-            message.insertAdjacentText('afterbegin', 'Saved application #' + id + '. Editing the inputs starts a separate simulation.');
-            message.scrollIntoView({block:'start'});
+            displayReview(id, record.history, record);
+            message.insertAdjacentText('afterbegin', 'Saved application #' + id + '. ' + (source
+                ? 'Edit a field to prepare a linked revision.' : 'Editing the inputs starts a separate simulation.'));
+            (fromList ? message : reviewPanel).scrollIntoView({block:'start'});
         } catch (error) {
-            notice.textContent = error.message;
+            (fromList ? notice : message).textContent = error.message;
         }
     }
 
@@ -252,7 +375,8 @@ function setupWorkspace(user) {
                 item.append(title);
                 if (!audit) {
                     const state = document.createElement('b');
-                    state.textContent = row.status;
+                    state.textContent = row.status + (row.parent ? ' · Revises #' + row.parent : '')
+                        + (row.child ? ' · Replaced by #' + row.child : '');
                     item.append(state);
                 }
                 item.append(detail);

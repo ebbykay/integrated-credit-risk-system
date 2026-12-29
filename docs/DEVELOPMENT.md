@@ -131,3 +131,11 @@ The [workspace guide](../app/WORKSPACE.md) covers the review process and upgrade
 All 28 local tests passed. Tests covered role and ownership boundaries, older databases, invalid transitions, duplicate requests, rollback and simultaneous reviewer decisions. Python compilation passed. The extracted download passed a Chromium exercise with two synthetic records, both final outcomes, a clarification across a server restart, cancellation of a decision, mobile layout and the audit log. Windows and hosted CI were not verified during these local checks.
 
 Next, link corrected drafts to their original applications so a reviewer can compare changed fields and see which record supersedes another. The prototype remains local and synthetic. Ghana calibration and historical outcome timing remain open.
+
+## Linked application revisions
+
+Officers can correct an eligible record, preview changes and explain why its replacement is needed. Reviewers see the changed fields beside the corresponding previous values, including the monthly instalment. Both roles can follow links in either direction. Superseded versions keep their earlier review notes and cannot be submitted or actioned again.
+
+All 32 local tests passed. Revision checks covered ownership, concurrent saves, retries, unchanged values, invalid or stale requests, rollback, a three-version chain and an upgrade retaining a pending review. Python compilation and the JavaScript syntax check passed. Chromium tests against the extracted package covered the original review flow, a cancelled correction, a revised submission, comparison after restart, navigation between versions and approval at a 375-pixel viewport. Windows execution remains unverified.
+
+Next, add a single case timeline spanning all revisions, with submission dates, reviewer questions and decisions visible together. The current comparison covers adjacent versions only. The local prototype remains for synthetic research cases. Ghana calibration and historical outcome timing remain open.

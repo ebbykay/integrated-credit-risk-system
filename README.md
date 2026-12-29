@@ -14,6 +14,8 @@ Follow the [setup and sign-in guide](app/WORKSPACE.md) for a local FastAPI serve
 
 Officers save drafts, submit applications and respond to reviewer questions on their own records. Reviewers use **Pending reviews** to request clarification or record a simulated approval or decline with a reason. Both roles can follow the review history on records they can access. Reviewers can inspect all records and the audit log. The server binds to 127.0.0.1. Use synthetic applications on a trusted computer. Local files and database administrators sit outside the application's role controls.
 
+Officers can [correct a saved application](app/WORKSPACE.md#correct-a-saved-application) while it is a draft or awaiting clarification. Saving a revision preserves the earlier record, marks it as superseded and creates a fresh draft. The comparison shows the reason and changed values side by side. Submit the revised draft separately for review.
+
 For local workspace tests, install `python -m pip install -r app/requirements.txt 'httpx>=0.27,<1'` alongside the research dependencies, then run the usual test discovery command.
 
 ## Offline dashboard

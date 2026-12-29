@@ -51,6 +51,19 @@ CREATE VIEW IF NOT EXISTS application_queue AS
         SELECT e.status FROM review_events e WHERE e.application=a.id
         ORDER BY e.version DESC LIMIT 1
     ), 'Draft') AS status FROM applications a;
+CREATE TABLE IF NOT EXISTS revisions(
+    parent INTEGER PRIMARY KEY REFERENCES applications(id),
+    child INTEGER NOT NULL UNIQUE REFERENCES applications(id),
+    version INTEGER NOT NULL,
+    reason TEXT NOT NULL,
+    CHECK(parent < child)
+);
+CREATE VIEW IF NOT EXISTS revision_queue AS
+    SELECT q.id, q.owner, q.created, prev.parent, following.child,
+           CASE WHEN following.child IS NULL THEN q.status ELSE 'Superseded' END AS status
+    FROM application_queue q
+    LEFT JOIN revisions prev ON prev.child=q.id
+    LEFT JOIN revisions following ON following.parent=q.id;
 CREATE TABLE IF NOT EXISTS audit(
     id INTEGER PRIMARY KEY, actor TEXT NOT NULL, action TEXT NOT NULL,
     application INTEGER REFERENCES applications(id),
@@ -162,8 +175,41 @@ def review_history(db, record_id):
     return [dict(row) for row in rows]
 
 
+def revision_details(db, user, record_id):
+    link = db.execute('SELECT parent,reason FROM revisions WHERE child=?', (record_id,)).fetchone()
+    following = db.execute('SELECT child FROM revisions WHERE parent=?', (record_id,)).fetchone()
+    details = {'child': following['child'] if following else None}
+    if link:
+        source = visible_record(db, user, link['parent'])
+        details.update(parent=link['parent'], reason=link['reason'], original=json.loads(source['payload']))
+    return details
+
+
+def parse_revision(value):
+    if not isinstance(value, dict) or set(value) != {'parent', 'version', 'reason'}:
+        raise HTTPException(400, 'Provide the original application, review version and reason.')
+    parent, version, reason = value['parent'], value['version'], value['reason']
+    if type(parent) is not int or not 0 < parent < 2**63 or type(version) is not int or version < 0:
+        raise HTTPException(400, 'Invalid original application or review version.')
+    if not isinstance(reason, str) or not reason.strip() or len(reason) > 1000:
+        raise HTTPException(400, 'Explain the correction in up to 1,000 characters.')
+    return (parent, version, reason.strip())
+
+
+def check_revision(db, user, revision, body):
+    parent, version, _ = revision
+    source = visible_record(db, user, parent)
+    state = db.execute('SELECT status FROM revision_queue WHERE id=?', (parent,)).fetchone()
+    if state['status'] not in ('Draft', 'Clarification requested') or version != len(review_history(db, parent)):
+        raise HTTPException(409, 'This application has changed or cannot be revised. Reopen it in Records.')
+    if json.loads(source['payload']) == body:
+        raise HTTPException(400, 'Change at least one application value before saving a revision.')
+
+
 def record_action(db, user, record_id, body):
     visible_record(db, user, record_id)
+    if db.execute('SELECT 1 FROM revisions WHERE parent=?', (record_id,)).fetchone():
+        raise HTTPException(409, 'This application was superseded. Open the newer version in Records.')
     action = body.get('action')
     note = body.get('note', '')
     version = body.get('version')
@@ -277,17 +323,27 @@ def create_app(path, dashboard):
             key = request.headers.get('idempotency-key', '')
             if not re.fullmatch('[a-f0-9]{32}', key):
                 raise HTTPException(400, 'Missing save identifier.')
+            revision = parse_revision(body.pop('revision')) if 'revision' in body else None
             validate_application(body, model)
             payload = json.dumps(body, sort_keys=True, allow_nan=False)
             owner = user['name']
             old = db.execute('SELECT id,payload FROM applications WHERE owner=? AND request_id=?',
                              (owner, key)).fetchone()
             if old:
-                if old['payload'] != payload:
+                link = db.execute('SELECT parent,version,reason FROM revisions WHERE child=?',
+                                  (old['id'],)).fetchone()
+                if old['payload'] != payload or (tuple(link) if link else None) != revision:
                     raise HTTPException(409, 'Save identifier already used.')
                 return {'id': old['id']}
+            if revision:
+                check_revision(db, user, revision, body)
             cursor = db.execute('INSERT INTO applications(owner,request_id,payload) VALUES(?,?,?)',
                                 (owner, key, payload))
+            if revision:
+                db.execute('INSERT INTO revisions(child,parent,version,reason) VALUES(?,?,?,?)',
+                           (cursor.lastrowid, *revision))
+                log(db, owner, 'Application superseded', revision[0])
+                log(db, owner, 'Revision created', cursor.lastrowid)
             log(db, owner, 'Application saved', cursor.lastrowid)
             return {'id': cursor.lastrowid}
 
@@ -295,7 +351,7 @@ def create_app(path, dashboard):
     def records(request: Request, before: int = 0, status: str = ""):
         with connect(path) as db:
             user = identity(db, request)
-            rows = db.execute("""SELECT id,owner,created,status FROM application_queue
+            rows = db.execute("""SELECT id,owner,created,status,parent,child FROM revision_queue
                 WHERE (owner=? OR ?='reviewer') AND (?=0 OR id<?)
                 AND (?='' OR status=?) ORDER BY id DESC LIMIT 21""",
                 (user['name'], user['role'], before, before, status, status)).fetchall()
@@ -311,6 +367,7 @@ def create_app(path, dashboard):
             result = json.loads(row['payload'])
             if with_review:
                 result['history'] = review_history(db, record_id)
+                result['revision'] = revision_details(db, user, record_id)
             return result
 
     @app.post('/applications/{record_id}/review')

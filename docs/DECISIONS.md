@@ -82,3 +82,11 @@ SQLite transactions couple saves and audit events. Request keys are unique per o
 Keep review events separate from the saved inputs. An application without events is a draft, including any record saved before this feature. Only its officer can submit it or respond to a question. Changing loan inputs creates a separate draft. A reviewer must record feedback to request clarification, approve or decline a pending submission. A final decision closes the simulation for that application. Neither the score nor a portfolio selection can trigger a review action.
 
 Derive status from the latest event. Each write checks the version seen by the user and commits the new event and audit entry in one SQLite transaction. A repeat of the same action by the same user at the same version with the same note can be retried safely. A conflicting action requires the user to reopen the record. Keep note text in the review history and out of the general audit log.
+
+## Linked corrections
+
+Officers can replace their own drafts and records awaiting clarification. They must change at least one validated input or the instalment, provide a reason and save a new draft. A text-only response continues the existing review. Pending submissions require reviewer feedback before correction. Final decisions stay closed.
+
+Each revision links one earlier record to one new record. A unique successor and increasing application IDs prevent branches and cycles. The queue displays Superseded when a successor exists, preserving the original review history. The new draft needs explicit submission. A single transaction checks the original review version and ownership, saves the application, creates the link and writes the audit entries. Retrying an identical save returns the existing ID. We never infer links between earlier independent records from similar loan values.
+
+The comparison uses the two saved sets of inputs. Correction reasons stay in the application view and are excluded from the general audit log. This change leaves model training, scoring and portfolio selection unchanged.

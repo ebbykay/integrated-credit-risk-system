@@ -191,3 +191,121 @@ class WorkspaceTests(unittest.TestCase):
         restored.headers['X-Workspace'] = owner.headers['X-Workspace']
         self.assertEqual(restored.get('/applications').json()[0]['status'], 'Draft')
         self.assertEqual(restored.get(f"/applications/{record['id']}").json(), self.body)
+
+    def revision(self, parent, version=0, payment=405):
+        return dict(self.body, instalment=payment, revision={
+            'parent': parent, 'version': version, 'reason': 'Corrected monthly payment.'})
+
+    def test_revision_chain_replaces_old_work_without_changing_history(self):
+        owner = self.login('one')
+        reviewer = self.login('review', 'reviewer')
+        first = owner.post('/applications', json=self.body, headers=self.key).json()['id']
+        url = f'/applications/{first}'
+        submit = {'action': 'submit', 'version': 0}
+        owner.post(url + '/review', json=submit)
+        clarify = {'action': 'clarify', 'version': 1, 'note': 'Check payment.'}
+        history = reviewer.post(url + '/review', json=clarify).json()
+        key = {'Idempotency-Key': secrets.token_hex(16)}
+        body = self.revision(first, 2)
+        second = owner.post('/applications', json=body, headers=key).json()['id']
+        self.assertEqual(owner.post('/applications', json=body, headers=key).json(), {'id': second})
+        self.assertEqual(owner.get(url).json(), self.body)
+        old = reviewer.get(url + '?with_review=true').json()
+        self.assertEqual(old['history'], history)
+        self.assertEqual(old['revision']['child'], second)
+        self.assertEqual(owner.get('/applications?status=Clarification%20requested').json(), [])
+        respond = {'action': 'respond', 'version': 2, 'note': 'Rechecked'}
+        self.assertEqual(owner.post(url + '/review', json=respond).status_code, 409)
+        self.assertEqual(owner.get('/applications?status=Draft').json()[0]['id'], second)
+        next_url = f'/applications/{second}'
+        record = reviewer.get(next_url + '?with_review=true').json()
+        self.assertEqual(record['history'], [])
+        self.assertEqual(record['revision'], {'parent': first, 'child': None, 'original': self.body,
+                                              'reason': body['revision']['reason']})
+        updated = self.revision(second)
+        updated['inputs'] = dict(self.inputs, loan_amnt=11200)
+        third = owner.post('/applications', json=updated,
+                           headers={'Idempotency-Key': secrets.token_hex(16)}).json()['id']
+        self.assertEqual(owner.post(next_url + '/review', json=submit).status_code, 409)
+        self.assertEqual(owner.post(f'/applications/{third}/review', json=submit).status_code, 200)
+        self.assertEqual([r['id'] for r in reviewer.get('/applications?status=Pending').json()], [third])
+        rows = reviewer.get('/applications?status=Superseded').json()
+        self.assertEqual([(r['id'], r['parent'], r['child']) for r in rows],
+                         [(second, first, third), (first, None, second)])
+        audit = reviewer.get('/audit').json()
+        self.assertEqual(sum(e['action'] == 'Revision created' for e in audit), 2)
+        self.assertNotIn(body['revision']['reason'], json.dumps(audit))
+
+    def test_revision_boundaries_and_stale_writes(self):
+        owner, other = self.login('one'), self.login('two')
+        reviewer = self.login('review', 'reviewer')
+        first = owner.post('/applications', json=self.body, headers=self.key).json()['id']
+        key = {'Idempotency-Key': secrets.token_hex(16)}
+
+        def save(client, body):
+            return client.post('/applications', json=body, headers=key).status_code
+
+        body = self.revision(first)
+        self.assertEqual(save(other, body), 404)
+        self.assertEqual(save(reviewer, body), 403)
+        self.assertEqual(save(owner, self.revision(first, payment=360.0)), 400)
+        for bad in [None, {}, {'parent': True}, {'version': False}, {'reason': '  '},
+                    {'reason': 'x' * 1001}, {'parent': 2**64}, {'owner': 'two'}]:
+            revision = {**body['revision'], **bad} if bad else bad
+            self.assertEqual(save(owner, dict(body, revision=revision)), 400)
+        self.assertEqual(save(owner, self.revision(first, version=1)), 409)
+        self.assertEqual(save(owner, body), 200)
+        self.assertEqual(save(owner, dict(self.body, instalment=405)), 409)
+        self.assertEqual(save(owner, dict(body, revision=dict(body['revision'], reason='Different'))), 409)
+        second = owner.get('/applications?status=Draft').json()[0]['id']
+        self.assertEqual(other.get(f'/applications/{second}?with_review=true').status_code, 404)
+        self.assertEqual(other.get('/applications?status=Superseded').json(), [])
+        key = {'Idempotency-Key': secrets.token_hex(16)}
+        url = f'/applications/{second}/review'
+        owner.post(url, json={'action': 'submit', 'version': 0})
+        self.assertEqual(save(owner, self.revision(second, 1, 500)), 409)
+        reviewer.post(url, json={'action': 'clarify', 'version': 1, 'note': 'Check.'})
+        self.assertEqual(save(owner, self.revision(second, 0, 500)), 409)
+        owner.post(url, json={'action': 'respond', 'version': 2, 'note': 'Checked.'})
+        reviewer.post(url, json={'action': 'approve', 'version': 3, 'note': 'Confirmed.'})
+        self.assertEqual(save(owner, self.revision(second, 4, 500)), 409)
+        self.assertEqual(len(owner.get('/applications').json()), 2)
+
+    def test_revision_atomicity_and_concurrent_saves(self):
+        from concurrent.futures import ThreadPoolExecutor
+        owner = self.login('one')
+        first = owner.post('/applications', json=self.body, headers=self.key).json()['id']
+        with connect(self.path) as db:
+            db.execute("""CREATE TRIGGER fail_link BEFORE INSERT ON audit
+                          WHEN NEW.action='Revision created' BEGIN SELECT RAISE(ABORT,'forced'); END""")
+
+        def revise(payment):
+            return owner.post('/applications', json=self.revision(first, payment=payment),
+                              headers={'Idempotency-Key': secrets.token_hex(16)}).status_code
+
+        with self.assertRaises(sqlite3.IntegrityError):
+            revise(405)
+        with connect(self.path) as db:
+            self.assertEqual(db.execute('SELECT count(*) FROM revisions').fetchone()[0], 0)
+            self.assertEqual(db.execute('SELECT count(*) FROM applications').fetchone()[0], 1)
+            self.assertEqual(db.execute("SELECT count(*) FROM audit WHERE action='Application superseded'").fetchone()[0], 0)
+            db.execute('DROP TRIGGER fail_link')
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            self.assertEqual(sorted(pool.map(revise, [405, 410])), [200, 409])
+        self.assertEqual(len(owner.get('/applications?status=Draft').json()), 1)
+        self.assertEqual(len(owner.get('/applications?status=Superseded').json()), 1)
+
+    def test_workspace_upgrade_retains_pending_reviews(self):
+        owner = self.login('one')
+        first = owner.post('/applications', json=self.body, headers=self.key).json()['id']
+        url = f'/applications/{first}'
+        history = owner.post(url + '/review', json={'action': 'submit', 'version': 0}).json()
+        with connect(self.path) as db:
+            db.execute('DROP VIEW revision_queue')
+            db.execute('DROP TABLE revisions')
+        self.app = create_app(self.path, self.dashboard)
+        restored = self.client()
+        restored.cookies.update(owner.cookies)
+        restored.headers['X-Workspace'] = owner.headers['X-Workspace']
+        self.assertEqual(restored.get('/applications?status=Pending').json()[0]['id'], first)
+        self.assertEqual(restored.get(url + '?with_review=true').json()['history'], history)
