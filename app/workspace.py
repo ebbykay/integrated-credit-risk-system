@@ -37,6 +37,20 @@ CREATE TABLE IF NOT EXISTS applications(
     created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
     UNIQUE(owner, request_id)
 );
+CREATE TABLE IF NOT EXISTS review_events(
+    application INTEGER NOT NULL REFERENCES applications(id),
+    version INTEGER NOT NULL,
+    actor TEXT NOT NULL REFERENCES users(name),
+    status TEXT NOT NULL CHECK(status IN ('Pending','Clarification requested','Approved','Declined')),
+    note TEXT NOT NULL,
+    created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY(application, version)
+);
+CREATE VIEW IF NOT EXISTS application_queue AS
+    SELECT a.id, a.owner, a.created, COALESCE((
+        SELECT e.status FROM review_events e WHERE e.application=a.id
+        ORDER BY e.version DESC LIMIT 1
+    ), 'Draft') AS status FROM applications a;
 CREATE TABLE IF NOT EXISTS audit(
     id INTEGER PRIMARY KEY, actor TEXT NOT NULL, action TEXT NOT NULL,
     application INTEGER REFERENCES applications(id),
@@ -123,6 +137,61 @@ def identity(db, request, *, page=False):
     if not user or (not page and request.headers.get('x-workspace') != user['nonce']):
         raise HTTPException(401, 'Sign in again.')
     return user
+
+
+TRANSITIONS = {
+    'submit': ('officer', 'Draft', 'Pending', 'Application submitted'),
+    'respond': ('officer', 'Clarification requested', 'Pending', 'Clarification supplied'),
+    'clarify': ('reviewer', 'Pending', 'Clarification requested', 'Clarification requested'),
+    'approve': ('reviewer', 'Pending', 'Approved', 'Application approved'),
+    'decline': ('reviewer', 'Pending', 'Declined', 'Application declined'),
+}
+
+
+def visible_record(db, user, record_id):
+    row = db.execute("""SELECT payload FROM applications WHERE id=?
+        AND (owner=? OR ?='reviewer')""", (record_id, user['name'], user['role'])).fetchone()
+    if not row:
+        raise HTTPException(404, 'Application unavailable.')
+    return row
+
+
+def review_history(db, record_id):
+    rows = db.execute("""SELECT version,actor,status,note,created FROM review_events
+                         WHERE application=? ORDER BY version""", (record_id,))
+    return [dict(row) for row in rows]
+
+
+def record_action(db, user, record_id, body):
+    visible_record(db, user, record_id)
+    action = body.get('action')
+    note = body.get('note', '')
+    version = body.get('version')
+    if not isinstance(action, str) or action not in TRANSITIONS:
+        raise HTTPException(400, 'Choose a review action.')
+    role, required, status, label = TRANSITIONS[action]
+    if user['role'] != role:
+        raise HTTPException(403, 'This action requires a different role.')
+    if type(version) is not int or version < 0:
+        raise HTTPException(400, 'A valid review version is required.')
+    if not isinstance(note, str) or len(note) > 1000 or (action != 'submit' and not note.strip()):
+        raise HTTPException(400, 'Enter feedback of up to 1,000 characters.')
+    note = note.strip()
+    events = review_history(db, record_id)
+    current = events[-1]['status'] if events else 'Draft'
+    if version < len(events):
+        # A repeated request for the same transition returns the latest history.
+        previous = events[version - 1]['status'] if version else 'Draft'
+        event = events[version]
+        if (previous == required and event['status'] == status and
+                event['actor'] == user['name'] and event['note'] == note):
+            return events
+    if version != len(events) or current != required:
+        raise HTTPException(409, 'The review has changed. Reopen the application in Records.')
+    db.execute("""INSERT INTO review_events(application,version,actor,status,note)
+                  VALUES(?,?,?,?,?)""", (record_id, version + 1, user['name'], status, note))
+    log(db, user['name'], label, record_id)
+    return review_history(db, record_id)
 
 
 def create_app(path, dashboard):
@@ -223,25 +292,34 @@ def create_app(path, dashboard):
             return {'id': cursor.lastrowid}
 
     @app.get('/applications')
-    def records(request: Request, before: int = 0):
+    def records(request: Request, before: int = 0, status: str = ""):
         with connect(path) as db:
             user = identity(db, request)
-            rows = db.execute("""SELECT id,owner,created FROM applications
-                WHERE (owner=? OR ?='reviewer') AND (?=0 OR id<?) ORDER BY id DESC LIMIT 21""",
-                              (user['name'], user['role'], before, before)).fetchall()
+            rows = db.execute("""SELECT id,owner,created,status FROM application_queue
+                WHERE (owner=? OR ?='reviewer') AND (?=0 OR id<?)
+                AND (?='' OR status=?) ORDER BY id DESC LIMIT 21""",
+                (user['name'], user['role'], before, before, status, status)).fetchall()
             log(db, user['name'], 'Applications listed')
             return [dict(row) for row in rows]
 
     @app.get('/applications/{record_id}')
-    def read(request: Request, record_id: int):
+    def read(request: Request, record_id: int, with_review: bool = False):
         with connect(path) as db:
             user = identity(db, request)
-            row = db.execute("""SELECT payload FROM applications WHERE id=?
-                AND (owner=? OR ?='reviewer')""", (record_id, user['name'], user['role'])).fetchone()
-            if not row:
-                raise HTTPException(404, 'Application unavailable.')
+            row = visible_record(db, user, record_id)
             log(db, user['name'], 'Application opened', record_id)
-            return json.loads(row['payload'])
+            result = json.loads(row['payload'])
+            if with_review:
+                result['history'] = review_history(db, record_id)
+            return result
+
+    @app.post('/applications/{record_id}/review')
+    def review(request: Request, record_id: int, body: dict):
+        with connect(path) as db:
+            # Serialise version checks and decisions, even across two reviewer sessions.
+            db.execute('BEGIN IMMEDIATE')
+            user = identity(db, request)
+            return record_action(db, user, record_id, body)
 
     @app.get('/audit')
     def history(request: Request, before: int = 0):

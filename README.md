@@ -12,7 +12,7 @@ The research pipeline has audited the full LendingClub source, compared four cla
 
 Follow the [setup and sign-in guide](app/WORKSPACE.md) for a local FastAPI server with SQLite records, role-based access and audit history. The model-enabled dashboard works with either the server or the offline build. Open the server URL for account access and persistent records. The ordinary offline page keeps the batch in browser memory.
 
-Officers explicitly save individual applications, then reopen their own records. Reviewers can inspect all saved applications and the audit history. The server binds to 127.0.0.1. Use synthetic applications on a trusted computer. Local files and database administrators sit outside the application's role controls.
+Officers save drafts, submit applications and respond to reviewer questions on their own records. Reviewers use **Pending reviews** to request clarification or record a simulated approval or decline with a reason. Both roles can follow the review history on records they can access. Reviewers can inspect all records and the audit log. The server binds to 127.0.0.1. Use synthetic applications on a trusted computer. Local files and database administrators sit outside the application's role controls.
 
 For local workspace tests, install `python -m pip install -r app/requirements.txt 'httpx>=0.27,<1'` alongside the research dependencies, then run the usual test discovery command.
 

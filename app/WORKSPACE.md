@@ -14,7 +14,7 @@ py -m venv .venv
 .\.venv\Scripts\python.exe app/workspace.py serve dashboard.html
 ```
 
-Choose a separate password of 12–256 characters for each account. Password entry is hidden. You can choose other usernames or create just the officer account.
+Choose a separate password of 12–256 characters for each account. Password entry is hidden. You can choose other usernames. Create both accounts to practise a full review.
 
 ## Start on macOS or Linux
 
@@ -26,19 +26,28 @@ python3 -m venv .venv
 .venv/bin/python app/workspace.py serve dashboard.html
 ```
 
+## Upgrade an existing workspace
+
+Stop the server with Ctrl+C and back up `artifacts/workspace/records.sqlite` to a private location. Extract the new package into the existing folder, keeping the `artifacts` directory. Restart with the serve command. The workspace keeps existing accounts and treats earlier applications as drafts. Do not recreate existing users.
+
 ## Open and verify
 
-1. Leave the terminal running. Open **http://127.0.0.1:8765** on the same computer and sign in as the officer. Opening the HTML file directly starts the offline simulation with no saved records.
-2. Choose **Assess loan**, then **Load synthetic example** and **Save application**. Each save records a snapshot. A changed form creates a new application on the next save.
-3. Open **Records** and select the saved number. The dashboard recalculates the score. Choose **Add to my batch** to use it in a funding simulation. Batch contents and policy previews clear on reload.
-4. Sign out and sign in as the reviewer. Open **Records** or **Audit history**. Reviewers can inspect all applications and run local simulations. Officers can save and reopen only their own applications.
-5. Press Ctrl+C in the terminal to stop the server. To restart, repeat only the serve command from the same folder.
+1. Leave the terminal running. Open **http://127.0.0.1:8765** on the same computer and sign in as the officer. Opening the HTML file directly starts an offline simulation without saved records.
+2. Choose **Assess loan**, **Load synthetic example**, then **Save application**. Make a note of the draft number and select **Submit for review**.
+3. Sign out and sign in as the reviewer. Open **Pending reviews**, select the application and choose **Request clarification**. Enter a question such as “Can you confirm the loan term?” and choose **Record decision**.
+4. As the officer, open **Records**, filter by **Clarification requested** and open the same number. Check the saved term, type your answer and choose **Respond and resubmit**. If any loan inputs need correction, edit and save a separate draft. The original application keeps its history and status.
+5. As the reviewer, reopen the pending application and check the response. Choose **Approve** or **Decline**, give a reason, select **Record decision** and confirm. This closes the simulated review. If another reviewer acted first, reopen the application to see its current status.
+6. Reopen the case under **Records** to read its history. Reviewers can also check **Audit history**. To stop the server press Ctrl+C. Restart with just the serve command from the same folder.
+
+Officers can save, reopen and submit only their own applications. Reviewers can view all records and act on pending submissions. Notes are limited to 1,000 characters. The initial submission note is optional. All other actions require feedback. Use synthetic details throughout.
+
+Opening a saved application recalculates its score. **Add to my batch** brings it into a funding simulation. Batch contents and policy previews clear on reload. The model and planner cannot approve a loan, and a recorded decision never moves money.
 
 ## Data and access
 
-The workspace keeps account data, sessions, submitted application fields, instalments and audit events in `artifacts/workspace/records.sqlite`. Keep the folder private. The database uses ordinary SQLite storage. Anyone with direct access to the files can read or change the records. Operating-system users who control this directory can also provision accounts. Keep the service on the local computer.
+The workspace keeps account data, sessions, submitted application fields, instalments, review notes, decisions and audit events in `artifacts/workspace/records.sqlite`. Keep the folder private. The database uses ordinary SQLite storage. Anyone with direct access to the files can read or change the records. Operating-system users who control this directory can also provision accounts. Keep the service on the local computer.
 
-Sign-in sessions last up to eight hours. The audit history records account creation, sign-ins, unsuccessful sign-ins, explicit sign-outs, application saves, list access, record opens and audit views. It excludes passwords and loan input values. The model-enabled dashboard includes fitted parameters. Keep the generated file with the local project.
+Sign-in sessions last up to eight hours. The audit history records account creation, sign-ins, unsuccessful sign-ins, explicit sign-outs, application saves, list access, record opens, review actions and audit views. It excludes passwords, loan input values and note text. Notes remain visible in the application history. The model-enabled dashboard includes fitted parameters. Keep the generated file with the local project.
 
 ## Build from the GitHub repository
 

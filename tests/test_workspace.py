@@ -112,3 +112,82 @@ class WorkspaceTests(unittest.TestCase):
         with self.assertRaises(sqlite3.IntegrityError):
             user.post('/applications', json=self.body, headers=self.key)
         self.assertEqual(user.get('/applications').json(), [])
+
+    def test_review_permissions_history_and_retry(self):
+        owner = self.login('one')
+        other = self.login('two')
+        reviewer = self.login('review', 'reviewer')
+        record = owner.post('/applications', json=self.body, headers=self.key).json()['id']
+        url = f'/applications/{record}'
+        endpoint = url + '/review'
+        submit = {'action': 'submit', 'version': 0}
+        approve = {'action': 'approve', 'version': 0, 'note': 'Checked the terms.'}
+        self.assertEqual(reviewer.post(endpoint, json=approve).status_code, 409)
+        self.assertEqual(reviewer.post(endpoint, json=submit).status_code, 403)
+        self.assertEqual(other.post(endpoint, json=submit).status_code, 404)
+        self.assertEqual(owner.post(endpoint, json=submit).status_code, 200)
+        self.assertEqual(len(owner.post(endpoint, json=submit).json()), 1)
+        self.assertEqual(other.get('/applications?status=Pending').json(), [])
+        self.assertEqual(reviewer.get('/applications?status=Pending').json()[0]['id'], record)
+        approve['version'] = 1
+        self.assertEqual(owner.post(endpoint, json=approve).status_code, 403)
+        self.assertEqual(reviewer.post(endpoint, json=dict(approve, note=' ')).status_code, 400)
+        clarify = {'action': 'clarify', 'version': 1, 'note': 'Confirm the loan term.'}
+        self.assertEqual(reviewer.post(endpoint, json=clarify).status_code, 200)
+        self.assertEqual(reviewer.get('/applications?status=Pending').json(), [])
+        respond = {'action': 'respond', 'version': 2, 'note': 'Confirmed 36 months.'}
+        self.assertEqual(owner.post(endpoint, json=respond).status_code, 200)
+        self.assertEqual(reviewer.post(endpoint, json=approve).status_code, 409)
+        approve['version'] = 3
+        self.assertEqual(reviewer.post(endpoint, json=approve).status_code, 200)
+        self.assertEqual(reviewer.post(endpoint, json=dict(approve, action='decline', version=4)).status_code, 409)
+        self.assertEqual(other.get(url + '?with_review=true').status_code, 404)
+        history = owner.get(url + '?with_review=true').json()['history']
+        self.assertEqual([e['status'] for e in history],
+                         ['Pending', 'Clarification requested', 'Pending', 'Approved'])
+        self.assertEqual(history[1]['note'], clarify['note'])
+        self.assertEqual(owner.get(url).json(), self.body)
+        actions = reviewer.get('/audit').json()
+        self.assertEqual(sum(e['action'] == 'Application approved' for e in actions), 1)
+        self.assertNotIn(clarify['note'], json.dumps(actions))
+
+    def test_concurrent_reviewers_and_audit_failure(self):
+        from concurrent.futures import ThreadPoolExecutor
+        owner = self.login('officer')
+        reviewers = [self.login(name, 'reviewer') for name in ('alpha', 'beta')]
+        saved = owner.post('/applications', json=self.body, headers=self.key).json()
+        url = f"/applications/{saved['id']}/review"
+        with connect(self.path) as db:
+            db.execute("""CREATE TRIGGER fail_review BEFORE INSERT ON audit
+                          WHEN NEW.action='Application submitted' BEGIN SELECT RAISE(ABORT,'forced'); END""")
+        submit = {'action': 'submit', 'version': 0}
+        with self.assertRaises(sqlite3.IntegrityError):
+            owner.post(url, json=submit)
+        with connect(self.path) as db:
+            self.assertEqual(db.execute('SELECT count(*) FROM review_events').fetchone()[0], 0)
+            db.execute('DROP TRIGGER fail_review')
+        owner.post(url, json=submit)
+
+        def decide(index):
+            body = {'version': 1, 'action': ['approve', 'decline'][index], 'note': 'Test decision'}
+            return reviewers[index].post(url, json=body).status_code
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            self.assertEqual(sorted(pool.map(decide, [0, 1])), [200, 409])
+        with connect(self.path) as db:
+            self.assertEqual(db.execute('SELECT count(*) FROM review_events').fetchone()[0], 2)
+            self.assertEqual(db.execute("SELECT count(*) FROM audit WHERE action IN "
+                                        "('Application approved','Application declined')").fetchone()[0], 1)
+
+    def test_existing_records_start_as_drafts(self):
+        owner = self.login('one')
+        record = owner.post('/applications', json=self.body, headers=self.key).json()
+        with connect(self.path) as db:
+            db.execute('DROP VIEW application_queue')
+            db.execute('DROP TABLE review_events')
+        self.app = create_app(self.path, self.dashboard)
+        restored = self.client()
+        restored.cookies.update(owner.cookies)
+        restored.headers['X-Workspace'] = owner.headers['X-Workspace']
+        self.assertEqual(restored.get('/applications').json()[0]['status'], 'Draft')
+        self.assertEqual(restored.get(f"/applications/{record['id']}").json(), self.body)

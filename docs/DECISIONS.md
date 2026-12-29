@@ -76,3 +76,9 @@ The review agent uses the verified classifier and a deterministic goal-directed 
 Store account credentials as salted scrypt hashes and use expiring, revocable sessions with a separate per-session request token. Provision accounts from the local command line. Officers can create snapshots and read their own records. Reviewers can read all records and inspect access events. Only explicit saves persist application inputs and the proposed instalment. The browser scores reopened records with the loaded model. Saving a changed application creates a new snapshot.
 
 SQLite transactions couple saves and audit events. Request keys are unique per officer to make retries safe. The server binds to loopback and relies on local operating-system file access controls. The audit table records application-level activity and can be modified by a database administrator.
+
+## Human review of synthetic applications
+
+Keep review events separate from the saved inputs. An application without events is a draft, including any record saved before this feature. Only its officer can submit it or respond to a question. Changing loan inputs creates a separate draft. A reviewer must record feedback to request clarification, approve or decline a pending submission. A final decision closes the simulation for that application. Neither the score nor a portfolio selection can trigger a review action.
+
+Derive status from the latest event. Each write checks the version seen by the user and commits the new event and audit entry in one SQLite transaction. A repeat of the same action by the same user at the same version with the same note can be retried safely. A conflicting action requires the user to reopen the record. Keep note text in the review history and out of the general audit log.

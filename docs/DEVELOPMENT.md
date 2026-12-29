@@ -123,3 +123,11 @@ Added the [local sign-in and records workflow](../app/WORKSPACE.md). The applica
 All 25 local tests passed and Python compilation succeeded. Chromium tests confirmed persistence across a server restart, reviewer access, a second officer's empty list, an application returned to the planner, mobile audit layout and standalone dashboard operation. The extracted package also created an account and served the sign-in page from the CLI. Hosted CI and Windows execution remain unverified.
 
 Next, define a review queue with explicit officer submission and reviewer feedback, preserving the distinction between simulations and lending decisions. This prototype assumes a trusted local filesystem and synthetic cases. Local model calibration and historical outcome timing remain open.
+
+## Officer submissions and human review
+
+The [workspace guide](../app/WORKSPACE.md) covers the review process and upgrade. Saved applications start as drafts. Officers can submit and respond to requests for clarification. Reviewers can filter the queue, ask questions and record a final simulated decision. Existing records and accounts survive an upgrade.
+
+All 28 local tests passed. Tests covered role and ownership boundaries, older databases, invalid transitions, duplicate requests, rollback and simultaneous reviewer decisions. Python compilation passed. The extracted download passed a Chromium exercise with two synthetic records, both final outcomes, a clarification across a server restart, cancellation of a decision, mobile layout and the audit log. Windows and hosted CI were not verified during these local checks.
+
+Next, link corrected drafts to their original applications so a reviewer can compare changed fields and see which record supersedes another. The prototype remains local and synthetic. Ghana calibration and historical outcome timing remain open.
