@@ -148,6 +148,14 @@ All 35 local tests passed. New coverage includes a 23-version case, identical ti
 
 Next, add a case list with one row per linked case, search by application number and filters for the latest review status. The records list still shows each version individually. This prototype uses synthetic cases. Ghana calibration and historical outcome timing remain open.
 
+## Case list
+
+**Records** now shows [one row per linked case](../app/WORKSPACE.md#find-a-case), with search by any version's application number and a filter on the newest status. The version list remains available from the same window, and its endpoint is unchanged. No database change is needed. Cases with inconsistent ownership are left out, as the timeline refuses to open them.
+
+All 51 local tests passed on Python 3.12. New tests cover linked and single cases, paging, combined filters, officer isolation, invalid numbers and inconsistent links. A Chromium run with synthetic records covered saving, revising, searching, filtering, opening and submitting as an officer at 1280 pixels, and the pending queue as a reviewer at 375 pixels. The query took under 10 ms with 10,000 stored applications.
+
+The next entry was written before this work and still lists the case list as planned.
+
 ## Repository audit and selection risk
 
 Audited the repository at 4224168 and recorded findings and a backlog in [PROJECT_AUDIT.md](PROJECT_AUDIT.md). Added `credit_risk.selection`, which compares predicted and observed risk among selected loans from the committed reports. Revised Chapter Four and the defence notes with the result. The dashboard, batch planner and downloaded review now show it.

@@ -25,6 +25,7 @@ SESSION_SECONDS = 8 * 3600
 ROLES = ('officer', 'reviewer')
 MAX_ID = 2**63 - 1  # Largest integer SQLite can store.
 Before = Annotated[int, Query(ge=0, le=MAX_ID)]
+Number = Annotated[int, Query(ge=1, le=MAX_ID)]
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
     name TEXT PRIMARY KEY, role TEXT NOT NULL CHECK(role IN ('officer','reviewer')),
@@ -231,6 +232,31 @@ def case_timeline(db, user, record_id):
     return versions
 
 
+def case_list(db, user, before, status, application):
+    """One row per linked case, described by its newest version."""
+    # A case with mixed owners is left out, as the timeline refuses to open it.
+    rows = db.execute("""
+        WITH RECURSIVE member(latest,id) AS (
+            SELECT id,id FROM revision_queue
+            WHERE child IS NULL AND (owner=:name OR :role='reviewer')
+              AND (:before=0 OR id<:before) AND (:status='' OR status=:status)
+            UNION ALL
+            SELECT member.latest,r.parent FROM revisions r JOIN member ON r.child=member.id
+        ), cases AS (
+            SELECT latest,min(member.id) AS first,count(*) AS versions
+            FROM member JOIN applications a ON a.id=member.id
+            GROUP BY latest
+            HAVING count(DISTINCT a.owner)=1
+               AND (:application IS NULL OR sum(member.id=:application))
+            ORDER BY latest DESC LIMIT 21
+        )
+        SELECT q.id,q.owner,q.created,q.status,cases.first,cases.versions
+        FROM cases JOIN revision_queue q ON q.id=cases.latest ORDER BY q.id DESC
+    """, {'name': user['name'], 'role': user['role'], 'before': before, 'status': status,
+          'application': application})
+    return [dict(row) for row in rows]
+
+
 def revision_details(db, user, record_id):
     link = db.execute('SELECT parent,reason FROM revisions WHERE child=?', (record_id,)).fetchone()
     following = db.execute('SELECT child FROM revisions WHERE parent=?', (record_id,)).fetchone()
@@ -413,6 +439,14 @@ def create_app(path, dashboard):
                 (user['name'], user['role'], before, before, status, status)).fetchall()
             log(db, user['name'], 'Applications listed')
             return [dict(row) for row in rows]
+
+    @app.get('/cases')
+    def cases(request: Request, before: Before = 0, status: str = "", application: Number | None = None):
+        with connect(path) as db:
+            user = identity(db, request)
+            rows = case_list(db, user, before, status, application)
+            log(db, user['name'], 'Cases listed')
+            return rows
 
     @app.get('/applications/{record_id}')
     def read(request: Request, record_id: int, with_review: bool = False):

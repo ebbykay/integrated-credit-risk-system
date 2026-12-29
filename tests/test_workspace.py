@@ -378,6 +378,67 @@ class WorkspaceTests(unittest.TestCase):
         self.assertNotIn('Corrected principal', json.dumps(audit))
         self.assertNotIn('36 months', json.dumps(audit))
 
+    def test_case_list_has_one_row_per_linked_case(self):
+        owner, other = self.login('one'), self.login('two')
+        reviewer = self.login('review', 'reviewer')
+
+        def save(client, body):
+            key = {'Idempotency-Key': secrets.token_hex(16)}
+            return client.post('/applications', headers=key, json=body).json()['id']
+
+        def ids(client, query=''):
+            response = client.get('/cases' + query)
+            self.assertEqual(response.status_code, 200)
+            return [row['id'] for row in response.json()]
+
+        first = save(owner, self.body)
+        solo = save(owner, self.body)
+        private = save(other, self.body)
+        second = save(owner, self.revision(first))
+        third = save(owner, self.revision(second, payment=410))
+        rows = owner.get('/cases').json()
+        self.assertEqual([(r['id'], r['first'], r['versions'], r['status']) for r in rows],
+                         [(third, first, 3, 'Draft'), (solo, solo, 1, 'Draft')])
+        self.assertNotIn('payload', json.dumps(rows))
+        self.assertEqual(ids(reviewer), [third, private, solo])
+        # Any version number finds its case. Another officer's number finds nothing.
+        for number in (first, second, third):
+            self.assertEqual(ids(owner, f'?application={number}'), [third])
+        self.assertEqual(ids(other, f'?application={first}'), [])
+        self.assertEqual(ids(owner, '?application=9999'), [])
+        # Filters describe the newest version only.
+        owner.post(f'/applications/{third}/review', json={'action': 'submit', 'version': 0})
+        self.assertEqual(ids(reviewer, '?status=Pending'), [third])
+        self.assertEqual(ids(owner, '?status=Draft'), [solo])
+        self.assertEqual(ids(owner, f'?status=Draft&application={first}'), [])
+        self.assertEqual(ids(owner, '?status=Superseded'), [])
+        self.assertEqual(self.client().get('/cases').status_code, 401)
+        for bad in ('0', '-1', 'x', str(2**63)):
+            self.assertEqual(owner.get('/cases?application=' + bad).status_code, 422)
+        self.assertEqual(owner.get('/cases?before=' + str(2**63)).status_code, 422)
+        self.assertTrue(any(e['action'] == 'Cases listed' for e in reviewer.get('/audit').json()))
+
+    def test_case_list_pages_and_hides_inconsistent_links(self):
+        owner, other = self.login('one'), self.login('two')
+        reviewer = self.login('review', 'reviewer')
+        with connect(self.path) as db:
+            for i in range(1, 51):
+                db.execute('INSERT INTO applications(id,owner,request_id,payload) VALUES (?,?,?,?)',
+                           (i, 'one', str(i), json.dumps(self.body)))
+            # Twenty-five cases of two versions each: 1-26, 2-27 and so on.
+            db.executemany('INSERT INTO revisions(parent,child,version,reason) VALUES (?,?,0,?)',
+                           [(i, i + 25, 'Corrected') for i in range(1, 26)])
+        page = owner.get('/cases').json()
+        self.assertEqual([r['id'] for r in page], list(range(50, 29, -1)))
+        self.assertEqual({r['versions'] for r in page}, {2})
+        rest = owner.get(f"/cases?before={page[19]['id']}").json()
+        self.assertEqual([r['id'] for r in rest], list(range(30, 25, -1)))
+        with connect(self.path) as db:
+            db.execute("UPDATE applications SET owner='two' WHERE id=50")
+        for client in (owner, other, reviewer):
+            self.assertEqual(client.get('/cases?application=50').json(), [])
+            self.assertEqual(client.get('/applications/50/timeline').status_code, 404)
+
     def test_case_timeline_requires_access_to_every_record(self):
         owner, other = self.login('one'), self.login('two')
         first = owner.post('/applications', json=self.body, headers=self.key).json()['id']
