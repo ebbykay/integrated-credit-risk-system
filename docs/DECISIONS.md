@@ -62,3 +62,7 @@ Embed the verified model's standardisation, categories, trees and sigmoid coeffi
 ## Offline whole-loan selection
 
 Limit interactive batches to 20 loans so the browser can enumerate feasible combinations locally. Use integer cents for capital, unrounded expected losses for the loss constraint and the portfolio module's objective. For principal A, monthly instalment M and calibrated charge-off probability p, expected net value equals (1 − p) × (36M − 1.10A) − 0.60pA. Exclude nonpositive contributions and allow an empty portfolio. Monthly payments enter only the objective. Applications stay in memory, isolated from historical results.
+
+## Offline plan explanations
+
+Use a deterministic question parser with explicit USD amounts. Compute previews locally on the active batch without changing the controls. Explain allocation trade-offs by excluding a selected loan or requiring a feasible, positive-value omitted loan and rerunning the optimiser. Report individual constraint violations and nonpositive contributions directly. A tie can admit multiple optimal plans. These calculations describe portfolio selection and do not attribute a borrower's risk score to individual features.

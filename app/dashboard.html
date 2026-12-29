@@ -81,8 +81,18 @@ summary{cursor:pointer;font-weight:600}
     #batchRows td{display:block;text-align:left;padding:5px 0;border:0;white-space:normal;overflow-wrap:anywhere}
     #batchRows td:nth-child(2){align-self:center}
     #batchRows td[data-label]::before{display:block;content:attr(data-label);font-size:12px;color:#546b7a}
-    #batchRows td:last-child button{color:#9d342f}
+    #batchRows td:last-child{align-self:end}
 }
+#assistant{border-left:4px solid #008975}
+#assistant .row{gap:4px 12px}
+#askPlan{display:flex;gap:10px;margin:14px 0 10px}
+#question{min-width:0;flex:1;font:inherit;padding:11px;border:1px solid #c6d3da;border-radius:7px}
+#planner #askPlan button{background:#007763;color:white;border-radius:7px;padding:10px 20px}
+#prompts{display:flex;flex-wrap:wrap;gap:7px}
+#planner #prompts button{font-size:13px;padding:6px 10px;border-radius:6px;background:#ecf6f4;text-align:left}
+#reply{margin-top:16px;border-top:1px solid #dbe3e7;padding-top:14px;font-size:16px;line-height:1.6;color:#17384b}
+#planner .removeLoan{margin-left:10px;color:#9d342f}
+#planner button:hover{text-decoration:underline}
 </style>
 <header><nav><div class="brand"><span class="logo"><i></i><i></i><i></i></span>Credit Risk</div>
 <button hidden id="plannerTab" aria-pressed="false">Batch planner</button><button id="portfolioTab" aria-pressed="true">Portfolio</button><button id="modelsTab" aria-pressed="false">Model performance</button><button hidden id="assessmentTab" aria-pressed="false">Assess loan</button></nav></header>
@@ -102,11 +112,20 @@ summary{cursor:pointer;font-weight:600}
 </div>
 </div>
 <div id="planCards" class="cards"></div>
+<section class="panel" id="assistant" aria-labelledby="assistantTitle" hidden>
+<div class="row"><h2 id="assistantTitle">Plan assistant</h2><small>Offline · Rule-based · Previews leave your limits in place</small></div>
+<form id="askPlan" autocomplete="off">
+<input id="question" type="text" aria-label="Ask about the active batch" maxlength="180" required placeholder="What if the budget is $10,000?">
+<button type="submit">Ask</button>
+</form>
+<div id="prompts"></div>
+<p id="reply" role="status" tabindex="-1" hidden></p>
+</section>
 <div class="panel">
 <h2>Funding plan</h2>
 <p id="planMessage" role="status"></p>
 <div class="scroll" id="batchTable">
-<table><thead><tr><th>Application</th><th>Outcome</th><th>Principal</th><th>Monthly payment</th><th>Charge-off risk</th><th>Expected loss</th><th>Expected net value</th><th id="removeHeading">Action</th></tr></thead><tbody id="batchRows"></tbody></table>
+<table><thead><tr><th>Application</th><th>Outcome</th><th>Principal</th><th>Monthly payment</th><th>Charge-off risk</th><th>Expected loss</th><th>Expected net value</th><th>Review</th></tr></thead><tbody id="batchRows"></tbody></table>
 </div>
 </div>
 <p>Choose an application to inspect or copy its inputs. Your batch holds up to 20 loans in this tab and clears when you reload or close it.</p>

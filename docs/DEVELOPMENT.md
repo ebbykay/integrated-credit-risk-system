@@ -4,7 +4,7 @@ Updated 2026-12-29.
 
 ## Current handoff
 
-The four-model comparison, portfolio evaluation and Chapter Four results are complete. The `review` command compares recorded allocations by policy and issue month. The full replay passed. The dashboard supports historical comparisons and, with the verified model, individual assessment and batch optimisation. Next, review usability with a lending practitioner and check which assumptions need local calibration. Historical outcome timing and validation on Ghanaian loans remain open.
+The four-model comparison, portfolio evaluation and Chapter Four results are complete. The `review` command compares recorded allocations by policy and issue month. The full replay passed. The dashboard supports historical comparisons and, with the verified model, individual assessment, batch optimisation and a rule-based plan assistant. Next, review usability with a lending practitioner and check which assumptions need local calibration. Historical outcome timing and validation on Ghanaian loans remain open.
 
 ## Completed
 
@@ -103,3 +103,9 @@ Chromium probabilities on 1,000 complete 2015 test loans sampled with seed 42 di
 Added a six-loan synthetic example and separate session-only custom batches. The two dollar limits apply to the entire batch. Chromium tests checked desktop and mobile controls, adding, inspecting and removing applications, invalid and zero limits, the 20-loan boundary and the aggregate-only dashboard. The browser matched the Python solver's objective within USD 0.000001 across 50 generated batches (seed 42). All 16 local unit tests and compilation passed. The cross-language test uses Node when available.
 
 Next, evaluate the form and lending assumptions with a practitioner. Calibration on local data and reliable historical forecasting inputs remain open.
+
+## Plan assistant
+
+Added offline explanations, risk ranking and dollar-limit previews to the model-enabled batch planner. The default synthetic plan selects Demo 2, 3 and 4. Requiring Demo 1 reduces estimated net value by $64.64. All 19 local tests and compilation passed. Browser checks covered both batch modes, aggregate-only mode, mobile layout, invalid limits, stale-answer clearing and a repeat comparison with the Python solver across 50 generated batches.
+
+Next, evaluate the questions and explanations with prospective users. The assistant currently supports a fixed set of question patterns. Local calibration and historical observability remain open.

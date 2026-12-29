@@ -12,7 +12,7 @@ function candidate(principal, instalment, probability) {
     };
 }
 
-function optimise(loans, budget, lossLimit) {
+function optimise(loans, budget, lossLimit, {include, exclude} = {}) {
     if (loans.length > batchLimit) throw new RangeError('Batch exceeds 20 loans');
     const budgetCents = Math.round(budget * 100);
     const amounts = loans.map(loan => Math.round(loan.principal * 100));
@@ -27,10 +27,10 @@ function optimise(loans, budget, lossLimit) {
         const loan = loans[index];
         const nextCents = cents + amounts[index];
         const nextLoss = loss + loan.loss;
-        if (loan.value > 0 && nextCents <= budgetCents && nextLoss <= lossLimit) {
+        if (index !== exclude && loan.value > 0 && nextCents <= budgetCents && nextLoss <= lossLimit) {
             search(index + 1, mask | (1 << index), nextCents, nextLoss, value + loan.value);
         }
-        search(index + 1, mask, cents, loss, value);
+        if (index !== include) search(index + 1, mask, cents, loss, value);
     }
     search(0, 0, 0, 0, 0);
     return best;
@@ -59,6 +59,7 @@ function setupPlanner(model, example) {
     const body = el('batchRows');
     const message = el('planMessage');
     const cards = el('planCards');
+    const assistant = setupAssistant();
 
     function showApplication(loan) {
         form.reset();
@@ -77,6 +78,7 @@ function setupPlanner(model, example) {
         const budget = el('budget').valueAsNumber;
         const limit = el('lossCap').valueAsNumber;
         const result = valid ? optimise(loans, budget, limit) : null;
+        assistant.update(valid && loans.length ? {loans, budget, limit, plan: result} : null);
         let count = 0;
         body.replaceChildren();
         el('newLoan').disabled = custom.length >= batchLimit;
@@ -105,6 +107,13 @@ function setupPlanner(model, example) {
                 cell.dataset.label = headings[cell.cellIndex].textContent;
                 cell.textContent = text;
             }
+            const actions = row.insertCell();
+            const why = document.createElement('button');
+            why.textContent = 'Why?';
+            why.disabled = !valid;
+            why.setAttribute('aria-label', 'Explain ' + loan.id);
+            why.onclick = () => assistant.explain(loan);
+            actions.append(why);
             if (!isDemo) {
                 const remove = document.createElement('button');
                 remove.textContent = 'Remove';
@@ -113,10 +122,10 @@ function setupPlanner(model, example) {
                     custom.splice(index, 1);
                     renderPlan();
                 };
-                row.insertCell().append(remove);
+                remove.className = 'removeLoan';
+                actions.append(remove);
             }
         });
-        el('removeHeading').hidden = isDemo;
         cards.replaceChildren();
         if (!valid) {
             message.textContent = 'Enter both limits in dollars, with up to two decimal places and a minimum of zero.';

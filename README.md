@@ -28,6 +28,17 @@ Select **Add to my batch** to enter your own application. Supply the monthly ins
 
 The offline optimiser supports up to 20 whole loans. It maximises total expected net value under both limits. A loan outside the best mix may be individually affordable. The research model uses 36 equal monthly payments, a 10% term cost and a 60% loss rate on charged-off principal. Use these estimates for research review.
 
+## Ask about the active batch
+
+The model-enabled dashboard includes an offline, rule-based **Plan assistant**. Try the suggested questions, or choose **Why?** beside a particular loan. The explanation compares the best plan with and without that loan when feasible. It describes the allocation decision. The underlying charge-off estimate comes from the fitted classifier.
+
+- **Explain the plan** lists selected loans and totals.
+- **Which loan has the highest risk?** compares estimated charge-off probabilities.
+- **Why Demo 1?** checks feasibility and the estimated value of the best mix containing that loan.
+- **What if the budget is $10,000 and the loss limit is $700?** previews both limits in USD. Specify either amount alone to keep the other at its current value.
+
+The assistant recognises these question patterns and shows examples for unsupported requests. Previews are read-only. Edit the planner controls to change the actual plan. Answers clear when the batch or its limits change.
+
 ## Compare two lending policies
 
 From the repository root, run the following with Python 3.10 or newer. The review uses the committed aggregate report and requires only the Python standard library.
