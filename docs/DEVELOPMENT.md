@@ -167,3 +167,7 @@ Added `credit_risk.rate_experiment` under the [protocol in the decisions log](DE
 Tests cover a synthetic lender whose rates reflect hidden risk and one whose rates are random. The second exposed a weakness in the first version of the decision rule, which has been replaced. All 57 local tests passed on Python 3.12. These runs show that the method can detect an effect and resist noise. They give no evidence about LendingClub loans.
 
 Next, run the backtest, the extended evaluation and this experiment together on the private source and model. Commit the three aggregate outputs to `reports/` and update Chapter Four with whichever result appears.
+
+## One-click private checks
+
+Added `credit_risk.private_checks` and a [Colab notebook](../notebooks/run_private_checks.ipynb) that run the three loan-level checks from the files in Google Drive. Tests cover a zipped download, a missing model, a resumed run, a failed step and a wrong file. The notebook was executed locally with a stand-in for Drive. It has not been run in Colab, where a different environment could rebuild a model whose fingerprint differs from the published one. `status.json` records whether the fingerprint and metrics match.

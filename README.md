@@ -185,6 +185,12 @@ PYTHONPATH=src python -m credit_risk.rate_experiment data/raw/accepted_2007_to_2
 
 Read `decision_2014` first, then `test_change_from_published`. The command first confirms that it can reproduce the published test Brier score. It has not yet been run on the real data and does not alter any published result.
 
+## Run every loan-level check in Google Colab
+
+Open [the notebook in Colab](https://colab.research.google.com/github/ebbykay/integrated-credit-risk-system/blob/research/interest-rate-experiment/notebooks/run_private_checks.ipynb) and choose **Runtime → Run all**. It finds the source file in your Google Drive, trains the model again if `selected.joblib` is missing, and runs the interest rate experiment, backtest and extended metrics. Aggregate results are saved to `credit-risk-results` in your Drive. Loan records and the model stay in the Colab session.
+
+The same workflow runs locally in the replay environment with `PYTHONPATH=src python -m credit_risk.private_checks FOLDER`, where `FOLDER` holds the source file.
+
 ## Verify a full replay
 
 Use the original audited gzip file and a fresh output directory. The verified Linux run used Python 3.12.16, NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0, SciPy 1.17.0 and xgboost-cpu 3.4.1. Install these with `python -m pip install -r requirements-replay.txt`. From the repository root run
