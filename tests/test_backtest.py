@@ -1,6 +1,4 @@
 """Exercise the backtest on synthetic loans with known cash flows and a planted pricing effect."""
-import csv
-import gzip
 import json
 import tempfile
 import unittest
@@ -8,47 +6,16 @@ from pathlib import Path
 
 import joblib
 import numpy as np
-import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 
 from credit_risk.audit import audit, fingerprint
 from credit_risk.backtest import CASH_FIELDS, load_pool, outcome, run, summarise
 from credit_risk.baselines import preprocessing
-from credit_risk.cohort import FEATURES, REQUIRED
+from credit_risk.cohort import REQUIRED
 from credit_risk.comparison import logits
 from credit_risk.evaluation import extended
-
-MONTHS = [(2014, m) for m in range(7, 13)] + [(2015, m) for m in range(1, 13)]
-NAMES = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
-
-
-def synthetic_loans(per_month=150):
-    """The lender prices a risk signal that the classifier never sees."""
-    rng = np.random.default_rng(7)
-    rows = []
-    for year, month in MONTHS:
-        for _ in range(per_month):
-            fico = int(rng.integers(132, 160)) * 5
-            hidden = rng.normal()
-            risk = 1 / (1 + np.exp(-(-1.9 - (fico - 730) / 60 + .9 * hidden)))
-            principal = int(rng.integers(20, 200)) * 100
-            instalment = round(principal * (1.13 + .5 * risk) / 36, 2)
-            charged = rng.random() < risk
-            paid = round(principal * .3, 2) if charged else round(36 * instalment, 2)
-            recovered = round(principal * .05, 2) if charged else 0
-            rows.append({
-                'id': str(len(rows)), 'issue_d': f'{NAMES[month - 1]}-{year}', 'term': '36 months',
-                'loan_status': 'Charged Off' if charged else 'Fully Paid', 'application_type': 'Individual',
-                'loan_amnt': principal, 'funded_amnt': principal, 'installment': instalment,
-                'annual_inc': 60000, 'dti': 15, 'delinq_2yrs': 0, 'inq_last_6mths': 0, 'pub_rec': 0,
-                'pub_rec_bankruptcies': 0, 'open_acc': 8, 'total_acc': 20, 'revol_bal': 5000,
-                'revol_util': 40, 'purpose': 'car', 'emp_length': '5 years', 'home_ownership': 'RENT',
-                'fico_range_low': fico - 2, 'fico_range_high': fico + 2, 'earliest_cr_line': 'Jan-2000',
-                'total_pymnt': round(paid + recovered, 2), 'total_rec_prncp': paid, 'total_rec_int': 0,
-                'total_rec_late_fee': 0, 'recoveries': recovered,
-                'collection_recovery_fee': round(recovered * .2, 2)})
-    return rows
+from tests.synthetic import approved_features, synthetic_loans, write_source
 
 
 class BacktestTests(unittest.TestCase):
@@ -59,14 +26,9 @@ class BacktestTests(unittest.TestCase):
         cls.root = Path(directory.name)
         cls.rows = synthetic_loans()
         cls.source = cls.root / 'loans.csv.gz'
-        with gzip.open(cls.source, 'wt', newline='') as stream:
-            writer = csv.DictWriter(stream, fieldnames=sorted(cls.rows[0]))
-            writer.writeheader()
-            writer.writerows(cls.rows)
+        write_source(cls.source, cls.rows)
         # Fitted in sample: the check concerns selection error, and the hidden signal stays unseen.
-        frame = pd.DataFrame({**{f: [r.get(f) for r in cls.rows] for f in FEATURES},
-                              'fico_midpoint': [r['fico_range_low'] + 2 for r in cls.rows],
-                              'credit_age_months': 180})[list(FEATURES)]
+        frame = approved_features(cls.rows)
         labels = [r['loan_status'] == 'Charged Off' for r in cls.rows]
         pipe = make_pipeline(preprocessing(), LogisticRegression(max_iter=1000)).fit(frame, labels)
         scores = pipe.predict_proba(frame)[:, 1]

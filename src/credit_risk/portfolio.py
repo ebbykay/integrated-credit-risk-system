@@ -97,12 +97,17 @@ def sample_pools(source, first='2015-01', last='2015-12'):
     return pools, seen
 
 
+def feature_frame(month, rows):
+    """Approved model inputs for one month's source rows."""
+    features = pd.DataFrame([transform(r, month, Counter()) for r in rows], columns=FEATURES)
+    return features.replace('', np.nan)
+
+
 def score_pool(saved, month, rows):
     """Calibrated charge-off probabilities for one month's source rows."""
     from .comparison import calibrate
 
-    features = pd.DataFrame([transform(r, month, Counter()) for r in rows], columns=FEATURES)
-    features = features.replace('', np.nan)
+    features = feature_frame(month, rows)
     raw = saved['pipeline'].predict_proba(features)[:, 1]
     return calibrate(saved['method'], saved['calibrator'], raw)
 

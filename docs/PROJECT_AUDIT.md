@@ -48,7 +48,7 @@ Two explanations fit this pattern. Choosing the highest estimates favours loans 
 ## Prioritised backlog
 
 1. **Run the loan-level checks** on the private source and model, using the [README commands](../README.md#check-the-selected-loans-against-recorded-outcomes). Everything in items 2 and 3 depends on them.
-2. **Decide how to correct selection risk.** Options: add the contractual rate to the model used for allocation, adjust probabilities using earlier selected portfolios, or tighten the limit. The first changes the approved feature policy and needs approval. In a synthetic test, a single multiplier reduced the gap but did not remove it.
+2. **Decide how to correct selection risk.** Options: add the contractual rate to the model used for allocation, adjust probabilities using earlier selected portfolios, or tighten the limit. The first is approved as a separate experiment and implemented in `credit_risk.rate_experiment`, with its [protocol](DECISIONS.md) fixed in advance. Adoption would change the approved feature policy and needs separate approval. In a synthetic test, a single multiplier reduced the gap but did not remove it.
 3. **Replace the 60% loss and full-repayment assumptions** with rates measured on 2012–2014 loans, then rerun the 2015 comparison as a labelled follow-up. The 2015 results have now been examined and can no longer serve as an untouched test.
 4. **Settle the time series component with the supervisor.** The source includes last payment dates, which may allow approximate default timing and survival analysis. Check this before changing the title or scope.
 5. **Verify provenance:** licence, official dictionary and snapshot date.

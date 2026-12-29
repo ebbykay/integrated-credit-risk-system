@@ -1,0 +1,96 @@
+"""Run the notebook's workflow on synthetic files, including a rebuild without the model."""
+import json
+import shutil
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+from unittest import mock
+
+from sklearn.dummy import DummyClassifier
+
+from credit_risk import comparison
+from credit_risk.audit import audit, fingerprint
+from credit_risk.cohort import export
+from credit_risk.private_checks import SOURCE_NAME, find_source, run
+from tests.synthetic import ALL_MONTHS, synthetic_loans, write_source
+
+
+ACTUAL = comparison.candidates
+SEED = 3  # Selects sigmoid XGBoost with the widest margin of the seeds tried.
+
+
+def xgboost_favoured():
+    """Reduce the others to constant predictions, since the published run also selected XGBoost."""
+    constant = [DummyClassifier(strategy='prior'), DummyClassifier(strategy='prior')]
+    return dict.fromkeys(ACTUAL(), constant) | {
+        # Fewer trees suit the small synthetic sample.
+        'XGBoost': [m.set_params(n_estimators=25) for m in ACTUAL()['XGBoost']]}
+
+
+class PrivateCheckTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        directory = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(directory.cleanup)
+        cls.root = Path(directory.name)
+        for module in ('comparison', 'model_decisions', 'rate_experiment'):
+            patch = mock.patch(f'credit_risk.{module}.candidates', xgboost_favoured)
+            patch.start()
+            cls.addClassCleanup(patch.stop)
+        cls.reports, cls.drive = cls.root / 'reports', cls.root / 'drive' / 'My folder'
+        cls.reports.mkdir()
+        cls.drive.mkdir(parents=True)
+        source = cls.root / SOURCE_NAME
+        write_source(source, synthetic_loans(120, ALL_MONTHS, seed=SEED))
+        manifest = cls.reports / 'full_file_audit_2026_11_21.json'
+        manifest.write_text(json.dumps(audit(source)))
+        cls.expected = json.loads(manifest.read_text())['source']
+        table = cls.root / 'cohort.csv.gz'
+        export(source, table, manifest)
+        comparison.run(table, cls.root / 'original')
+        report = json.loads((cls.root / 'original' / 'comparison.json').read_text())
+        if (report['selected'], report['models']['XGBoost']['method']) != ('XGBoost', 'sigmoid'):
+            raise AssertionError('The fixture must select sigmoid XGBoost, as the published run did')
+        shutil.copy(cls.root / 'original' / 'comparison.json', cls.reports / 'four_model_comparison.json')
+        cls.model = cls.root / 'original' / 'selected.joblib'
+        (cls.reports / 'monthly_portfolios_2015.json').write_text(
+            json.dumps({'model_sha256': fingerprint(cls.model)}))
+        # Kaggle downloads arrive as a zip holding the compressed CSV.
+        with zipfile.ZipFile(cls.drive / 'archive.zip', 'w') as archive:
+            archive.write(source, 'data/' + SOURCE_NAME)
+
+    def test_rebuilds_model_then_resumes(self):
+        work, output = self.root / 'work', self.root / 'results'
+        status = run(self.drive.parent, work, output, self.reports)
+        self.assertEqual(status['model'], 'rebuilt')
+        self.assertTrue(status['model_matches_published'])
+        self.assertEqual(status['rebuilt_metrics'], 'match the published report')
+        self.assertEqual(set(status['steps'].values()), {'done'})
+        self.assertEqual({p.name for p in output.iterdir()},
+                         {'rate_experiment.json', 'backtest.json', 'evaluation.json', 'status.json'})
+        again = run(self.drive.parent, work, output, self.reports)
+        self.assertEqual(set(again['steps'].values()), {'kept from an earlier run'})
+
+    def test_existing_model_is_used_and_failures_are_reported(self):
+        drive = self.root / 'other'
+        drive.mkdir()
+        shutil.copy(self.root / SOURCE_NAME, drive)
+        shutil.copy(self.model, drive / 'renamed.joblib')
+        reports = self.root / 'changed'
+        shutil.copytree(self.reports, reports)
+        path = reports / 'four_model_comparison.json'
+        value = json.loads(path.read_text())
+        value['cohort_sha256'] = 'different'
+        path.write_text(json.dumps(value))
+        status = run(drive, self.root / 'work2', self.root / 'results2', reports)
+        self.assertEqual(status['model'], 'found')
+        self.assertIn('Cohort differs', status['steps']['evaluation'])
+        self.assertEqual(status['steps']['backtest'], 'done')
+
+    def test_wrong_file_is_named(self):
+        folder = self.root / 'wrong'
+        folder.mkdir()
+        (folder / SOURCE_NAME).write_bytes(b'not the audited file')
+        with self.assertRaisesRegex(FileNotFoundError, r'20 bytes'):
+            find_source(folder, self.root, dict(self.expected, sha256='0'))

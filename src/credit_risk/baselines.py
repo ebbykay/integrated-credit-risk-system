@@ -19,8 +19,9 @@ from .audit import fingerprint
 from .cohort import CATEGORIES, FEATURES
 
 
-def preprocessing():
-    continuous = [field for field in FEATURES if field not in CATEGORIES]
+def preprocessing(extra=()):
+    """Prepare the approved features, plus any extra numeric fields named by an experiment."""
+    continuous = [field for field in FEATURES if field not in CATEGORIES] + list(extra)
     return ColumnTransformer([
         ('numeric', make_pipeline(SimpleImputer(strategy='median'), StandardScaler()), continuous),
         ('categorical', make_pipeline(SimpleImputer(strategy='constant', fill_value='Unknown'),

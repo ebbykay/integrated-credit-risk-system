@@ -159,3 +159,15 @@ The shared allocation helpers gave identical selections and reports to the previ
 All 49 local tests passed on Python 3.12, and the selection tests passed on 3.10 and 3.11. Chromium checks covered the aggregate dashboard and, with a synthetic stand-in model, the planner and downloaded review at 1280 and 375 pixels.
 
 Blocked: the source file and fitted model were not available in this session. The case list described above remains planned.
+
+## Interest rate experiment
+
+Added `credit_risk.rate_experiment` under the [protocol in the decisions log](DECISIONS.md). It tests whether giving the model the interest rate narrows the gap among selected loans. The published model and reports are untouched.
+
+Tests cover a synthetic lender whose rates reflect hidden risk and one whose rates are random. The second exposed a weakness in the first version of the decision rule, which has been replaced. All 57 local tests passed on Python 3.12. These runs show that the method can detect an effect and resist noise. They give no evidence about LendingClub loans.
+
+Next, run the backtest, the extended evaluation and this experiment together on the private source and model. Commit the three aggregate outputs to `reports/` and update Chapter Four with whichever result appears.
+
+## One-click private checks
+
+Added `credit_risk.private_checks` and a [Colab notebook](../notebooks/run_private_checks.ipynb) that run the three loan-level checks from the files in Google Drive. Tests cover a zipped download, a missing model, a resumed run, a failed step and a wrong file. The notebook was executed locally with a stand-in for Drive. It has not been run in Colab, where a different environment could rebuild a model whose fingerprint differs from the published one. `status.json` records whether the fingerprint and metrics match.
