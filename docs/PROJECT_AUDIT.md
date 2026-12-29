@@ -53,7 +53,7 @@ Two explanations fit this pattern. Choosing the highest estimates favours loans 
 4. **Settle the time series component with the supervisor.** The source includes last payment dates, which may allow approximate default timing and survival analysis. Check this before changing the title or scope.
 5. **Verify provenance:** licence, official dictionary and snapshot date.
 6. **Reconcile the proposal and thesis chapters** with the implemented methods and references.
-7. **Case list** with one row per linked case, search and status filters (carried over from the previous handoff).
+7. **Case list** with one row per linked case, search and status filters (carried over from the previous handoff). Implemented. See the [guide](../app/WORKSPACE.md#find-a-case).
 8. **Practitioner review and Ghanaian data.** Both need outside participants. Regulatory claims need verified sources first.
 
 Language-model assistants and agents should wait until items 1–3 are resolved. They would present the same understated risk more persuasively.

@@ -34,6 +34,14 @@ function setupWorkspace(user) {
 
     el('records').insertAdjacentHTML('afterend', '<button id="pendingReviews">Pending reviews</button>');
     notice.insertAdjacentHTML('beforebegin', `
+        <div id="recordFilters">
+        <form id="findCase" autocomplete="off">
+            <label>Application number
+                <input id="caseNumber" type="search" inputmode="numeric" pattern="[1-9][0-9]{0,14}"
+                    title="Enter a whole number, for example 12">
+            </label>
+            <button type="submit">Find</button>
+        </form>
         <label id="filterLabel">Review status
             <select id="statusFilter">
                 <option value="">All statuses</option>
@@ -41,7 +49,9 @@ function setupWorkspace(user) {
                 <option>Clarification requested</option>
                 <option>Approved</option><option>Declined</option><option>Superseded</option>
             </select>
-        </label>`);
+        </label>
+        <label id="versionsLabel"><input id="everyVersion" type="checkbox"> Show every version separately</label>
+        </div>`);
     save.parentElement.insertAdjacentHTML('beforebegin', `
         <section id="revisionEditor" hidden>
             <h2 id="editTitle"></h2>
@@ -77,7 +87,14 @@ function setupWorkspace(user) {
         </section>`);
     const style = document.createElement('style');
     style.textContent = `
-        #filterLabel, #decisionForm label {margin:14px 0}
+        #recordFilters label, #decisionForm label {margin:14px 0}
+        #findCase {display:flex;align-items:flex-end;gap:12px}
+        #findCase[hidden] {display:none}
+        #findCase label {flex:1}
+        #findCase button {margin-bottom:18px}
+        #caseNumber {display:block;width:100%;margin-top:5px;border:1px solid #c6d3da;border-radius:7px;padding:11px;font:15px Arial;color:#163647}
+        #recordFilters #versionsLabel {display:flex;align-items:center;gap:8px}
+        #everyVersion {width:auto;margin:0}
         #decisionHistory {list-style:none;padding:0}
         #decisionHistory li {border-top:1px solid #dae4ea;padding:12px 0}
         #decisionHistory small {display:block;overflow-wrap:anywhere}
@@ -138,6 +155,9 @@ function setupWorkspace(user) {
     document.head.append(style);
 
     const filter = el('statusFilter');
+    const everyVersion = el('everyVersion');
+    const caseNumber = el('caseNumber');
+    let search = '';
     const reviewPanel = el('recordReview');
     const decisionForm = el('decisionForm');
     const decision = el('decision');
@@ -392,10 +412,12 @@ function setupWorkspace(user) {
 
     async function showRecords(audit, before = 0) {
         const version = ++listing;
+        const byVersion = everyVersion.checked;
         if (!before) {
             list.replaceChildren();
-            el("filterLabel").hidden = audit;
-            el('recordsTitle').textContent = audit ? 'Audit history' : 'Saved applications';
+            el('recordFilters').hidden = audit;
+            el('findCase').hidden = byVersion;
+            el('recordsTitle').textContent = audit ? 'Audit history' : byVersion ? 'Saved applications' : 'Cases';
             if (!dialog.open) dialog.showModal();
         }
         more.hidden = true;
@@ -403,9 +425,11 @@ function setupWorkspace(user) {
         try {
             const params = new URLSearchParams({before});
             if (!audit && filter.value) params.set('status', filter.value);
-            const rows = await api((audit ? '/audit' : '/applications') + '?' + params);
+            if (!audit && !byVersion && search) params.set('application', search);
+            const rows = await api((audit ? '/audit' : byVersion ? '/applications' : '/cases') + '?' + params);
             if (version !== listing || !dialog.open) return;
-            notice.textContent = rows.length ? 'Newest first · Times in UTC' : 'No records yet.';
+            notice.textContent = rows.length ? 'Newest first · Times in UTC'
+                : [...params.keys()].length > 1 ? 'Nothing matches this search.' : 'No records yet.';
             for (const row of rows.slice(0, 20)) {
                 const item = document.createElement('li');
                 const title = document.createElement(audit ? 'span' : 'button');
@@ -420,7 +444,8 @@ function setupWorkspace(user) {
                 item.append(title);
                 if (!audit) {
                     const state = document.createElement('b');
-                    state.textContent = row.status + (row.parent ? ' · Revises #' + row.parent : '')
+                    state.textContent = row.status + (row.versions > 1
+                        ? ' · Case #' + row.first + ' · ' + row.versions + ' versions' : '') + (row.parent ? ' · Revises #' + row.parent : '')
                         + (row.child ? ' · Replaced by #' + row.child : '');
                     item.append(state);
                 }
@@ -440,15 +465,36 @@ function setupWorkspace(user) {
         listing++;
         list.replaceChildren();
     };
+    // Replaced versions belong to a newer row, so that status exists only in the version list.
+    function matchFilters() {
+        const superseded = [...filter.options].at(-1);
+        superseded.hidden = superseded.disabled = !everyVersion.checked;
+        if (superseded.disabled && filter.value === superseded.value) filter.value = '';
+    }
+    function showCases(status) {
+        everyVersion.checked = false;
+        caseNumber.value = search = '';
+        filter.value = status;
+        matchFilters();
+        showRecords(false);
+    }
     filter.onchange = () => showRecords(false);
-    el('records').onclick = () => {
-        filter.value = '';
+    everyVersion.onchange = () => {
+        matchFilters();
         showRecords(false);
     };
-    el('pendingReviews').onclick = () => {
-        filter.value = 'Pending';
+    el('findCase').onsubmit = event => {
+        event.preventDefault();
+        search = caseNumber.value;
         showRecords(false);
     };
+    caseNumber.oninput = () => {
+        if (caseNumber.value || !search) return;
+        search = '';
+        showRecords(false);
+    };
+    el('records').onclick = () => showCases('');
+    el('pendingReviews').onclick = () => showCases('Pending');
     el('auditLog').onclick = () => showRecords(true);
     el('closeRecords').onclick = () => dialog.close();
     el('signOut').onclick = async () => {
