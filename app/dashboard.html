@@ -53,9 +53,16 @@ tbody tr:last-child td{border:0}
 footer{font-size:13px;color:#536977;margin-top:22px}
 @media(max-width:800px){.cards{grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr 1fr}.filters label:last-child{grid-column:span 2}nav{gap:18px}.brand{margin:0;font-size:16px}nav button{font-size:14px}.panel{padding:15px}.cards article{padding:12px}.cards,.filters{gap:9px}h1{font-size:26px}strong{font-size:20px}.cards p{font-size:13px}main{padding-top:20px}}
 @media(max-width:480px){nav{gap:13px}.brand{font-size:15px}.logo{display:none}select{font-size:13px;padding:9px 5px}.filters label{min-width:0}strong{font-size:18px}.cards small{font-size:11px}#chart.single{min-width:0}}
+#loan input{display:block;width:100%;margin-top:5px;border:1px solid #dbe3e7;border-radius:7px;padding:12px;color:#163647;font:15px Arial}
+#assessment button{border:1px solid #008975;background:white;color:#006653;padding:9px 15px;border-radius:7px}
+#assessment button[type=submit]{background:#007763;color:white}
+.actions{margin-top:18px;justify-content:start}
+#fields{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+#fields label{grid-column:auto}
+@media(max-width:600px){nav{height:auto;flex-wrap:wrap;padding-top:12px;gap:12px}.brand{width:100%}nav button{padding-bottom:10px;font-size:13px}}
 </style>
 <header><nav><div class="brand"><span class="logo"><i></i><i></i><i></i></span>Credit Risk</div>
-<button id="portfolioTab" aria-pressed="true">Portfolio</button><button id="modelsTab" aria-pressed="false">Model performance</button></nav></header>
+<button id="portfolioTab" aria-pressed="true">Portfolio</button><button id="modelsTab" aria-pressed="false">Model performance</button><button hidden id="assessmentTab" aria-pressed="false">Assess loan</button></nav></header>
 <main>
 <section id="portfolio">
 <h1>Portfolio comparison</h1>
@@ -82,6 +89,20 @@ footer{font-size:13px;color:#536977;margin-top:22px}
 <div class="panel"><h2>Why XGBoost?</h2><p>XGBoost had the lowest validation Brier score. A lower score means the predicted probabilities were closer to the observed outcomes. On the test cohort, XGBoost predicted 13.03% charge-offs on average and 14.88% occurred. Underestimating risk can also understate expected portfolio losses.</p></div>
 <p>Precision measures how often a flagged loan charged off. Recall measures the share of all charge-offs flagged. F1 balances the two. ROC AUC measures how well the model ranks risky loans. Portfolio selection uses probabilities directly.</p>
 </section>
+<section id="assessment" hidden>
+<h1>Loan assessment</h1>
+<p>Research estimate for a 36-month individual loan · US LendingClub model</p>
+<div class="panel">
+<div class="row"><h2>Application details</h2><button type="button" id="example">Load synthetic example</button></div>
+<form id="loan" autocomplete="off">
+<div class="filters" id="fields"></div>
+<p>Use the midpoint of the origination FICO range. Credit age is the number of months since the first credit line. Enter percentages as 35 for 35%.</p>
+<div class="row actions"><button type="submit">Calculate risk</button><button type="reset">Clear form</button></div>
+</form>
+</div>
+<div id="estimate" role="status"></div>
+<p>The model was trained on historically accepted US loans. It underestimated charge-offs in 2015. This estimate requires human review and has no automatic approval or rejection effect.</p>
+</section>
 <footer>US research data · All amounts in USD · Expected net value and loss are estimates. Observed charge-offs count loans that eventually charged off. Ghanaian lending requires local validation.</footer>
 </main>
 <script>
@@ -100,6 +121,86 @@ function format(key,value,change=false){
     const prefix = ['count','charged'].includes(key) ? '' : '$';
     return sign+prefix+number.format(Math.abs(value));
 }
+function score(model, values){
+    const x = model.fields.map((key,i)=>Math.fround((values[key]-model.means[i])/model.scales[i]));
+    for(const [key,choices] of Object.entries(model.categories)){
+        for(const choice of choices) x.push(Number(values[key]===choice));
+    }
+    // The fitted pipeline uses float32 splits and sigmoid calibration of log odds.
+    let margin = Math.fround(Math.log(model.base/(1-model.base)));
+    for(let node of model.trees){
+        while(node.children){
+            const index = Number(node.split.slice(1));
+            const next = x[index] < Math.fround(node.split_condition) ? node.yes : node.no;
+            node = node.children.find(child=>child.nodeid===next);
+        }
+        margin = Math.fround(margin+Math.fround(node.leaf));
+    }
+    return 1/(1+Math.exp(-(model.slope*margin+model.intercept)));
+}
+function setupApplication(model){
+    const fields = [
+        ['loan_amnt','Requested amount ($)',10000,0.01,0.01],
+        ['annual_inc','Annual income ($)',60000,0,0.01],
+        ['purpose','Loan purpose','debt_consolidation'],
+        ['fico_midpoint','FICO midpoint',692,300,0.5,850],
+        ['dti','Debt-to-income ratio (%)',18,0,0.01],
+        ['credit_age_months','Credit age (months)',120],
+        ['home_ownership','Housing','RENT'],
+        ['emp_length','Employment length','5 years'],
+        ['revol_bal','Revolving balance ($)',6500,0,0.01],
+        ['revol_util','Revolving utilisation (%)',35,0,0.01],
+        ['open_acc','Open accounts',8],
+        ['total_acc','Total accounts',18],
+        ['delinq_2yrs','Delinquencies in 2 years',0],
+        ['inq_last_6mths','Credit enquiries in 6 months',1],
+        ['pub_rec','Public records',0],
+        ['pub_rec_bankruptcies','Public-record bankruptcies',0]
+    ];
+    const form = el('loan');
+    const output = el('estimate');
+    el('assessmentTab').hidden=false;
+    for(const [key,title,sample,min=0,step=1,max] of fields){
+        const label = document.createElement('label');
+        label.textContent=title;
+        const choices=model.categories[key];
+        const control=document.createElement(choices?'select':'input');
+        control.name=key;
+        control.required=true;
+        if(choices){
+            control.add(new Option('Select…',''));
+            for(const value of choices) control.add(new Option(value.replaceAll('_',' '),value));
+        }else{
+            control.type='number';
+            control.min=min;
+            control.step=step;
+            control.max=max ?? Number.MAX_SAFE_INTEGER;
+        }
+        label.append(control);
+        el('fields').append(label);
+    }
+    form.oninput=form.onreset=()=>output.replaceChildren();
+    el('example').onclick=()=>{
+        for(const [key,title,sample] of fields) form.elements[key].value=sample;
+        output.textContent='Synthetic example loaded. You can edit the values before calculating.';
+    };
+    form.onsubmit=event=>{
+        event.preventDefault();
+        const values=Object.fromEntries(new FormData(form));
+        for(const field of model.fields) values[field]=Number(values[field]);
+        if(values.open_acc>values.total_acc){
+            output.textContent='Open accounts cannot exceed total accounts.';
+            return;
+        }
+        const probability=score(model,values);
+        const loss=values.loan_amnt*0.6*probability;
+        output.innerHTML='<div class="panel"><h2>Estimated charge-off probability</h2><strong>'+
+            format('rate',probability)+'</strong><p>Expected loss of '+loss.toLocaleString('en-US',{style:'currency',currency:'USD'})+
+            ' assumes a loss of 60% of principal if the loan charges off.</p></div>';
+        output.scrollIntoView({block:'nearest'});
+    };
+}
+if(data.scoring) setupApplication(data.scoring);
 function total(keys,policy){
     const result = {};
     for(const month of keys){
@@ -169,9 +270,9 @@ for(const key of months) el('period').add(new Option(monthName(key)+' 2015',key)
 for(const [key,name] of Object.entries(measures)) el('metric').add(new Option(name,key));
 el('metric').value='expected_net_value';
 document.querySelectorAll('select').forEach(select=>select.onchange=render);
-for(const id of ['portfolio','models']){
+for(const id of ['portfolio','models','assessment']){
     el(id+'Tab').onclick=()=>{
-        for(const page of ['portfolio','models']){
+        for(const page of ['portfolio','models','assessment']){
             el(page).hidden=page!==id;
             el(page+'Tab').setAttribute('aria-pressed',String(page===id));
         }

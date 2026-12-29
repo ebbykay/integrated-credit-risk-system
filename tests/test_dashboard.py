@@ -15,3 +15,9 @@ class DashboardTests(unittest.TestCase):
         for policy, funded, charged in [('base', 2934, 551), ('tighter_loss_limit', 2329, 411)]:
             self.assertEqual(sum(rows[policy]['count'] for rows in months.values()), funded)
             self.assertEqual(sum(rows[policy]['charged'] for rows in months.values()), charged)
+
+    def test_assessment_requires_verified_model(self):
+        from pathlib import Path
+        self.assertIn('const data = ', build())
+        with self.assertRaisesRegex(ValueError, 'verified portfolio model'):
+            build(Path(__file__))

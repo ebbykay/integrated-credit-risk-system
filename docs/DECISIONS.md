@@ -54,3 +54,7 @@ Annual charge-off shares among eligible resolved loans were 5,903/43,470 (13.58%
 ## Offline portfolio review
 
 Use a self-contained local HTML file so a reviewer can explore verified comparisons without installing modelling dependencies or accessing loan records. Restrict controls to recorded policies. Keep the full-cohort model metrics separate from the sampled XGBoost allocations.
+
+## 2026-12-29 research assessment
+
+Embed the verified model's standardisation, categories, trees and sigmoid coefficients only when requested at build time. Require complete inputs. Display probabilities and expected loss without using the classification threshold for approval. Keep applications out of stored reports.

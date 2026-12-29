@@ -14,6 +14,12 @@ Run `python app/build.py artifacts/dashboard.html` from the repository root and 
 
 Choose a reference policy, a comparison policy and an issue period. The cards show the comparison policy and its change from the reference. Hover, tap or focus a group of bars for exact monthly values. The model tab covers the full 2015 test cohort. Portfolio controls apply to the sampled XGBoost pools. Annual charge-off shares use total charge-offs divided by total funded loans.
 
+## Assess a new loan offline
+
+After the verified replay, run `python app/build.py artifacts/assessment.html --model artifacts/replay/selected.joblib` in the same environment. Open the HTML, choose **Assess loan**, load the synthetic example and select **Calculate risk**. The builder verifies the model fingerprint before loading. Keep this generated file local because it includes the fitted model parameters.
+
+Enter all 16 fields for a 36-month individual loan. Use the origination FICO midpoint, credit history in months and percentages in percentage points. Estimated loss equals principal times charge-off probability times the assumed 60% loss rate. The browser calculates locally. The model underestimated risk in 2015 and requires local validation before operational use.
+
 ## Compare two lending policies
 
 From the repository root, run the following with Python 3.10 or newer. The review uses the committed aggregate report and requires only the Python standard library.

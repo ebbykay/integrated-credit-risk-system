@@ -1,6 +1,6 @@
 # Development roadmap and handoff
 
-Updated 2026-12-28.
+Updated 2026-12-29.
 
 ## Current handoff
 
@@ -93,3 +93,7 @@ All four test metric sets matched exactly. The selected XGBoost binary and the e
 ## Offline dashboard
 
 Added an offline HTML builder using the two published aggregate reports. The default view compares the base policy with the tighter expected-loss limit. Chromium checks covered all 117 combinations of nine policies and thirteen issue periods against the monthly data, mobile navigation, all eight chart measures and the four-model table. All 14 local tests and compilation passed. The dashboard displays historical policy runs. New assumptions require a fresh optimisation run.
+
+## 2026-12-29 individual assessment
+
+Chromium probabilities on 1,000 complete 2015 test loans sampled with seed 42 differed from Python by at most 7.62e-8. Checked synthetic example, stale result clearing, account consistency, reset, portfolio navigation and 360px layout. All 15 local tests and compilation passed. Next, test synthetic applications together under explicit portfolio constraints. Ghanaian validation remains open.
