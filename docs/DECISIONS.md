@@ -82,6 +82,26 @@ An earlier version of the rule compared point estimates. On synthetic lenders wh
 
 **Interpretation limits.** The rate is known when the optimiser runs, because the instalment already depends on it. It also contains the lender's own risk assessment, so a gain would partly reflect LendingClub's judgement. An institution could use such a model to choose among priced loans, but not to set the price itself. The Brier interval treats loans as independent.
 
+## 2026-12-29 risk component definitions
+
+Measure loss components on resolved 36-month loans, using payment and recovery fields for evaluation only. For charged-off loans, exposure at default is the funded amount less principal repaid. Loss given default is one less net recoveries over that exposure, without discounting. The cash loss rate also counts interest and fees received before default, over the funded amount. That rate corresponds to the optimiser's 60% assumption. Report all three, because substituting one for another would misstate losses.
+
+Estimate portfolio loss variability with a one-factor Gaussian model. Estimate its correlation from the 36 issue-month cohorts of 2012–2014, and show the Basel "other retail" formula beside it for comparison. The estimate covers a benign period and is a lower guide to downturn risk. Neither is a regulatory capital calculation. Measured loss rates do not replace the 60% assumption without separate approval.
+
+## 2026-12-29 time series gates
+
+Written before default timing was measured on real loans. The source has no default date. The month of the last recorded payment is the proposed stand-in, and the first missed instalment falls in the following month.
+
+Forecasting may proceed only if every gate passes:
+
+1. For at least 90% of dated charge-offs, months from issue to last payment agree within two months with the number of instalments paid. Payments recorded after charge-off would break this agreement.
+2. At most 1% of charge-offs lack a usable date.
+3. At least 48 consecutive calendar months have 5,000 or more loans at risk, after dropping the last six months for reporting delay. This allows 36 months to fit and 12 to evaluate.
+
+If they pass, forecast the monthly first-missed-payment rate with rolling origins. Use only outcomes known at each origin, allowing for charge-off delay. Compare against the last value and an age-only baseline, because the raw rate mostly follows the age of the loan book. A model that does not beat both is reported as unsuccessful. If any gate fails, keep to descriptive vintage analysis and settle the title with the supervisor.
+
+Published accounts of LendingClub's charge-off delay differ, so calculations of what was known at each date use four, five and six months after the last payment.
+
 ## 2026-12-29 research assessment
 
 Embed the verified model's standardisation, categories, trees and sigmoid coefficients only when requested at build time. Require complete inputs. Display probabilities and expected loss without using the classification threshold for approval. Keep applications out of stored reports.
