@@ -4,7 +4,7 @@ Updated 2026-12-29.
 
 ## Current handoff
 
-The four-model comparison, portfolio evaluation and Chapter Four results are complete. The `review` command compares recorded allocations by policy and issue month. The full replay passed. The dashboard supports historical comparisons and, with the verified model, individual assessment, batch optimisation, a rule-based plan assistant and supervised portfolio reviews. Next, review usability with a lending practitioner and check which assumptions need local calibration. Historical outcome timing and validation on Ghanaian loans remain open.
+The four-model comparison, portfolio evaluation and Chapter Four results are complete. The `review` command compares recorded allocations by policy and issue month. The full replay passed. The dashboard supports historical comparisons and, with the verified model, individual assessment, batch optimisation, a rule-based plan assistant and supervised portfolio reviews. The optional local server adds officer and reviewer access, persistent application snapshots and an audit history. Next, review usability with a lending practitioner and check which assumptions need local calibration. Historical outcome timing and validation on Ghanaian loans remain open.
 
 ## Completed
 
@@ -115,3 +115,11 @@ Next, evaluate the questions and explanations with prospective users. The assist
 Added local model rescoring, adaptive loss-limit search, proposal validation, report downloads and explicit apply and restore controls. All 21 local tests passed, including a comparison with independent subset enumeration on 44 generated and boundary cases. Chromium checks covered the demo, custom applications, 100% retention, zero loss capacity, invalidation, mobile layout, aggregate-only mode, apply and restore. The demo report opened independently and printed on one A4 page.
 
 Next, review whether users understand the distinction between a stricter limit and lower expected losses. Local calibration, user evaluation and historical outcome timing remain open.
+
+## Local research workspace
+
+Added the [local sign-in and records workflow](../app/WORKSPACE.md). The application validates model inputs, saves immutable snapshots and commits each save alongside its audit event. The form recalculates the risk estimate when an application is reopened. The browser planner remains session-only. Server tests exercise officer isolation, reviewer permissions, failed login, expiry, logout, request replay, rollback and malformed fields.
+
+All 25 local tests passed and Python compilation succeeded. Chromium tests confirmed persistence across a server restart, reviewer access, a second officer's empty list, an application returned to the planner, mobile audit layout and standalone dashboard operation. The extracted package also created an account and served the sign-in page from the CLI. Hosted CI and Windows execution remain unverified.
+
+Next, define a review queue with explicit officer submission and reviewer feedback, preserving the distinction between simulations and lending decisions. This prototype assumes a trusted local filesystem and synthetic cases. Local model calibration and historical outcome timing remain open.

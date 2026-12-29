@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in | Credit Risk</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 Arial,sans-serif;color:#142e41;background:#f4f6f8}
+header{background:#102c3c;padding:20px 5%;font-size:20px;color:white;font-weight:bold}
+main{width:min(90%,420px);margin:10vh auto;background:white;padding:32px;border-radius:14px;border:1px solid #dbe3e7}
+h1{font-size:28px;letter-spacing:-.6px;margin:0}
+p{color:#546b7a;font-size:14px;margin:4px 0}
+label{display:block;margin-top:20px;font-size:14px;font-weight:bold}
+input,button{display:block;width:100%;margin-top:6px;border:1px solid #c6d3da;border-radius:7px;padding:12px;font:16px Arial}
+button{border:0;background:#007763;color:white;cursor:pointer;margin-top:24px;font-weight:bold}
+#message{color:#983e36;margin-top:12px}
+</style>
+<header>Credit Risk</header>
+<main>
+<h1>Sign in</h1>
+<p>Local research workspace</p>
+<form method="post">
+<label>Username<input name="name" required maxlength="48" autocomplete="username"></label>
+<label>Password<input type="password" name="password" required maxlength="256" autocomplete="current-password"></label>
+<button>Sign in</button>
+<p id="message" role="alert"></p>
+</form>
+</main>
+<script>
+const form = document.querySelector('form');
+form.onsubmit = async event => {
+    event.preventDefault();
+    const button = form.querySelector('button');
+    button.disabled = true;
+    try {
+        const response = await fetch('/login', {
+            method:'POST', headers:{'Content-Type':'application/json', 'X-Workspace':'login'},
+            body:JSON.stringify(Object.fromEntries(new FormData(form)))
+        });
+        if (response.ok) {
+            new BroadcastChannel('credit-risk-session').postMessage('signed-in');
+            location.replace('/');
+        }
+        else document.getElementById('message').textContent = 'Sign-in failed. Check your username and password.';
+    } catch {
+        document.getElementById('message').textContent = 'The local workspace is unavailable.';
+    } finally {
+        button.disabled = false;
+    }
+};
+</script>
+</html>

@@ -70,3 +70,9 @@ Use a deterministic question parser with explicit USD amounts. Compute previews 
 ## Supervised review policy
 
 The review agent uses the verified classifier and a deterministic goal-directed search. Its goal is the lowest expected-loss ceiling, in USD cents, that preserves a user-selected share of the original optimal estimated net value. The 90% starting point is illustrative. The optimiser can always reuse a feasible allocation under a looser limit, so the best achievable value is non-decreasing with the limit. This permits binary search and an explicit one-cent boundary check. The original budget, 60% loss rate and 10% term cost stay fixed. The user decides whether to apply a proposed limit to the local simulation. Exported reports label synthetic batches and contain estimates for human review.
+
+## Local accounts and application history
+
+Store account credentials as salted scrypt hashes and use expiring, revocable sessions with a separate per-session request token. Provision accounts from the local command line. Officers can create snapshots and read their own records. Reviewers can read all records and inspect access events. Only explicit saves persist application inputs and the proposed instalment. The browser scores reopened records with the loaded model. Saving a changed application creates a new snapshot.
+
+SQLite transactions couple saves and audit events. Request keys are unique per officer to make retries safe. The server binds to loopback and relies on local operating-system file access controls. The audit table records application-level activity and can be modified by a database administrator.

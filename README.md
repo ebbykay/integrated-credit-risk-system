@@ -8,6 +8,14 @@ Research prototype by Ebenezer Kwakye. This repository is the working home for p
 
 The research pipeline has audited the full LendingClub source, compared four classifiers on 589,249 eligible loans and evaluated constrained whole-loan selection on twelve 2015 candidate pools. [Chapter Four](docs/CHAPTER_FOUR.md) presents the findings and limitations. The full source dataset and fitted model are stored separately from Git. Forecasting remains conditional on dated performance histories.
 
+## Local workspace
+
+Follow the [setup and sign-in guide](app/WORKSPACE.md) for a local FastAPI server with SQLite records, role-based access and audit history. The model-enabled dashboard works with either the server or the offline build. Open the server URL for account access and persistent records. The ordinary offline page keeps the batch in browser memory.
+
+Officers explicitly save individual applications, then reopen their own records. Reviewers can inspect all saved applications and the audit history. The server binds to 127.0.0.1. Use synthetic applications on a trusted computer. Local files and database administrators sit outside the application's role controls.
+
+For local workspace tests, install `python -m pip install -r app/requirements.txt 'httpx>=0.27,<1'` alongside the research dependencies, then run the usual test discovery command.
+
 ## Offline dashboard
 
 Run `python app/build.py artifacts/dashboard.html` from the repository root and open the generated file in your browser. Choose a new filename for each build. Python's standard library and the two committed aggregate reports are sufficient.

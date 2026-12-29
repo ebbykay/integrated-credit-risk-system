@@ -106,10 +106,29 @@ summary{cursor:pointer;font-weight:600}
 #reviewButtons{align-items:center;margin-top:12px}
 #reviewButtons small{margin-right:auto}
 @media(max-width:580px){#comparisonTable td,#comparisonTable th{padding:8px 3px;font-size:12px}#reviewControls{gap:8px}#reviewControls input{width:112px}#reviewPanel{padding:12px}#planner .primary{padding:11px}}
+#workspaceBar:not([hidden]){display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:20px;border-bottom:1px solid #dbe3e7;padding-bottom:12px}
+#identity{margin-right:auto;overflow-wrap:anywhere}
+#workspaceBar button,#recordsDialog button{border:0;background:transparent;color:#006d5d;font-weight:bold;padding:6px 0}
+#recordsDialog{border:1px solid #dbe3e7;border-radius:12px;color:#142e41;width:min(92%,600px);padding:24px;max-height:80vh}
+#recordsDialog::backdrop{background:#102c3c88}
+#recordList{padding:0;list-style:none}
+#recordList li{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid #dbe3e7;padding:10px 0;align-items:center;overflow-wrap:anywhere}
+#assessment button:disabled{opacity:.65;cursor:default}
 </style>
 <header><nav><div class="brand"><span class="logo"><i></i><i></i><i></i></span>Credit Risk</div>
 <button hidden id="plannerTab" aria-pressed="false">Batch planner</button><button id="portfolioTab" aria-pressed="true">Portfolio</button><button id="modelsTab" aria-pressed="false">Model performance</button><button hidden id="assessmentTab" aria-pressed="false">Assess loan</button></nav></header>
 <main>
+<div id="workspaceBar" hidden>
+<small id="identity"></small>
+<button id="records">Records</button><button id="auditLog" hidden>Audit history</button>
+<button id="signOut">Sign out</button>
+</div>
+<dialog id="recordsDialog" aria-labelledby="recordsTitle">
+<div class="row"><h2 id="recordsTitle">Saved applications</h2><button id="closeRecords">Close</button></div>
+<p id="recordsStatus" role="status"></p>
+<ul id="recordList"></ul>
+<button id="moreRecords" hidden>Load older entries</button>
+</dialog>
 <section id="planner" hidden>
 <div class="row">
 <div><h1>Batch planner</h1><p>Compare whole loans under a capital budget and an expected-loss limit.</p></div>
@@ -200,7 +219,7 @@ summary{cursor:pointer;font-weight:600}
 <p>Use the midpoint of the origination FICO range. Credit age is the number of months since the first credit line. Enter percentages as 35 for 35%.</p>
 <label class="payment">Monthly instalment ($) · required to add a loan
 <input type="number" min="0.01" step="0.01" max="1000000000" id="instalment"></label>
-<div class="row actions"><button type="submit">Calculate risk</button><button type="submit" id="addLoan">Add to my batch</button><button type="reset">Clear form</button></div>
+<div class="row actions"><button type="submit">Calculate risk</button><button type="submit" id="addLoan">Add to my batch</button><button type="button" id="saveRecord" hidden>Save application</button><button type="reset">Clear form</button></div>
 </form>
 </div>
 <div id="estimate" role="status"></div>
@@ -393,5 +412,6 @@ el('scores').innerHTML=Object.entries(data.models).map(([name,m])=>
     '<tr><td>'+name+'</td><td>'+m.brier.toFixed(6)+'</td><td>'+m.roc_auc.toFixed(4)+'</td><td>'+format('rate',m.precision)+'</td><td>'+format('rate',m.recall)+'</td><td>'+m.f1.toFixed(4)+'</td></tr>').join('');
 render();
 if(data.scoring) el('plannerTab').click();
+/*WORKSPACE*/
 </script>
 </html>
