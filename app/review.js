@@ -136,7 +136,7 @@ function reviewDocument(review) {
     });
     doc.body.append(table);
     add('h2', 'How to interpret the results');
-    add('p', 'Research simulation for human review. The calibrated XGBoost model used historical US LendingClub data and underestimated charge-offs in the 2015 test cohort. Ghanaian use requires local validation.');
+    add('p', 'Research simulation for human review. The calibrated XGBoost model used historical US LendingClub data and underestimated charge-offs in the 2015 test cohort. ' + selectionNote() + ' Ghanaian use requires local validation.');
     add('p', 'Each whole loan assumes 36 equal payments, a 10% term cost and 60% loss of principal on charge-off. The optimiser uses unrounded estimates and tests limits in cents. Net value is an estimate over the full term.');
     return '<!doctype html>\n' + doc.documentElement.outerHTML;
 }
