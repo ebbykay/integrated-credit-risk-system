@@ -11,9 +11,10 @@ import sqlite3
 import time
 from contextlib import contextmanager
 from pathlib import Path
+from typing import Annotated
 
 import uvicorn
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
@@ -22,6 +23,8 @@ DATABASE = HERE.parent / 'artifacts' / 'workspace' / 'records.sqlite'
 COOKIE = 'credit_workspace'
 SESSION_SECONDS = 8 * 3600
 ROLES = ('officer', 'reviewer')
+MAX_ID = 2**63 - 1  # Largest integer SQLite can store.
+Before = Annotated[int, Query(ge=0, le=MAX_ID)]
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
     name TEXT PRIMARY KEY, role TEXT NOT NULL CHECK(role IN ('officer','reviewer')),
@@ -162,6 +165,8 @@ TRANSITIONS = {
 
 
 def visible_record(db, user, record_id):
+    if not 0 < record_id <= MAX_ID:
+        raise HTTPException(404, 'Application unavailable.')
     row = db.execute("""SELECT payload FROM applications WHERE id=?
         AND (owner=? OR ?='reviewer')""", (record_id, user['name'], user['role'])).fetchone()
     if not row:
@@ -177,8 +182,6 @@ def review_history(db, record_id):
 
 def case_timeline(db, user, record_id):
     """Read the entire linked case in workflow order, even when timestamps tie."""
-    if not 0 < record_id < 2**63:
-        raise HTTPException(404, 'Application unavailable.')
     visible_record(db, user, record_id)
     # Each revision has exactly one predecessor and IDs increase along a chain.
     rows = db.execute("""
@@ -401,7 +404,7 @@ def create_app(path, dashboard):
             return {'id': cursor.lastrowid}
 
     @app.get('/applications')
-    def records(request: Request, before: int = 0, status: str = ""):
+    def records(request: Request, before: Before = 0, status: str = ""):
         with connect(path) as db:
             user = identity(db, request)
             rows = db.execute("""SELECT id,owner,created,status,parent,child FROM revision_queue
@@ -441,7 +444,7 @@ def create_app(path, dashboard):
             return record_action(db, user, record_id, body)
 
     @app.get('/audit')
-    def history(request: Request, before: int = 0):
+    def history(request: Request, before: Before = 0):
         with connect(path) as db:
             user = identity(db, request)
             if user['role'] != 'reviewer':
