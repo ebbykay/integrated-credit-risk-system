@@ -50,6 +50,22 @@ class WorkspaceTests(unittest.TestCase):
         client.headers['X-Workspace'] = account['nonce']
         return client
 
+    def test_identifiers_beyond_sqlite_range_are_rejected(self):
+        officer = self.login('range')
+        reviewer = self.login('rangereview', 'reviewer')
+        huge = str(2**63)
+        for client, method, url in [
+            (officer, 'get', '/applications/' + huge),
+            (officer, 'get', '/applications/' + huge + '/timeline'),
+            (officer, 'post', '/applications/' + huge + '/review'),
+            (officer, 'get', '/applications?before=' + huge),
+            (officer, 'get', '/applications?before=-1'),
+            (reviewer, 'get', '/audit?before=' + huge),
+        ]:
+            with self.subTest(url=url):
+                body = {'json': {'action': 'submit', 'version': 0}} if method == 'post' else {}
+                self.assertIn(getattr(client, method)(url, **body).status_code, (404, 422))
+
     def test_officer_isolation_and_reviewer_read_access(self):
         owner = self.login('one')
         other = self.login('two')

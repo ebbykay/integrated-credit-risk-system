@@ -18,6 +18,18 @@ from .audit import fingerprint
 from .cohort import FEATURES, parse_month, transform
 
 
+def fill(order, capital, loss, value, budget, limit):
+    """Fund positive-value loans in the given order while both limits allow."""
+    mask = np.zeros(len(capital), dtype=bool)
+    remaining, capacity = budget, limit
+    for i in order:
+        if value[i] > 0 and capital[i] <= remaining and loss[i] <= capacity:
+            mask[i] = True
+            remaining -= capital[i]
+            capacity -= loss[i]
+    return mask
+
+
 def allocate(principal, instalment, probability, budget_share=.25, loss_share=.1,
              loss_rate=.6, cost_rate=.1):
     """Return feasible selections and aggregate hypothetical payoffs."""
@@ -51,14 +63,7 @@ def allocate(principal, instalment, probability, budget_share=.25, loss_share=.1
                     expected_net_value=float(value[mask].sum()))
 
     def greedy(order):
-        mask = np.zeros(len(p), dtype=bool)
-        remaining, capacity = budget, limit
-        for i in order:
-            if value[i] > 0 and capital[i] <= remaining and loss[i] <= capacity:
-                mask[i] = True
-                remaining -= capital[i]
-                capacity -= loss[i]
-        return summary(mask)
+        return summary(fill(order, capital, loss, value, budget, limit))
 
     rng = np.random.default_rng(42)
     draws = [greedy(rng.permutation(len(p))) for _ in range(100)]
@@ -69,13 +74,13 @@ def allocate(principal, instalment, probability, budget_share=.25, loss_share=.1
                           random_mean={k: float(np.mean([d[k] for d in draws])) for k in draws[0]})
 
 
-def sample_pools(source):
+def sample_pools(source, first='2015-01', last='2015-12'):
     """Uniform reservoir per month in source order, independent of label within resolved loans."""
     pools, seen, rngs = defaultdict(list), Counter(), {}
     with gzip.open(source, 'rt', newline='', encoding='utf-8-sig') as stream:
         for row in csv.DictReader(stream):
             month = parse_month(row['issue_d'].strip())
-            if not month or month[:4] != '2015' or row['term'].strip() != '36 months':
+            if not month or not first <= month <= last or row['term'].strip() != '36 months':
                 continue
             if row['application_type'] != 'Individual' or row['loan_status'] not in ('Fully Paid', 'Charged Off'):
                 continue
@@ -92,9 +97,17 @@ def sample_pools(source):
     return pools, seen
 
 
-def run(source, model, audit):
+def score_pool(saved, month, rows):
+    """Calibrated charge-off probabilities for one month's source rows."""
     from .comparison import calibrate
 
+    features = pd.DataFrame([transform(r, month, Counter()) for r in rows], columns=FEATURES)
+    features = features.replace('', np.nan)
+    raw = saved['pipeline'].predict_proba(features)[:, 1]
+    return calibrate(saved['method'], saved['calibrator'], raw)
+
+
+def run(source, model, audit):
     manifest = json.loads(audit.read_text())
     digest = fingerprint(source)
     if digest != manifest['source']['sha256'] or manifest['data_quality_blockers']:
@@ -109,10 +122,7 @@ def run(source, model, audit):
                  'lower_loss_rate': {'loss_rate': .4}, 'higher_loss_rate': {'loss_rate': 1.},
                  'zero_cost': {'cost_rate': 0.}, 'higher_cost': {'cost_rate': .2}}
     for month, rows in sorted(pools.items()):
-        features = pd.DataFrame([transform(r, month, Counter()) for r in rows], columns=FEATURES)
-        features = features.replace('', np.nan)
-        raw = saved['pipeline'].predict_proba(features)[:, 1]
-        p = calibrate(saved['method'], saved['calibrator'], raw)
+        p = score_pool(saved, month, rows)
         observed = np.array([r['loan_status'] == 'Charged Off' for r in rows])
         results[month] = {}
         for scenario, settings in scenarios.items():

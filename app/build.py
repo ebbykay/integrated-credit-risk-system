@@ -1,4 +1,4 @@
-"""Build an offline dashboard from the two aggregate research reports."""
+"""Build an offline dashboard from the committed aggregate research reports."""
 import argparse
 import hashlib
 import io
@@ -34,6 +34,12 @@ def build(model=None):
     reports = ROOT / 'reports'
     portfolio = json.loads((reports / 'monthly_portfolios_2015.json').read_text())
     comparison = json.loads((reports / 'four_model_comparison.json').read_text())
+    selected = json.loads((reports / 'selection_risk_2015.json').read_text())
+    if selected['model_sha256'] != portfolio['model_sha256']:
+        raise ValueError('Selection report describes a different model')
+    base = selected['policies']['base']
+    selection = dict(predicted=base['predicted_rate_capital_weighted'], observed=base['observed_rate_loan_weighted'],
+                     loss_rates={name: row['loss_rate'] for name, row in selected['policies'].items()})
     months = {}
     for month, scenarios in sorted(portfolio['monthly'].items()):
         months[month] = {}
@@ -45,7 +51,7 @@ def build(model=None):
                                        limit=row['loss_limit'])
     models = {name: model['test'] for name, model in comparison['models'].items()}
     scoring = export_model(model, portfolio["model_sha256"]) if model else None
-    data = json.dumps(dict(months=months, models=models, scoring=scoring), allow_nan=False).replace('<', r'\u003c')
+    data = json.dumps(dict(months=months, models=models, selection=selection, scoring=scoring), allow_nan=False).replace('<', r'\u003c')
     template = Path(__file__).with_name('dashboard.html').read_text(encoding='utf-8')
     planner = ''
     if model:

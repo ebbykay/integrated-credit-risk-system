@@ -1,0 +1,319 @@
+{
+  "source_sha256": "55c16f75120f897683f02e7aabcf080d0e4a20c4832feb1d592cfa941bd62a2d",
+  "model_sha256": "0c95f33fc4f7c6733fac282e7491f022f5a92a7d244bda138e4058eeef7333a3",
+  "weighting_note": "Predicted rates weight loans by principal; observed rates weight loans equally.",
+  "approximation_note": "Break-even rates and net values at the observed rate treat loans in a pool as alike.",
+  "cohort": {
+    "predicted": 0.1303384253931193,
+    "observed": 0.14883640337073487,
+    "gap": 0.01849797797761557,
+    "ratio": 1.1419226749273903
+  },
+  "policies": {
+    "base": {
+      "loans": 2934,
+      "observed_charge_offs": 551,
+      "capital": 38676625.0,
+      "predicted_rate_capital_weighted": 0.11846764294794747,
+      "observed_rate_loan_weighted": 0.18779822767552828,
+      "gap": 0.06933058472758082,
+      "ratio": 1.5852280251582571,
+      "break_even_rate": 0.1934763907165909,
+      "expected_loss": 2749157.1605589953,
+      "loss_at_observed_rate": 4358040.976482618,
+      "expected_net_value": 2158214.7198976637,
+      "net_value_at_observed_rate": 163376.87832089234,
+      "loss_rate": 0.6,
+      "gap_95pct": [
+        0.05700084521100454,
+        0.08090249455088433
+      ],
+      "loss_limit": 3867847.5,
+      "months": 12,
+      "months_loss_limit_binding": 0,
+      "months_over_limit_at_observed_rate": 9
+    },
+    "smaller_budget": {
+      "loans": 1145,
+      "observed_charge_offs": 247,
+      "capital": 15470700.0,
+      "predicted_rate_capital_weighted": 0.11470199963127431,
+      "observed_rate_loan_weighted": 0.21572052401746725,
+      "gap": 0.10101852438619294,
+      "ratio": 1.8807041264400897,
+      "break_even_rate": 0.2239119393632689,
+      "expected_loss": 1064712.1354173333,
+      "loss_at_observed_rate": 2002408.5065502182,
+      "expected_net_value": 1306208.1227423572,
+      "net_value_at_observed_rate": 97973.62115298328,
+      "loss_rate": 0.6,
+      "gap_95pct": [
+        0.07900186632090944,
+        0.12049997026326545
+      ],
+      "loss_limit": 1547139.0,
+      "months": 12,
+      "months_loss_limit_binding": 0,
+      "months_over_limit_at_observed_rate": 10
+    },
+    "larger_budget": {
+      "loans": 4690,
+      "observed_charge_offs": 816,
+      "capital": 60720100.0,
+      "predicted_rate_capital_weighted": 0.11872594223642112,
+      "observed_rate_loan_weighted": 0.1739872068230277,
+      "gap": 0.05526126458660659,
+      "ratio": 1.4654523143439353,
+      "break_even_rate": 0.173118878489778,
+      "expected_loss": 4325430.651113829,
+      "loss_at_observed_rate": 6338712.358208954,
+      "expected_net_value": 2396531.575831818,
+      "net_value_at_observed_rate": -38258.20799835771,
+      "loss_rate": 0.6,
+      "gap_95pct": [
+        0.047735576623948894,
+        0.06257106055326862
+      ],
+      "loss_limit": 7735695.0,
+      "months": 12,
+      "months_loss_limit_binding": 0,
+      "months_over_limit_at_observed_rate": 0
+    },
+    "tighter_loss_limit": {
+      "loans": 2329,
+      "observed_charge_offs": 411,
+      "capital": 31312175.0,
+      "predicted_rate_capital_weighted": 0.10293136998328137,
+      "observed_rate_loan_weighted": 0.17647058823529413,
+      "gap": 0.07353921825201276,
+      "ratio": 1.7144490378779313,
+      "break_even_rate": 0.18549816909340855,
+      "expected_loss": 1933803.041943752,
+      "loss_at_observed_rate": 3315406.7647058824,
+      "expected_net_value": 1904486.373012934,
+      "net_value_at_observed_rate": 208230.24400666822,
+      "loss_rate": 0.6,
+      "gap_95pct": [
+        0.0582082695612918,
+        0.08823354828054492
+      ],
+      "loss_limit": 1933923.75,
+      "months": 12,
+      "months_loss_limit_binding": 12,
+      "months_over_limit_at_observed_rate": 12
+    },
+    "looser_loss_limit": {
+      "loans": 2934,
+      "observed_charge_offs": 551,
+      "capital": 38676625.0,
+      "predicted_rate_capital_weighted": 0.11846764294794747,
+      "observed_rate_loan_weighted": 0.18779822767552828,
+      "gap": 0.06933058472758082,
+      "ratio": 1.5852280251582571,
+      "break_even_rate": 0.1934763907165909,
+      "expected_loss": 2749157.1605589953,
+      "loss_at_observed_rate": 4358040.976482618,
+      "expected_net_value": 2158214.7198976637,
+      "net_value_at_observed_rate": 163376.87832089234,
+      "loss_rate": 0.6,
+      "gap_95pct": [
+        0.05700084521100454,
+        0.08090249455088433
+      ],
+      "loss_limit": 5801771.25,
+      "months": 12,
+      "months_loss_limit_binding": 0,
+      "months_over_limit_at_observed_rate": 0
+    },
+    "lower_loss_rate": {
+      "loans": 3004,
+      "observed_charge_offs": 615,
+      "capital": 38677025.0,
+      "predicted_rate_capital_weighted": 0.13033297940187216,
+      "observed_rate_loan_weighted": 0.20472703062583222,
+      "gap": 0.07439405122396006,
+      "ratio": 1.5707998970434909,
+      "break_even_rate": 0.27618583925497275,
+      "expected_loss": 2016356.7610602777,
+      "loss_at_observed_rate": 3167292.992676432,
+      "expected_net_value": 3117460.2613761458,
+      "net_value_at_observed_rate": 1527361.180651493,
+      "loss_rate": 0.4,
+      "gap_95pct": [
+        0.0591693041449996,
+        0.08882747288472367
+      ],
+      "loss_limit": 3867847.5,
+      "months": 12,
+      "months_loss_limit_binding": 0,
+      "months_over_limit_at_observed_rate": 0
+    },
+    "higher_loss_rate": {
+      "loans": 1604,
+      "observed_charge_offs": 284,
+      "capital": 21788325.0,
+      "predicted_rate_capital_weighted": 0.09659419659162209,
+      "observed_rate_loan_weighted": 0.1770573566084788,
+      "gap": 0.0804631600168567,
+      "ratio": 1.833002011052862,
+      "break_even_rate": 0.12463770086136583,
+      "expected_loss": 2104625.7484521545,
+      "loss_at_observed_rate": 3857783.229426434,
+      "expected_net_value": 698020.677574663,
+      "net_value_at_observed_rate": -1304758.609012622,
+      "loss_rate": 1.0,
+      "gap_95pct": [
+        0.05729925843424291,
+        0.10197462123170423
+      ],
+      "loss_limit": 3867847.5,
+      "months": 12,
+      "months_loss_limit_binding": 0,
+      "months_over_limit_at_observed_rate": 6
+    },
+    "zero_cost": {
+      "loans": 2909,
+      "observed_charge_offs": 529,
+      "capital": 38677650.0,
+      "predicted_rate_capital_weighted": 0.11190284858042111,
+      "observed_rate_loan_weighted": 0.18184943279477483,
+      "gap": 0.06994658421435372,
+      "ratio": 1.6250652695769874,
+      "break_even_rate": 0.2840593019544089,
+      "expected_loss": 2596883.5268379147,
+      "loss_at_observed_rate": 4220105.228600893,
+      "expected_net_value": 5580300.491661448,
+      "net_value_at_observed_rate": 3313043.292574811,
+      "loss_rate": 0.6,
+      "gap_95pct": [
+        0.05797877141179081,
+        0.08122649000766069
+      ],
+      "loss_limit": 3867847.5,
+      "months": 12,
+      "months_loss_limit_binding": 0,
+      "months_over_limit_at_observed_rate": 9
+    },
+    "higher_cost": {
+      "loans": 400,
+      "observed_charge_offs": 114,
+      "capital": 5402750.0,
+      "predicted_rate_capital_weighted": 0.11933597341468774,
+      "observed_rate_loan_weighted": 0.285,
+      "gap": 0.16566402658531224,
+      "ratio": 2.3882153205357146,
+      "break_even_rate": 0.15409641655184197,
+      "expected_loss": 386845.4582197225,
+      "loss_at_observed_rate": 923870.2499999999,
+      "expected_net_value": 133208.07796585225,
+      "net_value_at_observed_rate": -501645.3524820984,
+      "loss_rate": 0.6,
+      "gap_95pct": [
+        0.13840237369551545,
+        0.18880306054127402
+      ],
+      "loss_limit": 3867847.5,
+      "months": 12,
+      "months_loss_limit_binding": 0,
+      "months_over_limit_at_observed_rate": 0
+    }
+  },
+  "classifiers_base_policy": {
+    "Logistic Regression": {
+      "loans": 2967,
+      "observed_charge_offs": 571,
+      "capital": 38674275.0,
+      "predicted_rate_capital_weighted": 0.11572279236300803,
+      "observed_rate_loan_weighted": 0.19245028648466464,
+      "gap": 0.07672749412165661,
+      "ratio": 1.663028367661333,
+      "break_even_rate": 0.19290433647056218,
+      "expected_loss": 2685297.0573689234,
+      "loss_at_observed_rate": 4465725.182002022,
+      "expected_net_value": 2219023.392112159,
+      "net_value_at_observed_rate": 13054.254764465615
+    },
+    "Decision Tree": {
+      "loans": 2827,
+      "observed_charge_offs": 622,
+      "capital": 38675225.0,
+      "predicted_rate_capital_weighted": 0.12004585164214332,
+      "observed_rate_loan_weighted": 0.2200212239122745,
+      "gap": 0.09997537227013117,
+      "ratio": 1.8328098880764139,
+      "break_even_rate": 0.2044280386808887,
+      "expected_loss": 2785680.1935459073,
+      "loss_at_observed_rate": 5105622.203749557,
+      "expected_net_value": 2461248.1799668716,
+      "net_value_at_observed_rate": -454819.91066446714
+    },
+    "Random Forest": {
+      "loans": 2761,
+      "observed_charge_offs": 524,
+      "capital": 38676250.0,
+      "predicted_rate_capital_weighted": 0.11579563508570714,
+      "observed_rate_loan_weighted": 0.18978630930822166,
+      "gap": 0.07399067422251451,
+      "ratio": 1.6389763670085635,
+      "break_even_rate": 0.19494814290635173,
+      "expected_loss": 2687124.5588901485,
+      "loss_at_observed_rate": 4404133.6472292645,
+      "expected_net_value": 2281583.841058399,
+      "net_value_at_observed_rate": 148790.68840639014
+    },
+    "XGBoost": {
+      "loans": 2934,
+      "observed_charge_offs": 551,
+      "capital": 38676625.0,
+      "predicted_rate_capital_weighted": 0.11846764294794745,
+      "observed_rate_loan_weighted": 0.18779822767552828,
+      "gap": 0.06933058472758083,
+      "ratio": 1.5852280251582573,
+      "break_even_rate": 0.19347639071659087,
+      "expected_loss": 2749157.160558995,
+      "loss_at_observed_rate": 4358040.976482618,
+      "expected_net_value": 2158214.719897663,
+      "net_value_at_observed_rate": 163376.8783208914
+    }
+  },
+  "classification": {
+    "constant_probability": 0.12704667389430963,
+    "constant_brier": 0.12715892071305457,
+    "majority_class_accuracy": 0.8511635966292651,
+    "models": {
+      "Logistic Regression": {
+        "brier": 0.12234053900635071,
+        "brier_skill": 0.03789259675754064,
+        "gini": 0.3070829034899416,
+        "accuracy": 0.6260825285462203,
+        "ks_lower_bound": 0.220872449574114
+      },
+      "Decision Tree": {
+        "brier": 0.12406956868819756,
+        "brier_skill": 0.024295204831349615,
+        "gini": 0.24143684838604096,
+        "accuracy": 0.6585981675253813,
+        "ks_lower_bound": 0.16612847067334346
+      },
+      "Random Forest": {
+        "brier": 0.122136246845541,
+        "brier_skill": 0.0394991860527637,
+        "gini": 0.3146187578453328,
+        "accuracy": 0.6271009629155513,
+        "ks_lower_bound": 0.22118676299941964
+      },
+      "XGBoost": {
+        "brier": 0.1220423596133602,
+        "brier_skill": 0.04023753167298694,
+        "gini": 0.3177958114432444,
+        "accuracy": 0.6240456598075583,
+        "ks_lower_bound": 0.22514497103096665
+      }
+    }
+  },
+  "bootstrap": {
+    "unit": "issue month",
+    "replicates": 10000,
+    "seed": 42
+  }
+}

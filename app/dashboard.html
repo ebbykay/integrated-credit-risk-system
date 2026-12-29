@@ -144,6 +144,7 @@ summary{cursor:pointer;font-weight:600}
 </div>
 </div>
 <div id="planCards" class="cards"></div>
+<p id="planCaution"></p>
 <section class="panel" id="reviewPanel" aria-labelledby="reviewTitle" hidden>
 <form id="reviewForm" autocomplete="off">
 <div><h2 id="reviewTitle">Portfolio risk review</h2>
@@ -231,7 +232,7 @@ summary{cursor:pointer;font-weight:600}
 const data = /*REPORT_DATA*/;
 const el = id => document.getElementById(id);
 const labels = {base:'Base policy',smaller_budget:'10% budget',larger_budget:'50% budget',tighter_loss_limit:'5% loss limit',looser_loss_limit:'15% loss limit',lower_loss_rate:'40% loss rate',higher_loss_rate:'100% loss rate',zero_cost:'Zero term cost',higher_cost:'20% term cost'};
-const measures = {count:'Loans funded',capital:'Capital used',expected_loss:'Expected loss',expected_net_value:'Expected net value',charged:'Observed charge-offs',rate:'Charge-off share',budget:'Capital budget',limit:'Expected-loss limit'};
+const measures = {count:'Loans funded',capital:'Capital used',expected_loss:'Expected loss',expected_net_value:'Expected net value',charged:'Observed charge-offs',rate:'Charge-off share',budget:'Capital budget',limit:'Expected-loss limit',loss_observed:'Loss at observed charge-off rate'};
 const months = Object.keys(data.months);
 const monthName = key => new Date(key+'-01T12:00:00Z').toLocaleString('en-US',{month:'short',timeZone:'UTC'});
 const colors = ['#345978','#008975'];
@@ -242,6 +243,10 @@ function format(key,value,change=false){
     if(key==='rate') return sign+(Math.abs(value)*100).toFixed(2)+(change?' pp':'%');
     const prefix = ['count','charged'].includes(key) ? '' : '$';
     return sign+prefix+number.format(Math.abs(value));
+}
+function selectionNote(){
+    const {predicted,observed} = data.selection;
+    return 'In the 2015 test, loans chosen by this optimiser charged off at '+(100*observed).toFixed(1)+'%, against a predicted '+(100*predicted).toFixed(1)+'%. Treat expected loss as a likely underestimate and expected net value as a likely overestimate.';
 }
 function score(model, values){
     const x = model.fields.map((key,i)=>Math.fround((values[key]-model.means[i])/model.scales[i]));
@@ -338,6 +343,7 @@ function total(keys,policy){
         }
     }
     result.rate = result.count ? result.charged/result.count : null;
+    result.loss_observed = (result.rate || 0)*data.selection.loss_rates[policy]*result.capital;
     return result;
 }
 function chart(keys,policies){
@@ -388,7 +394,7 @@ function render(){
         '<article><p>'+measures[key]+'</p><strong>'+format(key,b[key])+'</strong><small>'+diff(key)+' vs reference</small></article>').join('');
     el('results').innerHTML=Object.keys(measures).map(key=>
         '<tr><td>'+measures[key]+'</td><td>'+format(key,a[key])+'</td><td>'+format(key,b[key])+'</td><td>'+diff(key)+'</td></tr>').join('');
-    el('summary').textContent=labels[policies[1]]+' used '+(100*b.capital/b.budget).toFixed(1)+'% of the budget and '+(100*b.expected_loss/b.limit).toFixed(1)+'% of the expected-loss limit.';
+    el('summary').textContent=labels[policies[1]]+' used '+(100*b.capital/b.budget).toFixed(1)+'% of the budget and '+(100*b.expected_loss/b.limit).toFixed(1)+'% of the expected-loss limit. At the charge-off rate later observed among the funded loans, the same loss assumption implies '+format('loss_observed',b.loss_observed)+', or '+(100*b.loss_observed/b.limit).toFixed(1)+'% of that limit.';
     chart(keys,policies);
 }
 for(const [key,name] of Object.entries(labels)){
@@ -411,6 +417,7 @@ for(const id of pages){
 el('scores').innerHTML=Object.entries(data.models).map(([name,m])=>
     '<tr><td>'+name+'</td><td>'+m.brier.toFixed(6)+'</td><td>'+m.roc_auc.toFixed(4)+'</td><td>'+format('rate',m.precision)+'</td><td>'+format('rate',m.recall)+'</td><td>'+m.f1.toFixed(4)+'</td></tr>').join('');
 render();
+el('planCaution').textContent=selectionNote();
 if(data.scoring) el('plannerTab').click();
 /*WORKSPACE*/
 </script>

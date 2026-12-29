@@ -55,6 +55,14 @@ Annual charge-off shares among eligible resolved loans were 5,903/43,470 (13.58%
 
 Use a self-contained local HTML file so a reviewer can explore verified comparisons without installing modelling dependencies or accessing loan records. Restrict controls to recorded policies. Keep the full-cohort model metrics separate from the sampled XGBoost allocations.
 
+## 2026-12-29 selection risk
+
+Report predicted and observed charge-off rates among selected loans beside every portfolio result. Cohort calibration does not show whether an expected-loss limit works, because the optimiser chooses which errors matter. Estimated net value must not be presented as achievable return.
+
+Keep the published allocations and feature policy unchanged. Payment and recovery fields may be read for evaluation and never as model inputs. The backtest estimates a probability multiplier on loans selected from July–December 2014 and applies it unchanged to 2015. This is an additional experiment and does not replace the published results.
+
+Awaiting approval: adding the contractual rate to a model used for allocation, charging the term cost on charged-off loans, and discounting cash flows. The 2015 outcomes have now informed this analysis, so a later remedy evaluated on them must be described as a follow-up.
+
 ## 2026-12-29 research assessment
 
 Embed the verified model's standardisation, categories, trees and sigmoid coefficients only when requested at build time. Require complete inputs. Display probabilities and expected loss without using the classification threshold for approval. Keep applications out of stored reports.

@@ -6,7 +6,7 @@ Research prototype by Ebenezer Kwakye. This repository is the working home for p
 
 ## Current status
 
-The research pipeline has audited the full LendingClub source, compared four classifiers on 589,249 eligible loans and evaluated constrained whole-loan selection on twelve 2015 candidate pools. [Chapter Four](docs/CHAPTER_FOUR.md) presents the findings and limitations. The full source dataset and fitted model are stored separately from Git. Forecasting remains conditional on dated performance histories.
+The research pipeline has audited the full LendingClub source, compared four classifiers on 589,249 eligible loans and evaluated constrained whole-loan selection on twelve 2015 candidate pools. [Chapter Four](docs/CHAPTER_FOUR.md) presents the findings and limitations. Loans chosen by the optimiser charged off more often than predicted (18.8% against 11.8%), so treat its estimated values as optimistic. The full source dataset and fitted model are stored separately from Git. Forecasting remains conditional on dated performance histories.
 
 ## Local workspace
 
@@ -22,7 +22,7 @@ For local workspace tests, install `python -m pip install -r app/requirements.tx
 
 ## Offline dashboard
 
-Run `python app/build.py artifacts/dashboard.html` from the repository root and open the generated file in your browser. Choose a new filename for each build. Python's standard library and the two committed aggregate reports are sufficient.
+Run `python app/build.py artifacts/dashboard.html` from the repository root and open the generated file in your browser. Choose a new filename for each build. Python's standard library and the committed aggregate reports are sufficient.
 
 Choose a reference policy, a comparison policy and an issue period. The cards show the comparison policy and its change from the reference. Hover, tap or focus a group of bars for exact monthly values. The model tab covers the full 2015 test cohort. Portfolio controls apply to the sampled XGBoost pools. Annual charge-off shares use total charge-offs divided by total funded loans.
 
@@ -85,6 +85,7 @@ LendingClub is international research data. Results must not be presented as val
 
 ## Start here
 
+- [Project audit and prioritised backlog](docs/PROJECT_AUDIT.md)
 - [Development roadmap and current handoff](docs/DEVELOPMENT.md)
 - [Methodology and acceptance criteria](docs/METHODOLOGY.md)
 - [Project decisions](docs/DECISIONS.md)
@@ -157,9 +158,26 @@ PYTHONPATH=src python -m credit_risk.portfolio data/raw/accepted_2007_to_2018Q4.
 
 Each 2015 month supplies up to 1,000 randomly sampled eligible loans. For each candidate, the model scores the original feature list and the solver separately uses principal and contractual instalment. Each run reports capital used, expected loss, hypothetical expected net value, observed charge-off share among selected loans, solver status and gap. Compare the optimiser with lowest-risk and highest-expected-value rankings and the mean of 100 random orderings under the same constraints. All benchmarks skip negative-value loans. The nine scenarios vary one budget, loss or cost assumption at a time. A positive solver gap gives a feasible incumbent with a stated bound on optimality.
 
+## Check the selected loans against recorded outcomes
+
+This check needs only the committed reports and Python's standard library:
+
+```bash
+PYTHONPATH=src python -m credit_risk.selection > my_selection.json
+```
+
+It compares predicted and observed charge-off rates among selected loans, with break-even rates for each policy. Two further checks need the original source file, the verified model and the replay environment:
+
+```bash
+PYTHONPATH=src python -m credit_risk.backtest data/raw/accepted_2007_to_2018Q4.csv.gz artifacts/replay/selected.joblib > artifacts/backtest.json
+PYTHONPATH=src python -m credit_risk.evaluation data/processed/replay.csv.gz artifacts/replay/selected.joblib > artifacts/evaluation.json
+```
+
+The backtest measures losses and repayments from recorded cash flows, compares prediction errors across price bands, and tests a probability adjustment estimated on 2014 portfolios. The evaluation adds log loss, KS and Gini for all four classifiers. Both write aggregates only. Neither has yet been run on the real data.
+
 ## Verify a full replay
 
-Use the original audited gzip file and a fresh output directory. The verified Linux run used Python 3.12.16, NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0, SciPy 1.17.0 and xgboost-cpu 3.4.1. From the repository root run
+Use the original audited gzip file and a fresh output directory. The verified Linux run used Python 3.12.16, NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0, SciPy 1.17.0 and xgboost-cpu 3.4.1. Install these with `python -m pip install -r requirements-replay.txt`. From the repository root run
 
 ```bash
 export PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2
