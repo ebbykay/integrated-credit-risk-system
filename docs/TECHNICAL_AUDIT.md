@@ -57,7 +57,7 @@ Baseline: `main` at 3e9e322, after pull requests 2 to 4 were merged.
 | CI | Runs all tests on Python 3.10 and 3.12. It has no browser, coverage or dependency checks |
 | Source file | Still unavailable here. The Drive connector's 10 MB limit blocks the 390 MB file |
 | Is the selection gap chance? | Very unlikely. See [risk methodology](RISK_METHODOLOGY.md#loss-distribution) |
-| Full replay after the portfolio refactor | Added to the [notebook](../notebooks/run_private_checks.ipynb), not yet run |
+| Full replay after the portfolio refactor | Added to the [notebook](../notebooks/run_private_checks.ipynb), run on 30 December. All published portfolios were reproduced |
 
 The proposed technology stack was compared with the current one in [ARCHITECTURE.md](ARCHITECTURE.md#technology-choices). No replacement is justified yet.
 

@@ -16,7 +16,7 @@ Source: `Ebenezer_Kwakye_Integrated_Credit_Risk_Proposal_Polished.docx`, inspect
 ## Issues resolved for development
 
 1. Retain the repo's existing system title pending explicit title selection; do not reintroduce rejected title wording.
-2. Forecasting remains disabled. The 2012–2013 development period supplies only 24 monthly cohorts, below the proposal's 36-observation gate. A separately justified, historically observable series and forecast evaluation design are required. Do not expand the sample or claim forecasting merely to satisfy length.
+2. Superseded on 2026-12-30: dated records allowed a forecast test, which was unsuccessful. See DECISIONS.md. The earlier position was: forecasting remains disabled. The 2012–2013 development period supplies only 24 monthly cohorts, below the proposal's 36-observation gate. A separately justified, historically observable series and forecast evaluation design are required. Do not expand the sample or claim forecasting merely to satisfy length.
 3. Internal pseudonymous record references may support local traceability; public/shared outputs contain aggregate results, not source identifiers.
 4. Candidate counts are provisional until predictor validity checks are implemented. The audit does not imply model readiness.
 5. Inspecting final-test eligibility and completeness is permitted for the data audit. Do not use its outcome distribution to choose models, features or thresholds.

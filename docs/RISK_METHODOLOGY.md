@@ -7,13 +7,28 @@ Code: `credit_risk.risk` (published totals) and `credit_risk.outcomes` (private 
 | Component | Definition here | Status |
 |---|---|---|
 | Probability of default (PD) | Calibrated chance of charge-off over the 36-month term, not one year | Estimated |
-| Exposure at default (EAD) | Funded amount less principal repaid | Code tested, not yet measured |
-| Loss given default (LGD) | 1 − net recoveries ÷ EAD, undiscounted | Code tested, not yet measured |
-| Cash loss rate | 1 − all cash received ÷ funded amount, on charged-off loans | **Assumed 60%** |
+| Exposure at default (EAD) | Funded amount less principal repaid | Measured |
+| Loss given default (LGD) | 1 − net recoveries ÷ EAD, undiscounted | Measured |
+| Cash loss rate | 1 − all cash received ÷ funded amount, on charged-off loans | Measured at 36% to 39%. The optimiser still **assumes 60%** |
 | Expected loss | PD × cash loss rate × principal | Estimated from an assumption |
 | Unexpected loss | Standard deviation of simulated losses | Simulated |
 
 EL = PD × LGD × EAD uses the balance outstanding at default. The optimiser uses principal at issue, so its 60% already combines exposure, recoveries and interest received. Multiplying it by an EAD would count the reduction twice.
+
+## Measured losses
+
+Charged-off loans, weighted by dollars. [Source](../reports/loan_outcomes.json)
+
+| Issued | Loans | Exposure at default ÷ funded | Loss given default | Cash loss rate |
+|---|---:|---:|---:|---:|
+| 2012–2013 | 18,281 | 57.7% | 89.3% | 36.1% |
+| Jan–Jun 2014 | 9,515 | 56.6% | 88.7% | 35.1% |
+| Jul–Dec 2014 | 12,800 | 57.4% | 88.5% | 36.2% |
+| 2015 | 42,089 | 58.5% | 89.3% | 38.9% |
+
+Lenders recovered little once a loan defaulted, but borrowers had already repaid over 40% of principal, plus interest. Loans from 2015 may have had less time for recoveries before the file ended.
+
+The sections below still use the 60% assumption, so they overstate the loss on each charge-off. They also ignore early repayment, which lowers income.
 
 ## Loss distribution
 
@@ -46,7 +61,7 @@ Expected net value of the base portfolio in USD million:
 | Observed + 25% (23.5%) | −1.19 | −3.00 | −4.82 |
 | Observed + 50% (28.2%) | −2.54 | −4.72 | −6.90 |
 
-At the observed charge-off rate, the portfolio only breaks even if the 60% loss assumption holds. These are hypothetical shocks. They are not linked to economic forecasts.
+At the observed charge-off rate, the portfolio only just breaks even at a 60% loss rate, before allowing for early repayment. These are hypothetical shocks. They are not linked to economic forecasts.
 
 ## Risk grades
 

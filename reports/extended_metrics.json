@@ -1,0 +1,48 @@
+{
+  "cohort_sha256": "441b13a061ced1b0e11d0f7c0fa9108bd445a13d7eab50e2ebd645824273e78c",
+  "model_sha256": "0c95f33fc4f7c6733fac282e7491f022f5a92a7d244bda138e4058eeef7333a3",
+  "test_loans": 282787,
+  "constant_development_rate": {
+    "probability": 0.12704667389430963,
+    "brier": 0.12715892071305454,
+    "log_loss": 0.4227296906189405
+  },
+  "models": {
+    "Logistic Regression": {
+      "log_loss": 0.40382370060161615,
+      "ks": 0.22326478098255986,
+      "gini": 0.3070829034899416,
+      "brier": 0.12234053900635071,
+      "mean_prediction": 0.13088882855821424,
+      "observed": 0.14883640337073487,
+      "charge_offs_in_riskiest_tenth": 0.18639074342464776
+    },
+    "Decision Tree": {
+      "log_loss": 0.4096702521234939,
+      "ks": 0.16997311422556582,
+      "gini": 0.24143684838604096,
+      "brier": 0.12406956868819756,
+      "mean_prediction": 0.1308909042612022,
+      "observed": 0.14883640337073487,
+      "charge_offs_in_riskiest_tenth": 0.15426833614483595
+    },
+    "Random Forest": {
+      "log_loss": 0.4018114691931006,
+      "ks": 0.22830766002895997,
+      "gini": 0.3146187578453328,
+      "brier": 0.122136246845541,
+      "mean_prediction": 0.13168678282056637,
+      "observed": 0.14883640337073487,
+      "charge_offs_in_riskiest_tenth": 0.1869372044952363
+    },
+    "XGBoost": {
+      "log_loss": 0.40160214269852434,
+      "ks": 0.22870753266915805,
+      "gini": 0.3177958114432444,
+      "brier": 0.1220423596133602,
+      "mean_prediction": 0.1303384253931193,
+      "observed": 0.14883640337073487,
+      "charge_offs_in_riskiest_tenth": 0.19199790919242557
+    }
+  }
+}

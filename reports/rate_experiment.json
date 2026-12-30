@@ -1,0 +1,984 @@
+{
+  "experiment": "Contractual interest rate added to the published XGBoost specification",
+  "status": "Exploratory follow-up. Published results are unchanged.",
+  "source_sha256": "55c16f75120f897683f02e7aabcf080d0e4a20c4832feb1d592cfa941bd62a2d",
+  "published_model_sha256": "0c95f33fc4f7c6733fac282e7491f022f5a92a7d244bda138e4058eeef7333a3",
+  "versions": {
+    "sklearn": "1.8.0",
+    "xgboost": "3.4.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "source_checks": {
+    "validation": {
+      "payment_components_disagree": 0,
+      "funded_amount_differs": 0,
+      "sampled_loans": 6000
+    },
+    "test": {
+      "payment_components_disagree": 0,
+      "funded_amount_differs": 0,
+      "sampled_loans": 12000
+    }
+  },
+  "multiplier_from_validation": 1.6299165135790568,
+  "decision_2014": {
+    "validation_brier_reduced": true,
+    "validation_selection_gap_reduced": true,
+    "supports_rate_model": true,
+    "validation_brier": {
+      "change": -0.0013251188319024821,
+      "interval_95pct": [
+        -0.0015281128775926508,
+        -0.0011221247862123135
+      ]
+    },
+    "validation_portfolio": {
+      "realised_net_value": {
+        "change": 106643.52575237257,
+        "interval_95pct": [
+          -39517.75422907667,
+          243107.89829925977
+        ]
+      },
+      "selection_gap": {
+        "change": -0.030136859865680335,
+        "interval_95pct": [
+          -0.04227787022769598,
+          -0.01776079022759558
+        ]
+      }
+    },
+    "validation_selection_gaps": {
+      "published": 0.07500588921789457,
+      "with_rate": 0.044869029352214235,
+      "rate_only": 0.056070046293728526
+    }
+  },
+  "classification": {
+    "published": {
+      "validation": {
+        "log_loss": 0.3882629086262569,
+        "ks": 0.2287990897882799,
+        "gini": 0.3150866016352887,
+        "brier": 0.11686844562052383,
+        "mean_prediction": 0.13378230056297596,
+        "observed": 0.141256966285935,
+        "charge_offs_in_riskiest_tenth": 0.189375
+      },
+      "test": {
+        "log_loss": 0.40160214269852434,
+        "ks": 0.22870753266915805,
+        "gini": 0.3177958114432444,
+        "brier": 0.1220423596133602,
+        "mean_prediction": 0.1303384253931193,
+        "observed": 0.14883640337073487,
+        "charge_offs_in_riskiest_tenth": 0.19199790919242557
+      }
+    },
+    "with_rate": {
+      "validation": {
+        "log_loss": 0.3831542204228786,
+        "ks": 0.2592097994843539,
+        "gini": 0.35930978020786464,
+        "brier": 0.11554332678862132,
+        "mean_prediction": 0.1270512371584801,
+        "observed": 0.141256966285935,
+        "charge_offs_in_riskiest_tenth": 0.208359375
+      },
+      "test": {
+        "log_loss": 0.3984098296053171,
+        "ks": 0.26436984509389927,
+        "gini": 0.367079111335852,
+        "brier": 0.12103244268758982,
+        "mean_prediction": 0.11679013232224468,
+        "observed": 0.14883640337073487,
+        "charge_offs_in_riskiest_tenth": 0.2126208748128965
+      }
+    },
+    "rate_only": {
+      "validation": {
+        "log_loss": 0.38914471355191593,
+        "ks": 0.24769039046938257,
+        "gini": 0.3341527581443169,
+        "brier": 0.11711819608867682,
+        "mean_prediction": 0.12384216786241738,
+        "observed": 0.141256966285935,
+        "charge_offs_in_riskiest_tenth": 0.1909375
+      },
+      "test": {
+        "log_loss": 0.4042437115354079,
+        "ks": 0.26212168175913286,
+        "gini": 0.35682191213194203,
+        "brier": 0.12271008008742947,
+        "mean_prediction": 0.1109659652619091,
+        "observed": 0.14883640337073487,
+        "charge_offs_in_riskiest_tenth": 0.20492290147069306
+      }
+    }
+  },
+  "portfolios": {
+    "published": {
+      "validation": {
+        "optimiser": {
+          "loans": 1488.0,
+          "capital": 18723725.0,
+          "predicted_charge_offs": 182.7272866949197,
+          "observed_charge_offs": 277.0,
+          "predicted_charged_capital": 2229485.356903677,
+          "observed_charged_capital": 3633875.0,
+          "expected_loss": 1337691.2141422061,
+          "loss_at_assumed_rate": 2180325.0,
+          "realised_charge_off_loss": 1340815.367699959,
+          "contractual_payments_repaid": 18958353.84,
+          "received_from_repaid": 18075553.114934076,
+          "expected_net_value": 1276589.7001950033,
+          "realised_net_value": 135902.7472341138,
+          "unallocated_cost_on_charge_offs": 363387.5,
+          "predicted_rate": 0.12280059589712346,
+          "observed_rate": 0.18615591397849462,
+          "predicted_rate_capital_weighted": 0.11907274631002522,
+          "observed_rate_capital_weighted": 0.1940786355279198,
+          "realised_loss_rate": 0.36897674457705865,
+          "repaid_cash_share": 0.9534347373977526,
+          "loss_limit": 1872393.75,
+          "months_realised_loss_over_limit": 0
+        },
+        "all_candidates": {
+          "loans": 6000.0,
+          "capital": 74895750.0,
+          "predicted_charge_offs": 793.6067276327365,
+          "observed_charge_offs": 840.0,
+          "predicted_charged_capital": 9397711.98472103,
+          "observed_charged_capital": 10385375.0,
+          "expected_loss": 5638627.190832619,
+          "loss_at_assumed_rate": 6231225.0,
+          "realised_charge_off_loss": 3778820.3584998455,
+          "contractual_payments_repaid": 76669882.2,
+          "received_from_repaid": 74266505.84860961,
+          "expected_net_value": 386703.9762641291,
+          "realised_net_value": -473727.00989024685,
+          "unallocated_cost_on_charge_offs": 1038537.5,
+          "predicted_rate": 0.1322677879387894,
+          "observed_rate": 0.14,
+          "predicted_rate_capital_weighted": 0.12547723982630563,
+          "observed_rate_capital_weighted": 0.13866441019684028,
+          "realised_loss_rate": 0.3638597892228105,
+          "repaid_cash_share": 0.9686529275586863,
+          "loss_limit": 1872393.75,
+          "months_realised_loss_over_limit": 6
+        },
+        "lowest_risk": {
+          "loans": 1394.0,
+          "capital": 18721525.0,
+          "predicted_charge_offs": 117.99701772413309,
+          "observed_charge_offs": 147.0,
+          "predicted_charged_capital": 1564236.0467182454,
+          "observed_charged_capital": 2104875.0,
+          "expected_loss": 938541.6280309472,
+          "loss_at_assumed_rate": 1262925.0,
+          "realised_charge_off_loss": 805852.027299966,
+          "contractual_payments_repaid": 19960093.8,
+          "received_from_repaid": 19226204.004922643,
+          "expected_net_value": 827102.1529356732,
+          "realised_net_value": 142036.97762267478,
+          "unallocated_cost_on_charge_offs": 210487.5,
+          "predicted_rate": 0.08464635417800077,
+          "observed_rate": 0.1054519368723099,
+          "predicted_rate_capital_weighted": 0.08355281136116023,
+          "observed_rate_capital_weighted": 0.11243074482447343,
+          "realised_loss_rate": 0.3828503009917292,
+          "repaid_cash_share": 0.9632321469813254,
+          "loss_limit": 1872393.75,
+          "months_realised_loss_over_limit": 0
+        },
+        "highest_expected_value": {
+          "loans": 989.0,
+          "capital": 18722600.0,
+          "predicted_charge_offs": 116.65286209283319,
+          "observed_charge_offs": 187.0,
+          "predicted_charged_capital": 2167119.590230126,
+          "observed_charged_capital": 3353100.0,
+          "expected_loss": 1300271.7541380755,
+          "loss_at_assumed_rate": 2011860.0,
+          "realised_charge_off_loss": 1258990.6048999755,
+          "contractual_payments_repaid": 19168865.64,
+          "received_from_repaid": 18355697.817020603,
+          "expected_net_value": 1185561.5662520512,
+          "realised_net_value": 190257.21212062796,
+          "unallocated_cost_on_charge_offs": 335310.0,
+          "predicted_rate": 0.11795031556403761,
+          "observed_rate": 0.1890798786653185,
+          "predicted_rate_capital_weighted": 0.11574885914510409,
+          "observed_rate_capital_weighted": 0.1790937156164208,
+          "realised_loss_rate": 0.3754706405714042,
+          "repaid_cash_share": 0.9575787196670341,
+          "loss_limit": 1872393.75,
+          "months_realised_loss_over_limit": 0
+        }
+      },
+      "test": {
+        "optimiser": {
+          "loans": 2934.0,
+          "capital": 38676625.0,
+          "predicted_charge_offs": 355.76330942565687,
+          "observed_charge_offs": 551.0,
+          "predicted_charged_capital": 4581928.600931659,
+          "observed_charged_capital": 7145700.0,
+          "expected_loss": 2749157.160558995,
+          "loss_at_assumed_rate": 4287420.0,
+          "realised_charge_off_loss": 2859997.29199996,
+          "contractual_payments_repaid": 39154883.76,
+          "received_from_repaid": 37276597.09136981,
+          "expected_net_value": 2158214.719897663,
+          "realised_net_value": -267417.70063015603,
+          "unallocated_cost_on_charge_offs": 714570.0,
+          "predicted_rate": 0.12125538835230296,
+          "observed_rate": 0.18779822767552828,
+          "predicted_rate_capital_weighted": 0.11846764294794748,
+          "observed_rate_capital_weighted": 0.18475500382983262,
+          "realised_loss_rate": 0.40024032523055264,
+          "repaid_cash_share": 0.9520293131211127,
+          "loss_limit": 3867847.5,
+          "months_realised_loss_over_limit": 0
+        },
+        "all_candidates": {
+          "loans": 12000.0,
+          "capital": 154713900.0,
+          "predicted_charge_offs": 1577.9199670337903,
+          "observed_charge_offs": 1735.0,
+          "predicted_charged_capital": 19223323.061919775,
+          "observed_charged_capital": 21123425.0,
+          "expected_loss": 11533993.837151865,
+          "loss_at_assumed_rate": 12674055.0,
+          "realised_charge_off_loss": 8314756.137700555,
+          "contractual_payments_repaid": 157017232.79999998,
+          "received_from_repaid": 152334322.94687065,
+          "expected_net_value": -913183.2468424595,
+          "realised_net_value": -2929955.690829886,
+          "unallocated_cost_on_charge_offs": 2112342.5,
+          "predicted_rate": 0.13149333058614918,
+          "observed_rate": 0.14458333333333334,
+          "predicted_rate_capital_weighted": 0.12425078200420114,
+          "observed_rate_capital_weighted": 0.1365321732565723,
+          "realised_loss_rate": 0.3936272710368018,
+          "repaid_cash_share": 0.9701758222991093,
+          "loss_limit": 3867847.5,
+          "months_realised_loss_over_limit": 12
+        },
+        "lowest_risk": {
+          "loans": 2821.0,
+          "capital": 38673450.0,
+          "predicted_charge_offs": 255.2862798728437,
+          "observed_charge_offs": 357.0,
+          "predicted_charged_capital": 3443741.219078008,
+          "observed_charged_capital": 4974475.0,
+          "expected_loss": 2066244.731446805,
+          "loss_at_assumed_rate": 2984685.0,
+          "realised_charge_off_loss": 2017409.2033999348,
+          "contractual_payments_repaid": 40500088.92,
+          "received_from_repaid": 38899043.184549704,
+          "expected_net_value": 1582061.9436291782,
+          "realised_net_value": -187238.518850231,
+          "unallocated_cost_on_charge_offs": 497447.5,
+          "predicted_rate": 0.09049495918923917,
+          "observed_rate": 0.12655086848635236,
+          "predicted_rate_capital_weighted": 0.08904665136102437,
+          "observed_rate_capital_weighted": 0.1286276502354975,
+          "realised_loss_rate": 0.4055521845822795,
+          "repaid_cash_share": 0.9604680933265888,
+          "loss_limit": 3867847.5,
+          "months_realised_loss_over_limit": 0
+        },
+        "highest_expected_value": {
+          "loans": 2242.0,
+          "capital": 38675750.0,
+          "predicted_charge_offs": 266.7351136667994,
+          "observed_charge_offs": 427.0,
+          "predicted_charged_capital": 4532224.6702333195,
+          "observed_charged_capital": 6811800.0,
+          "expected_loss": 2719334.8021399914,
+          "loss_at_assumed_rate": 4087080.0,
+          "realised_charge_off_loss": 2731083.809200013,
+          "contractual_payments_repaid": 39444786.36,
+          "received_from_repaid": 37612347.921922065,
+          "expected_net_value": 2076095.7054229127,
+          "realised_net_value": -169080.88727794721,
+          "unallocated_cost_on_charge_offs": 681180.0,
+          "predicted_rate": 0.11897195078804612,
+          "observed_rate": 0.1904549509366637,
+          "predicted_rate_capital_weighted": 0.11718517857399842,
+          "observed_rate_capital_weighted": 0.17612586698383353,
+          "realised_loss_rate": 0.4009342331248735,
+          "repaid_cash_share": 0.9535442169377253,
+          "loss_limit": 3867847.5,
+          "months_realised_loss_over_limit": 0
+        }
+      }
+    },
+    "published_with_multiplier": {
+      "test": {
+        "optimiser": {
+          "loans": 1325.0,
+          "capital": 18284125.0,
+          "predicted_charge_offs": 196.51763164037686,
+          "observed_charge_offs": 217.0,
+          "predicted_charged_capital": 2684225.0155682894,
+          "observed_charged_capital": 3015000.0,
+          "expected_loss": 1610535.0093409738,
+          "loss_at_assumed_rate": 1809000.0,
+          "realised_charge_off_loss": 1216198.8301999078,
+          "contractual_payments_repaid": 18875570.04,
+          "received_from_repaid": 17895078.40812459,
+          "expected_net_value": 552704.4884235045,
+          "realised_net_value": -117157.92207531947,
+          "unallocated_cost_on_charge_offs": 301500.0,
+          "predicted_rate": 0.14831519369085047,
+          "observed_rate": 0.16377358490566038,
+          "predicted_rate_capital_weighted": 0.1468063150721344,
+          "observed_rate_capital_weighted": 0.1648971443807128,
+          "realised_loss_rate": 0.40338269658371734,
+          "repaid_cash_share": 0.948054992257314,
+          "loss_limit": 3867847.5,
+          "months_realised_loss_over_limit": 0
+        },
+        "all_candidates": {
+          "loans": 12000.0,
+          "capital": 154713900.0,
+          "predicted_charge_offs": 2571.877811374495,
+          "observed_charge_offs": 1735.0,
+          "predicted_charged_capital": 31332411.70448815,
+          "observed_charged_capital": 21123425.0,
+          "expected_loss": 18799447.022692893,
+          "loss_at_assumed_rate": 12674055.0,
+          "realised_charge_off_loss": 8314756.137700555,
+          "contractual_payments_repaid": 157017232.79999998,
+          "received_from_repaid": 152334322.94687065,
+          "expected_net_value": -9396286.652774151,
+          "realised_net_value": -2929955.690829886,
+          "unallocated_cost_on_charge_offs": 2112342.5,
+          "predicted_rate": 0.2143231509478746,
+          "observed_rate": 0.14458333333333334,
+          "predicted_rate_capital_weighted": 0.20251840141375888,
+          "observed_rate_capital_weighted": 0.1365321732565723,
+          "realised_loss_rate": 0.3936272710368018,
+          "repaid_cash_share": 0.9701758222991093,
+          "loss_limit": 3867847.5,
+          "months_realised_loss_over_limit": 12
+        },
+        "lowest_risk": {
+          "loans": 1325.0,
+          "capital": 18284125.0,
+          "predicted_charge_offs": 196.51763164037686,
+          "observed_charge_offs": 217.0,
+          "predicted_charged_capital": 2684225.0155682894,
+          "observed_charged_capital": 3015000.0,
+          "expected_loss": 1610535.0093409738,
+          "loss_at_assumed_rate": 1809000.0,
+          "realised_charge_off_loss": 1216198.8301999078,
+          "contractual_payments_repaid": 18875570.04,
+          "received_from_repaid": 17895078.40812459,
+          "expected_net_value": 552704.4884235045,
+          "realised_net_value": -117157.92207531947,
+          "unallocated_cost_on_charge_offs": 301500.0,
+          "predicted_rate": 0.14831519369085047,
+          "observed_rate": 0.16377358490566038,
+          "predicted_rate_capital_weighted": 0.1468063150721344,
+          "observed_rate_capital_weighted": 0.1648971443807128,
+          "realised_loss_rate": 0.40338269658371734,
+          "repaid_cash_share": 0.948054992257314,
+          "loss_limit": 3867847.5,
+          "months_realised_loss_over_limit": 0
+        },
+        "highest_expected_value": {
+          "loans": 1325.0,
+          "capital": 18284125.0,
+          "predicted_charge_offs": 196.51763164037686,
+          "observed_charge_offs": 217.0,
+          "predicted_charged_capital": 2684225.0155682894,
+          "observed_charged_capital": 3015000.0,
+          "expected_loss": 1610535.0093409738,
+          "loss_at_assumed_rate": 1809000.0,
+          "realised_charge_off_loss": 1216198.8301999078,
+          "contractual_payments_repaid": 18875570.04,
+          "received_from_repaid": 17895078.40812459,
+          "expected_net_value": 552704.4884235045,
+          "realised_net_value": -117157.92207531947,
+          "unallocated_cost_on_charge_offs": 301500.0,
+          "predicted_rate": 0.14831519369085047,
+          "observed_rate": 0.16377358490566038,
+          "predicted_rate_capital_weighted": 0.1468063150721344,
+          "observed_rate_capital_weighted": 0.1648971443807128,
+          "realised_loss_rate": 0.40338269658371734,
+          "repaid_cash_share": 0.948054992257314,
+          "loss_limit": 3867847.5,
+          "months_realised_loss_over_limit": 0
+        }
+      }
+    },
+    "with_rate": {
+      "validation": {
+        "optimiser": {
+          "loans": 1393.0,
+          "capital": 18723400.0,
+          "predicted_charge_offs": 178.29053702788917,
+          "observed_charge_offs": 232.0,
+          "predicted_charged_capital": 2317824.215826752,
+          "observed_charged_capital": 3157925.0,
+          "expected_loss": 1390694.5294960511,
+          "loss_at_assumed_rate": 1894755.0,
+          "realised_charge_off_loss": 1148796.8258999048,
+          "contractual_payments_repaid": 19306437.12,
+          "received_from_repaid": 18513365.59888639,
+          "expected_net_value": 929840.8635765746,
+          "realised_net_value": 242546.27298648638,
+          "unallocated_cost_on_charge_offs": 315792.5,
+          "predicted_rate": 0.12799033526768785,
+          "observed_rate": 0.1665470208183776,
+          "predicted_rate_capital_weighted": 0.12379291238913617,
+          "observed_rate_capital_weighted": 0.1686619417413504,
+          "realised_loss_rate": 0.3637821752891233,
+          "repaid_cash_share": 0.9589219120967665,
+          "loss_limit": 1872393.75,
+          "months_realised_loss_over_limit": 0
+        },
+        "all_candidates": {
+          "loans": 6000.0,
+          "capital": 74895750.0,
+          "predicted_charge_offs": 755.3784015315066,
+          "observed_charge_offs": 840.0,
+          "predicted_charged_capital": 8842366.302766344,
+          "observed_charged_capital": 10385375.0,
+          "expected_loss": 5305419.781659805,
+          "loss_at_assumed_rate": 6231225.0,
+          "realised_charge_off_loss": 3778820.3584998455,
+          "contractual_payments_repaid": 76669882.2,
+          "received_from_repaid": 74266505.84860961,
+          "expected_net_value": 656835.6532658201,
+          "realised_net_value": -473727.00989024685,
+          "unallocated_cost_on_charge_offs": 1038537.5,
+          "predicted_rate": 0.1258964002552511,
+          "observed_rate": 0.14,
+          "predicted_rate_capital_weighted": 0.11806232400057871,
+          "observed_rate_capital_weighted": 0.13866441019684028,
+          "realised_loss_rate": 0.3638597892228105,
+          "repaid_cash_share": 0.9686529275586863,
+          "loss_limit": 1872393.75,
+          "months_realised_loss_over_limit": 6
+        },
+        "lowest_risk": {
+          "loans": 1290.0,
+          "capital": 18721800.0,
+          "predicted_charge_offs": 95.0018325581105,
+          "observed_charge_offs": 118.0,
+          "predicted_charged_capital": 1358917.304621473,
+          "observed_charged_capital": 1693900.0,
+          "expected_loss": 815350.3827728837,
+          "loss_at_assumed_rate": 1016340.0,
+          "realised_charge_off_loss": 564941.8760000131,
+          "contractual_payments_repaid": 19984752.72,
+          "received_from_repaid": 19411462.156868685,
+          "expected_net_value": 469276.7558331629,
+          "realised_net_value": 115830.28086867202,
+          "unallocated_cost_on_charge_offs": 169390.0,
+          "predicted_rate": 0.07364483144039573,
+          "observed_rate": 0.09147286821705426,
+          "predicted_rate_capital_weighted": 0.07258475705442174,
+          "observed_rate_capital_weighted": 0.0904774113600188,
+          "realised_loss_rate": 0.3335154826140936,
+          "repaid_cash_share": 0.9713136023665889,
+          "loss_limit": 1872393.75,
+          "months_realised_loss_over_limit": 0
+        },
+        "highest_expected_value": {
+          "loans": 844.0,
+          "capital": 18722750.0,
+          "predicted_charge_offs": 103.96096852497531,
+          "observed_charge_offs": 157.0,
+          "predicted_charged_capital": 2261927.5459680012,
+          "observed_charged_capital": 3373875.0,
+          "expected_loss": 1357156.5275808005,
+          "loss_at_assumed_rate": 2024325.0,
+          "realised_charge_off_loss": 1212666.1586998268,
+          "contractual_payments_repaid": 18918432.0,
+          "received_from_repaid": 18216866.753394254,
+          "expected_net_value": 848064.8508076649,
+          "realised_net_value": 120438.0946944268,
+          "unallocated_cost_on_charge_offs": 337387.5,
+          "predicted_rate": 0.12317650299167691,
+          "observed_rate": 0.18601895734597157,
+          "predicted_rate_capital_weighted": 0.1208117154781216,
+          "observed_rate_capital_weighted": 0.1802018934184348,
+          "realised_loss_rate": 0.35942830090024874,
+          "repaid_cash_share": 0.9629163111083547,
+          "loss_limit": 1872393.75,
+          "months_realised_loss_over_limit": 0
+        }
+      },
+      "test": {
+        "optimiser": {
+          "loans": 2785.0,
+          "capital": 38676125.0,
+          "predicted_charge_offs": 334.36411705983454,
+          "observed_charge_offs": 440.0,
+          "predicted_charged_capital": 4595489.177271832,
+          "observed_charged_capital": 5970050.0,
+          "expected_loss": 2757293.5063630985,
+          "loss_at_assumed_rate": 3582030.0,
+          "realised_charge_off_loss": 2397068.6687999987,
+          "contractual_payments_repaid": 40144662.35999999,
+          "received_from_repaid": 38366811.224035785,
+          "expected_net_value": 1619514.1778326018,
+          "realised_net_value": -6939.944764208805,
+          "unallocated_cost_on_charge_offs": 597005.0,
+          "predicted_rate": 0.12005892892633196,
+          "observed_rate": 0.15798922800718132,
+          "predicted_rate_capital_weighted": 0.11881979327742455,
+          "observed_rate_capital_weighted": 0.1543600864874648,
+          "realised_loss_rate": 0.4015156772221336,
+          "repaid_cash_share": 0.955713884948858,
+          "loss_limit": 3867847.5,
+          "months_realised_loss_over_limit": 0
+        },
+        "all_candidates": {
+          "loans": 12000.0,
+          "capital": 154713900.0,
+          "predicted_charge_offs": 1415.2430453836243,
+          "observed_charge_offs": 1735.0,
+          "predicted_charged_capital": 16934448.246205863,
+          "observed_charged_capital": 21123425.0,
+          "expected_loss": 10160668.947723517,
+          "loss_at_assumed_rate": 12674055.0,
+          "realised_charge_off_loss": 8314756.137700555,
+          "contractual_payments_repaid": 157017232.79999998,
+          "received_from_repaid": 152334322.94687065,
+          "expected_net_value": 413353.218553387,
+          "realised_net_value": -2929955.690829886,
+          "unallocated_cost_on_charge_offs": 2112342.5,
+          "predicted_rate": 0.11793692044863537,
+          "observed_rate": 0.14458333333333334,
+          "predicted_rate_capital_weighted": 0.10945654040267787,
+          "observed_rate_capital_weighted": 0.1365321732565723,
+          "realised_loss_rate": 0.3936272710368018,
+          "repaid_cash_share": 0.9701758222991093,
+          "loss_limit": 3867847.5,
+          "months_realised_loss_over_limit": 12
+        },
+        "lowest_risk": {
+          "loans": 2608.0,
+          "capital": 38674400.0,
+          "predicted_charge_offs": 189.028136361769,
+          "observed_charge_offs": 267.0,
+          "predicted_charged_capital": 2712298.1350549893,
+          "observed_charged_capital": 3753650.0,
+          "expected_loss": 1627378.8810329936,
+          "loss_at_assumed_rate": 2252190.0,
+          "realised_charge_off_loss": 1429855.8839001164,
+          "contractual_payments_repaid": 40798045.44,
+          "received_from_repaid": 39598206.55374192,
+          "expected_net_value": 830024.7770351246,
+          "realised_net_value": -244474.33015819936,
+          "unallocated_cost_on_charge_offs": 375365.0,
+          "predicted_rate": 0.07248011363564762,
+          "observed_rate": 0.10237730061349694,
+          "predicted_rate_capital_weighted": 0.07013161510081577,
+          "observed_rate_capital_weighted": 0.09705774362368906,
+          "realised_loss_rate": 0.38092413621411597,
+          "repaid_cash_share": 0.9705907752854819,
+          "loss_limit": 3867847.5,
+          "months_realised_loss_over_limit": 0
+        },
+        "highest_expected_value": {
+          "loans": 1869.0,
+          "capital": 38673550.0,
+          "predicted_charge_offs": 219.24019948878785,
+          "observed_charge_offs": 299.0,
+          "predicted_charged_capital": 4539698.123662733,
+          "observed_charged_capital": 5976050.0,
+          "expected_loss": 2723818.8741976386,
+          "loss_at_assumed_rate": 3585630.0,
+          "realised_charge_off_loss": 2362020.6046000435,
+          "contractual_payments_repaid": 40001672.88,
+          "received_from_repaid": 38312382.8285586,
+          "expected_net_value": 1510042.562542958,
+          "realised_net_value": -16887.776041450066,
+          "unallocated_cost_on_charge_offs": 597605.0,
+          "predicted_rate": 0.11730347752209087,
+          "observed_rate": 0.15997859818084537,
+          "predicted_rate_capital_weighted": 0.11738508938700307,
+          "observed_rate_capital_weighted": 0.1545255090365379,
+          "realised_loss_rate": 0.39524779822793377,
+          "repaid_cash_share": 0.9577695148773138,
+          "loss_limit": 3867847.5,
+          "months_realised_loss_over_limit": 0
+        }
+      }
+    },
+    "rate_only": {
+      "validation": {
+        "optimiser": {
+          "loans": 1602.0,
+          "capital": 18723800.0,
+          "predicted_charge_offs": 266.14620654012765,
+          "observed_charge_offs": 322.0,
+          "predicted_charged_capital": 3113405.667205486,
+          "observed_charged_capital": 4163250.0,
+          "expected_loss": 1868043.400323292,
+          "loss_at_assumed_rate": 2497950.0,
+          "realised_charge_off_loss": 1479064.6384998932,
+          "contractual_payments_repaid": 18295234.56,
+          "received_from_repaid": 17494303.403755017,
+          "expected_net_value": 575484.6038510016,
+          "realised_net_value": -1366.2347448771761,
+          "unallocated_cost_on_charge_offs": 416325.0,
+          "predicted_rate": 0.16613371194764523,
+          "observed_rate": 0.2009987515605493,
+          "predicted_rate_capital_weighted": 0.1662806517483356,
+          "observed_rate_capital_weighted": 0.22235069804206412,
+          "realised_loss_rate": 0.355266832042249,
+          "repaid_cash_share": 0.9562218700384357,
+          "loss_limit": 1872393.75,
+          "months_realised_loss_over_limit": 1
+        },
+        "all_candidates": {
+          "loans": 6000.0,
+          "capital": 74895750.0,
+          "predicted_charge_offs": 741.3592926539353,
+          "observed_charge_offs": 840.0,
+          "predicted_charged_capital": 8965425.22216945,
+          "observed_charged_capital": 10385375.0,
+          "expected_loss": 5379255.13330167,
+          "loss_at_assumed_rate": 6231225.0,
+          "realised_charge_off_loss": 3778820.3584998455,
+          "contractual_payments_repaid": 76669882.2,
+          "received_from_repaid": 74266505.84860961,
+          "expected_net_value": 593505.0523329146,
+          "realised_net_value": -473727.00989024685,
+          "unallocated_cost_on_charge_offs": 1038537.5,
+          "predicted_rate": 0.12355988210898922,
+          "observed_rate": 0.14,
+          "predicted_rate_capital_weighted": 0.11970539345916757,
+          "observed_rate_capital_weighted": 0.13866441019684028,
+          "realised_loss_rate": 0.3638597892228105,
+          "repaid_cash_share": 0.9686529275586863,
+          "loss_limit": 1872393.75,
+          "months_realised_loss_over_limit": 6
+        },
+        "lowest_risk": {
+          "loans": 1572.0,
+          "capital": 18721425.0,
+          "predicted_charge_offs": 166.77213165901975,
+          "observed_charge_offs": 200.0,
+          "predicted_charged_capital": 1974300.8459969824,
+          "observed_charged_capital": 2299650.0,
+          "expected_loss": 1184580.5075981894,
+          "loss_at_assumed_rate": 1379790.0,
+          "realised_charge_off_loss": 829280.581800025,
+          "contractual_payments_repaid": 19493029.439999998,
+          "received_from_repaid": 18925236.23875636,
+          "expected_net_value": 270344.8614987155,
+          "realised_net_value": 32003.156956332983,
+          "unallocated_cost_on_charge_offs": 229965.0,
+          "predicted_rate": 0.10608914227673012,
+          "observed_rate": 0.1272264631043257,
+          "predicted_rate_capital_weighted": 0.10545676122394436,
+          "observed_rate_capital_weighted": 0.12283520084608944,
+          "realised_loss_rate": 0.36061165038159065,
+          "repaid_cash_share": 0.9708719877025108,
+          "loss_limit": 1872393.75,
+          "months_realised_loss_over_limit": 0
+        },
+        "highest_expected_value": {
+          "loans": 791.0,
+          "capital": 18721700.0,
+          "predicted_charge_offs": 123.55869320160957,
+          "observed_charge_offs": 159.0,
+          "predicted_charged_capital": 2902718.2144029182,
+          "observed_charged_capital": 3669900.0,
+          "expected_loss": 1741630.9286417507,
+          "loss_at_assumed_rate": 2201940.0,
+          "realised_charge_off_loss": 1316641.5054999269,
+          "contractual_payments_repaid": 18700149.96,
+          "received_from_repaid": 17981809.594210755,
+          "expected_net_value": 516088.57581906795,
+          "realised_net_value": 108188.08871082898,
+          "unallocated_cost_on_charge_offs": 366990.0,
+          "predicted_rate": 0.15620568040658606,
+          "observed_rate": 0.20101137800252844,
+          "predicted_rate_capital_weighted": 0.15504565367476875,
+          "observed_rate_capital_weighted": 0.1960238653541078,
+          "realised_loss_rate": 0.3587676790920534,
+          "repaid_cash_share": 0.9615863847441978,
+          "loss_limit": 1872393.75,
+          "months_realised_loss_over_limit": 1
+        }
+      },
+      "test": {
+        "optimiser": {
+          "loans": 3222.0,
+          "capital": 38678075.0,
+          "predicted_charge_offs": 529.6457000340401,
+          "observed_charge_offs": 756.0,
+          "predicted_charged_capital": 6404302.017764376,
+          "observed_charged_capital": 8938175.0,
+          "expected_loss": 3842581.2106586257,
+          "loss_at_assumed_rate": 5362905.0,
+          "realised_charge_off_loss": 3533554.4696001373,
+          "contractual_payments_repaid": 37295412.480000004,
+          "received_from_repaid": 35565960.16816215,
+          "expected_net_value": 1148932.3549093967,
+          "realised_net_value": -681484.3014379835,
+          "unallocated_cost_on_charge_offs": 893817.5,
+          "predicted_rate": 0.16438414029610185,
+          "observed_rate": 0.2346368715083799,
+          "predicted_rate_capital_weighted": 0.16557964732640845,
+          "observed_rate_capital_weighted": 0.23109151631770714,
+          "realised_loss_rate": 0.395332880548897,
+          "repaid_cash_share": 0.9536282830290378,
+          "loss_limit": 3867847.5,
+          "months_realised_loss_over_limit": 4
+        },
+        "all_candidates": {
+          "loans": 12000.0,
+          "capital": 154713900.0,
+          "predicted_charge_offs": 1341.151328783156,
+          "observed_charge_offs": 1735.0,
+          "predicted_charged_capital": 16846432.110347286,
+          "observed_charged_capital": 21123425.0,
+          "expected_loss": 10107859.266208373,
+          "loss_at_assumed_rate": 12674055.0,
+          "realised_charge_off_loss": 8314756.137700555,
+          "contractual_payments_repaid": 157017232.79999998,
+          "received_from_repaid": 152334322.94687065,
+          "expected_net_value": 579059.9945125876,
+          "realised_net_value": -2929955.690829886,
+          "unallocated_cost_on_charge_offs": 2112342.5,
+          "predicted_rate": 0.11176261073192967,
+          "observed_rate": 0.14458333333333334,
+          "predicted_rate_capital_weighted": 0.10888764429277063,
+          "observed_rate_capital_weighted": 0.1365321732565723,
+          "realised_loss_rate": 0.3936272710368018,
+          "repaid_cash_share": 0.9701758222991093,
+          "loss_limit": 3867847.5,
+          "months_realised_loss_over_limit": 12
+        },
+        "lowest_risk": {
+          "loans": 3167.0,
+          "capital": 38674575.0,
+          "predicted_charge_offs": 324.0839558146343,
+          "observed_charge_offs": 423.0,
+          "predicted_charged_capital": 3942006.956352349,
+          "observed_charged_capital": 5026750.0,
+          "expected_loss": 2365204.1738114087,
+          "loss_at_assumed_rate": 3016050.0,
+          "realised_charge_off_loss": 1974358.748600109,
+          "contractual_payments_repaid": 39768915.96,
+          "received_from_repaid": 38594770.47469336,
+          "expected_net_value": 479382.8640280387,
+          "realised_net_value": -392195.77390674787,
+          "unallocated_cost_on_charge_offs": 502675.0,
+          "predicted_rate": 0.10233153009619018,
+          "observed_rate": 0.13356488790653614,
+          "predicted_rate_capital_weighted": 0.10192760893564697,
+          "observed_rate_capital_weighted": 0.12997557180654215,
+          "realised_loss_rate": 0.39277042793059314,
+          "repaid_cash_share": 0.9704757985737501,
+          "loss_limit": 3867847.5,
+          "months_realised_loss_over_limit": 0
+        },
+        "highest_expected_value": {
+          "loans": 1746.0,
+          "capital": 38676775.0,
+          "predicted_charge_offs": 271.2384562103311,
+          "observed_charge_offs": 359.0,
+          "predicted_charged_capital": 5941749.714897099,
+          "observed_charged_capital": 7520700.0,
+          "expected_loss": 3565049.8289382607,
+          "loss_at_assumed_rate": 4512420.0,
+          "realised_charge_off_loss": 3052197.7357002115,
+          "contractual_payments_repaid": 38608306.92,
+          "received_from_repaid": 36927091.63794493,
+          "expected_net_value": 1024424.4474160906,
+          "realised_net_value": -396788.5977552938,
+          "unallocated_cost_on_charge_offs": 752070.0,
+          "predicted_rate": 0.1553484858020224,
+          "observed_rate": 0.20561282932416952,
+          "predicted_rate_capital_weighted": 0.15362577968036628,
+          "observed_rate_capital_weighted": 0.19445002847315992,
+          "realised_loss_rate": 0.40583958085021493,
+          "repaid_cash_share": 0.9564545711486726,
+          "loss_limit": 3867847.5,
+          "months_realised_loss_over_limit": 1
+        }
+      }
+    }
+  },
+  "test_price_bands": {
+    "published": [
+      {
+        "band": 1,
+        "loans": 2580,
+        "mean_payments_per_dollar": 1.1079760159083283,
+        "predicted": 0.07696787466303621,
+        "observed": 0.050775193798449615
+      },
+      {
+        "band": 2,
+        "loans": 2257,
+        "mean_payments_per_dollar": 1.1418392768862398,
+        "predicted": 0.11232228369361776,
+        "observed": 0.09836065573770492
+      },
+      {
+        "band": 3,
+        "loans": 2494,
+        "mean_payments_per_dollar": 1.1835951493533414,
+        "predicted": 0.13484016744390317,
+        "observed": 0.136327185244587
+      },
+      {
+        "band": 4,
+        "loans": 2269,
+        "mean_payments_per_dollar": 1.2156619260426091,
+        "predicted": 0.15408168180867246,
+        "observed": 0.1736447774349934
+      },
+      {
+        "band": 5,
+        "loans": 2400,
+        "mean_payments_per_dollar": 1.2820485178699037,
+        "predicted": 0.18330364269903726,
+        "observed": 0.27
+      }
+    ],
+    "with_rate": [
+      {
+        "band": 1,
+        "loans": 2580,
+        "mean_payments_per_dollar": 1.1079760159083283,
+        "predicted": 0.04541559875607858,
+        "observed": 0.050775193798449615
+      },
+      {
+        "band": 2,
+        "loans": 2257,
+        "mean_payments_per_dollar": 1.1418392768862398,
+        "predicted": 0.0795174366643616,
+        "observed": 0.09836065573770492
+      },
+      {
+        "band": 3,
+        "loans": 2494,
+        "mean_payments_per_dollar": 1.1835951493533414,
+        "predicted": 0.10817421756286644,
+        "observed": 0.136327185244587
+      },
+      {
+        "band": 4,
+        "loans": 2269,
+        "mean_payments_per_dollar": 1.2156619260426091,
+        "predicted": 0.14166051790945636,
+        "observed": 0.1736447774349934
+      },
+      {
+        "band": 5,
+        "loans": 2400,
+        "mean_payments_per_dollar": 1.2820485178699037,
+        "predicted": 0.21974405512630513,
+        "observed": 0.27
+      }
+    ],
+    "rate_only": [
+      {
+        "band": 1,
+        "loans": 2580,
+        "mean_payments_per_dollar": 1.1079760159083283,
+        "predicted": 0.06013498113318937,
+        "observed": 0.050775193798449615
+      },
+      {
+        "band": 2,
+        "loans": 2257,
+        "mean_payments_per_dollar": 1.1418392768862398,
+        "predicted": 0.07687086111806013,
+        "observed": 0.09836065573770492
+      },
+      {
+        "band": 3,
+        "loans": 2494,
+        "mean_payments_per_dollar": 1.1835951493533414,
+        "predicted": 0.10285587063167798,
+        "observed": 0.136327185244587
+      },
+      {
+        "band": 4,
+        "loans": 2269,
+        "mean_payments_per_dollar": 1.2156619260426091,
+        "predicted": 0.12724012259223755,
+        "observed": 0.1736447774349934
+      },
+      {
+        "band": 5,
+        "loans": 2400,
+        "mean_payments_per_dollar": 1.2820485178699037,
+        "predicted": 0.19469798516619763,
+        "observed": 0.27
+      }
+    ]
+  },
+  "test_change_from_published": {
+    "with_rate": {
+      "realised_net_value": {
+        "change": 260477.7558659472,
+        "interval_95pct": [
+          -13568.446126846753,
+          539444.9352054637
+        ]
+      },
+      "selection_gap": {
+        "change": -0.030747067671844888,
+        "interval_95pct": [
+          -0.04441375796558499,
+          -0.01653852612876874
+        ]
+      }
+    },
+    "rate_only": {
+      "realised_net_value": {
+        "change": -414066.6008078275,
+        "interval_95pct": [
+          -742492.68168719,
+          -68580.50576308559
+        ]
+      },
+      "selection_gap": {
+        "change": -0.0007754918905865105,
+        "interval_95pct": [
+          -0.012164560962096442,
+          0.009442198216807404
+        ]
+      }
+    },
+    "published_with_multiplier": {
+      "realised_net_value": {
+        "change": 150259.77855483655,
+        "interval_95pct": [
+          -135340.43640677014,
+          466811.4709707295
+        ]
+      },
+      "selection_gap": {
+        "change": -0.0481965315733068,
+        "interval_95pct": [
+          -0.06283237265625113,
+          -0.033507369068731224
+        ]
+      }
+    }
+  },
+  "bootstrap": {
+    "unit": "issue month",
+    "replicates": 10000,
+    "seed": 42
+  }
+}

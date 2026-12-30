@@ -1,11 +1,15 @@
+import json
 import unittest
+from pathlib import Path
 
 import numpy as np
 
-from credit_risk.forecast import History, evaluate, forecast, hazards
+from credit_risk.forecast import History, evaluate, forecast, hazards, run
 from credit_risk.outcomes import month_name, month_number
+from credit_risk.vintage import analyse
 
 START = month_number('2008-01')
+REPORTS = Path(__file__).parents[1] / 'reports'
 
 
 def triangle(index, cohorts=96, loans=1000, growth=.04, seed=0):
@@ -47,12 +51,32 @@ class ForecastTest(unittest.TestCase):
         history.repaid[later] = 5
         self.assertEqual(before, forecast(history, origin, 3, lag))
 
-    def test_calendar_pattern_improves_on_age_alone_only_when_there_is_one(self):
-        wave = lambda m: np.exp(.5 * np.sin(2 * np.pi * (m - START) / 60))
-        moving, _ = evaluate(History(triangle(wave)), START + 122, 3, 5)
-        self.assertLess(moving['change_in_error']['autoregression']['age_only']['interval_95pct'][1], 0)
-        steady, _ = evaluate(History(triangle(lambda m: 1)), START + 122, 3, 5)
-        self.assertGreaterEqual(steady['change_in_error']['autoregression']['age_only']['interval_95pct'][1], 0)
+    def test_gain_over_age_alone_is_large_only_with_a_calendar_pattern(self):
+        def gain(index):
+            result, _ = evaluate(History(triangle(index)), START + 122, 3, 5)
+            error = result['mean_absolute_error']
+            return 1 - error['autoregression'] / error['age_only']
+        self.assertGreater(gain(lambda m: np.exp(.5 * np.sin(2 * np.pi * (m - START) / 60))), .2)
+        self.assertLess(gain(lambda m: 1), .1)
+
+    def test_committed_results_can_be_regenerated(self):
+        def same(a, b):
+            if isinstance(a, dict):
+                self.assertEqual(a.keys(), b.keys())
+                for key in a:
+                    same(a[key], b[key])
+            elif isinstance(a, list):
+                self.assertEqual(len(a), len(b))
+                for x, y in zip(a, b):
+                    same(x, y)
+            elif isinstance(a, float):
+                self.assertAlmostEqual(a, b, places=9)
+            else:
+                self.assertEqual(a, b)
+        outcomes, vintage, result = [json.loads((REPORTS / f'{n}.json').read_text())
+                                     for n in ('loan_outcomes', 'vintage', 'forecast')]
+        same(vintage, analyse(outcomes))
+        same(result, run(outcomes))
 
 
 if __name__ == '__main__':

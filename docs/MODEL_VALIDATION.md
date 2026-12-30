@@ -38,8 +38,12 @@ A constant 12.7% prediction scores a Brier of 0.1272. Calling every loan repaid 
 
 ## What this does not show
 
-Training outcomes were not all known when the 2015 loans were issued, so this is a retrospective comparison and not a simulated deployment. `credit_risk.outcomes` will measure how much was knowable. The 2015 outcomes have now been studied closely, so any improved model needs fresh data for an untouched test.
+This is a retrospective comparison and not a simulated deployment. By December 2014 only 32% of development outcomes and 9% of calibration outcomes were known, assuming a five-month reporting delay. [Outcomes](../reports/loan_outcomes.json) The 2015 outcomes have now been studied closely, so any improved model needs fresh data for an untouched test.
 
 ## Costs of errors
 
-The F1 threshold is a classification summary and carries no financial meaning. The optimiser uses probabilities directly, so no approval threshold is applied. Realised financial cost comes from `credit_risk.backtest`, which awaits the real data.
+The F1 threshold is a classification summary and carries no financial meaning. The optimiser uses probabilities directly, so no approval threshold is applied. The [backtest](../reports/backtest.json) measures realised cost: the base portfolio lost USD 0.27 million against an estimated gain of 2.16 million.
+
+## Adding the interest rate
+
+The fixed rule on 2014 loans supported a model that includes the contractual rate. In 2015 it ranked better (ROC-AUC 0.684) and halved the selection gap, but understated average risk more (11.7% against 14.9%). It has not been adopted. [Experiment](../reports/rate_experiment.json)

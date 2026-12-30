@@ -1,0 +1,21 @@
+{
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "xgboost-cpu": "3.4.1"
+  },
+  "steps": {
+    "outcomes": "done",
+    "portfolio_replay": "done",
+    "rate_experiment": "done",
+    "backtest": "done",
+    "evaluation": "done"
+  },
+  "cohort_sha256": "441b13a061ced1b0e11d0f7c0fa9108bd445a13d7eab50e2ebd645824273e78c",
+  "model": "found",
+  "model_sha256": "0c95f33fc4f7c6733fac282e7491f022f5a92a7d244bda138e4058eeef7333a3",
+  "model_matches_published": true
+}

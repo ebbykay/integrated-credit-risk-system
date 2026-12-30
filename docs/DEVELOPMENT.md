@@ -1,10 +1,10 @@
 # Development roadmap and handoff
 
-Updated 2026-12-29.
+Updated 2026-12-30.
 
 ## Current handoff
 
-The four-model comparison, portfolio evaluation and Chapter Four results are complete. The `review` command compares recorded allocations by policy and issue month. The full replay passed. The dashboard supports historical comparisons and, with the verified model, individual assessment, batch optimisation, a rule-based plan assistant and supervised portfolio reviews. The optional local server adds officer and reviewer access, persistent application snapshots and an audit history. The [project audit](TECHNICAL_AUDIT.md) found that the optimiser's selected loans charged off at 18.8% against a predicted 11.8%. Next, run the Colab notebook on the private source, then choose a remedy. The [roadmap](DEVELOPMENT_ROADMAP.md) holds the prioritised backlog. Historical outcome timing and validation on Ghanaian loans remain open.
+The four-model comparison, portfolio evaluation and Chapter Four results are complete. The `review` command compares recorded allocations by policy and issue month. The full replay passed. The dashboard supports historical comparisons and, with the verified model, individual assessment, batch optimisation, a rule-based plan assistant and supervised portfolio reviews. The optional local server adds officer and reviewer access, persistent application snapshots and an audit history. The [project audit](TECHNICAL_AUDIT.md) found that the optimiser's selected loans charged off at 18.8% against a predicted 11.8%. The real-data run on 30 December measured the consequences. Next, choose a remedy. The [roadmap](DEVELOPMENT_ROADMAP.md) holds the prioritised backlog. Validation on Ghanaian loans remains open.
 
 ## Completed
 
@@ -191,3 +191,14 @@ Added status, roadmap, architecture, data, validation, risk, optimisation and te
 All 74 local tests passed on Python 3.12. The risk, outcome and selection tests also passed on 3.10. No new code has run on the real loan file.
 
 Next: run the [Colab notebook](../notebooks/run_private_checks.ipynb), then report the interest rate experiment, measured loss rates and forecasting gates.
+
+## Real-data results (2026-12-30)
+
+The project owner ran the notebook in Colab. All five steps finished, the source, cohort and model fingerprints matched, and the published portfolios were reproduced. Results are in `reports/`.
+
+- Selected 2015 loans returned USD −267,418 against an estimated 2,158,215. Extra charge-offs and early repayment lowered the result. A smaller loss per charge-off raised it.
+- The fixed rule supported adding the interest rate. It halves the 2015 selection gap and does not close it.
+- The time series gates passed, the first one narrowly. The specification was pushed as ffab53c before any forecast on real loans. The candidate failed. A separate calculation reproduced the observed and age-only rates.
+- Commit ffab53c included one failing test, which assumed that no false alarm could occur on a particular synthetic sample. The test now compares the size of the gain. The specification and forecast code did not change.
+
+Next: approval to replace the 60% loss and full-repayment assumptions, then a survival model for default and early repayment.

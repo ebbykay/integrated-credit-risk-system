@@ -4,8 +4,11 @@ Notable changes for users of the research code and prototype. Session notes are 
 
 ## Unreleased
 
+- Results from the real loan file: loss severity, default timing, backtest, interest rate experiment and extended metrics
+- Rolling forecast test, which was unsuccessful
+- Chapter Four and defence notes revised with realised value
 - Risk engine: default correlation, loss distribution, stress tests and risk grades
-- Measurement of loss severity, exposure, repayment and default timing, awaiting the real data
+- Measurement of loss severity, exposure, repayment and default timing
 - Vintage analysis and forecasting gates fixed in advance
 - Notebook replays the published portfolios and measures outcomes
 - Status, roadmap, architecture, data, validation, risk and optimisation documents
