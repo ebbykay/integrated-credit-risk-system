@@ -154,7 +154,7 @@ The loss on charged-off loans was USD 2.86 million, close to the USD 2.75 millio
 | Lowest risk first | 142,037 | −187,239 |
 | Highest expected value first | 190,257 | −169,081 |
 
-The optimiser had the highest estimated value but the lowest realised value of the three in both periods. The differences are small, no intervals were calculated for them, and all three rules spent about the same capital. Optimising more precisely on unreliable estimates brought no visible benefit here.
+The optimiser had the highest estimated value but the lowest realised value of the three in both periods. All three rules spent about the same capital. The 2015 differences could be due to chance. Against lowest risk first, the optimiser's difference was USD −80,179 (95% interval −274,953 to 144,453). Against highest expected value first, it was USD −98,337 (−246,715 to 41,275). Optimising more precisely on unreliable estimates brought no demonstrated benefit here.
 
 These values deduct an assumed cost of 10% of principal on repaid loans, whatever their actual length. Before that cost, the selected 2015 loans returned about USD 2.89 million more than was lent. The sign of the result therefore depends on the cost assumption. The figures ignore the timing of cash flows and the reinvestment of early repayments. [Backtest results](../reports/backtest.json)
 
@@ -171,9 +171,26 @@ Each classifier scored the same twelve monthly pools using its previously select
 
 The expected values use each classifier’s own probability estimates. A larger estimate alone cannot identify the most profitable allocation. The overlap count directly measures agreement on which loans to fund. Observed charge-offs describe outcomes in the selected pools. Realised value was measured only for XGBoost. [Portfolio comparison](../reports/model_decisions.json)
 
+### Would more accurate assumptions have helped?
+
+A follow-up replaced the two inaccurate assumptions with rates measured on loans issued before 2015: a 35.9% loss on charge-off and 96.9% of contractual payments received. The model, loan pools, budget and other settings stayed the same. The plan was recorded before the run. It warned that lower loss rates would make risky loans more attractive.
+
+| Base policy, 2015 | Original assumptions | Measured rates |
+|---|---:|---:|
+| Loans selected | 2,934 | 3,026 |
+| Predicted charge-offs, by principal | 11.8% | 13.5% |
+| Observed charge-offs, by principal | 18.5% | 20.8% |
+| Estimated net value (USD) | 2,158,215 | 2,028,341 |
+| Realised net value (USD) | −267,418 | −537,039 |
+| Months with losses above the limit | 0 of 12 | 3 of 12 |
+
+**The result was worse.** Realised net value fell by USD 269,621 (95% interval 23,273 to 483,052). The optimiser chose riskier loans, and the model still understated their risk. With measured rates it also returned USD 222,345 less than ranking by expected value (interval 124,346 to 319,679).
+
+The original 60% loss assumption had acted as an accidental safety margin, partly offsetting the underestimated charge-offs. Correcting one error while leaving the other removed that protection. The probabilities of selected loans need to be corrected before the financial assumptions are updated. These figures are a follow-up on outcomes already studied. [Results](../reports/measured_rates.json)
+
 ## 4.6 Implications and scope
 
-The prototype demonstrates that a lender can use estimated probabilities to compare funding choices under explicit constraints. The strongest classification model improved only slightly on Random Forest. The probabilities were reasonably reliable across the cohort but not among the loans selected by the optimiser. The estimated net values should therefore not be read as achievable returns. The portfolio expected to gain USD 2.16 million lost USD 0.27 million under the study's cost assumption. Including the lender's own price reduced the error by about half. Early repayment mattered almost as much as default. A lender would need to check calibration on selected loans, and model early repayment, before using such a system. The more consequential decision was how the allocation changed as the assumed cost or loss limit changed. Across the four classifiers, the share of selected loans that eventually charged off ranged from 18.78% for XGBoost to 22.00% for Decision Tree. These descriptive differences apply to the historical pools.
+The prototype demonstrates that a lender can use estimated probabilities to compare funding choices under explicit constraints. The strongest classification model improved only slightly on Random Forest. The probabilities were reasonably reliable across the cohort but not among the loans selected by the optimiser. The estimated net values should therefore not be read as achievable returns. The portfolio expected to gain USD 2.16 million lost USD 0.27 million under the study's cost assumption. Including the lender's own price reduced the error by about half. Early repayment mattered almost as much as default. Using measured loss and repayment rates without correcting the probabilities made the result worse. A lender would need to check calibration on selected loans, and model early repayment, before using such a system. The more consequential decision was how the allocation changed as the assumed cost or loss limit changed. Across the four classifiers, the share of selected loans that eventually charged off ranged from 18.78% for XGBoost to 22.00% for Decision Tree. These descriptive differences apply to the historical pools.
 
 All empirical results concern resolved, accepted US consumer loans. The exclusion of rejected and unresolved loans limits generalisation. Chronological testing measures differences across origination cohorts. Most training outcomes were not yet known when the 2015 loans were issued. Applying the system in Ghana would require local borrower data, calibration and institutional validation.
 

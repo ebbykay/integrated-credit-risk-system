@@ -28,7 +28,7 @@ Charged-off loans, weighted by dollars. [Source](../reports/loan_outcomes.json)
 
 Lenders recovered little once a loan defaulted, but borrowers had already repaid over 40% of principal, plus interest. Loans from 2015 may have had less time for recoveries before the file ended.
 
-The sections below still use the 60% assumption, so they overstate the loss on each charge-off. They also ignore early repayment, which lowers income.
+The sections below still use the 60% assumption, so they overstate the loss on each charge-off. They also ignore early repayment, which lowers income. Putting the measured rates into the optimiser made its result worse, because the 60% assumption partly offsets understated charge-offs. [Follow-up](../reports/measured_rates.json)
 
 ## Loss distribution
 

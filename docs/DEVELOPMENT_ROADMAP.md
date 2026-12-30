@@ -4,14 +4,14 @@ Scientific validity comes before features. A polished interface on unreliable ri
 
 ## Done
 
-The real-data run on 30 December settled the interest rate experiment, loss measurement, backtest and time series gates. [Results](CHAPTER_FOUR.md)
+The real-data run on 30 December settled the interest rate experiment, loss measurement, backtest and time series gates. A second run tested the measured rates, which made the optimiser's result worse. [Results](CHAPTER_FOUR.md)
 
 ## Now: decisions the results require
 
 | # | Task | Depends on | Done when |
 |---|---|---|---|
-| 1 | Replace the 60% loss and full-repayment assumptions with rates measured before 2015 | Approved and built. Needs one Colab run | 2015 rerun reported as a follow-up |
-| 2 | Combine the interest rate with a correction for later cohorts | Approval | Compared on 2014 loans under a rule fixed first |
+| 1 | Correct the probabilities of selected loans, combining the interest rate with an adjustment from earlier portfolios | Approval | Compared on 2014 loans under a rule fixed first |
+| 2 | Return to the measured loss and repayment rates | 1 | Tested together with the corrected probabilities |
 | 3 | Agree with the supervisor how the title treats the negative forecasting result | Project owner | Recorded in DECISIONS.md |
 | 4 | Confirm licence, official data dictionary and snapshot date | Project owner | Recorded in the data dictionary |
 | 5 | Reconcile the proposal and other chapters with these results | Current documents | No conflicting claims |
@@ -20,9 +20,9 @@ The real-data run on 30 December settled the interest rate experiment, loss meas
 
 | # | Task | Depends on |
 |---|---|---|
-| 6 | Survival model of default and early repayment, giving expected cash flow by month | 1 |
-| 7 | Robust optimisation, tested against simple rankings on realised value | 1, 2 |
-| 8 | Concentration limits by purpose and state, and a risk-return frontier | 1 |
+| 6 | Survival model of default and early repayment, giving expected cash flow by month | Default dates, now measured |
+| 7 | Robust optimisation, tested against simple rankings on realised value | 1 |
+| 8 | Concentration limits by purpose and state, and a risk-return frontier | 1, 2 |
 | 9 | Test the six-month average forecast on data not yet used | New data |
 | 10 | Test on untouched loans, such as 2016 or 60-month loans | Owner's choice of data |
 | 11 | Per-loan explanations and drift monitoring | 7 |

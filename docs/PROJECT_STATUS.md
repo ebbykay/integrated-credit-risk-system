@@ -16,7 +16,8 @@ What works, what is only partly shown, and what is missing. Evidence links follo
 | Realised value of selected loans | Validated | USD −0.27 million against +2.16 million estimated. [Backtest](../reports/backtest.json) |
 | Correction using the interest rate | Validated, partial | Halves the gap. Not adopted. [Experiment](../reports/rate_experiment.json) |
 | Loss given default, exposure at default | Validated | Loss is 36% to 39% of principal, not the assumed 60%. [Outcomes](../reports/loan_outcomes.json) |
-| Early repayment | **Missing from the optimiser** | About 60% of repaid loans finish three or more months early |
+| Measured loss and repayment rates in the optimiser | Validated, **made results worse** | Not adopted. [Results](../reports/measured_rates.json) |
+| Early repayment | **Modelled only as one average rate** | About 60% of repaid loans finish three or more months early |
 | Expected loss, unexpected loss, stress tests | Computed from published totals | Still use the 60% assumption. [Report](../reports/credit_risk_engine.json) |
 | Risk grades and score | Computed from published totals | Observed rates rise with every grade |
 | Vintage analysis and default timing | Validated, approximate dates | [Vintages](../reports/vintage.json) |
@@ -32,10 +33,10 @@ What works, what is only partly shown, and what is missing. Evidence links follo
 | Objective in the title | Position |
 |---|---|
 | Credit risk prediction | Met, with modest discrimination |
-| Portfolio optimisation | Implemented. It did not beat simple rankings on realised value |
+| Portfolio optimisation | Implemented. It showed no benefit over simple rankings on realised value |
 | Integration of the two | Implemented. Testing it exposed the project's main finding |
 | Time series analysis | Done, with a negative result: vintages and tested forecasts exist, but the forecasts failed. Confirm with the supervisor that this meets the title |
 
 ## Open
 
-No real-data check is outstanding. The dataset's licence, official dictionary and snapshot date are unconfirmed. Changes to the optimiser's assumptions need the project owner's approval.
+No real-data check is outstanding. The dataset's licence, official dictionary and snapshot date are unconfirmed. The next correction to the selected loans' probabilities needs the project owner's approval.

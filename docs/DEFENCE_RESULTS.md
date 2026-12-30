@@ -1,6 +1,6 @@
 # Defence speaking notes — results segment
 
-Allow around three and a half minutes for this segment within the presentation.
+Allow around four minutes for this segment within the presentation.
 
 **What I tested.** “My project asks two related questions. How likely is a loan to be charged off? And when a lender has limited money, which combination of loans should it fund? I studied 589,249 individual LendingClub loans with a common 36-month term. I kept the 2015 loans for the final evaluation.”
 
@@ -11,6 +11,8 @@ Allow around three and a half minutes for this segment within the presentation.
 **What I found when I checked the optimiser.** “I then checked what happened to the selected loans. The model expected about 12 in every 100 to be charged off, and nearly 19 were. The optimiser estimated a gain of 2.16 million dollars. Under my cost assumption, the loans actually lost about 270,000. An optimiser looks for loans that seem safe and pay well, so it also finds the loans where the model is wrong. I consider this the main lesson of the project.”
 
 **Why it happened.** “I tested one explanation. LendingClub charged more for risks my model could not see. When I added the interest rate, the gap roughly halved, but it did not close. I also found that many borrowers repaid early, which cost almost as much expected income as the extra defaults.”
+
+**A surprising result.** “I assumed that a failed loan loses 60 per cent. The records showed about 36. When I used the measured figure, the optimiser did worse, and the loss roughly doubled. The high assumption had been hiding the model's mistakes. This taught me that the risk estimates must be fixed first.”
 
 **What the time series analysis showed.** “I rebuilt a monthly record of first missed payments and tested forecasts three months ahead. I fixed the rules before looking at the forecasts. My model did not beat a simple method based on the age of each loan, so I report it as unsuccessful. I also found that most training outcomes would not have been known by the start of 2015.”
 

@@ -133,6 +133,8 @@ Everything else stays the same: the model, 2015 pools, 25% budget, 10% loss-limi
 
 **Reporting.** Report realised net value and the selection gap against the original policy, with 95% intervals from resampling issue months. Claim an improvement only if the interval for realised net value lies above zero. Report the optimiser against both simple rankings in the same way. The dashboard and planner keep the original assumptions until these results have been reviewed.
 
+**Result.** The follow-up ran on real loans after this plan was pushed. Realised net value fell from USD −267,418 to −537,039, a change of −269,621 (95% interval −483,052 to −23,273). The change in the selection gap was uncertain (0.7 points, −0.4 to 1.6). The optimiser fell clearly behind ranking by expected value and uncertainly behind lowest risk first. The recommendation is to keep the original assumptions in the published policy and dashboard until the probabilities are corrected. [Report](../reports/measured_rates.json)
+
 ## 2026-12-29 research assessment
 
 Embed the verified model's standardisation, categories, trees and sigmoid coefficients only when requested at build time. Require complete inputs. Display probabilities and expected loss without using the classification threshold for approval. Keep applications out of stored reports.

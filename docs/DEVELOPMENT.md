@@ -207,4 +207,6 @@ Next: approval to replace the 60% loss and full-repayment assumptions, then a su
 
 The project owner approved replacing the 60% loss and full-repayment assumptions with rates measured before 2015. Added `credit_risk.measured_rates` and a notebook step. The plan in DECISIONS.md was written before any real run and warns that the change may favour riskier loans. The original policy matched the previous code on 25 random pools. All 82 local tests passed on Python 3.12.
 
-Next: run the notebook once more. Finished steps are kept, so only the new step runs.
+The project owner then ran the new step in Colab. It reproduced the original policy exactly. Realised net value fell from USD −267,418 to −537,039, so the change was not adopted. The dashboard keeps the original assumptions.
+
+Next: approval to correct the probabilities of selected loans, with a rule fixed on 2014 loans first.
