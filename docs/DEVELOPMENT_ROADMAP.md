@@ -10,8 +10,8 @@ The real-data run on 30 December settled the interest rate experiment, loss meas
 
 | # | Task | Depends on | Done when |
 |---|---|---|---|
-| 1 | Correct the probabilities of selected loans, combining the interest rate with an adjustment from earlier portfolios | Approval | Compared on 2014 loans under a rule fixed first |
-| 2 | Return to the measured loss and repayment rates | 1 | Tested together with the corrected probabilities |
+| 1 | Correct the probabilities of selected loans, combining the interest rate with an adjustment from earlier portfolios | Approved and built. Needs one Colab run | Compared on 2014 loans under a rule fixed first |
+| 2 | Return to the measured loss and repayment rates | 1 | Tested together with the corrected probabilities in the same run |
 | 3 | Agree with the supervisor how the title treats the negative forecasting result | Project owner | Recorded in DECISIONS.md |
 | 4 | Confirm licence, official data dictionary and snapshot date | Project owner | Recorded in the data dictionary |
 | 5 | Reconcile the proposal and other chapters with these results | Current documents | No conflicting claims |

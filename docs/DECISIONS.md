@@ -135,6 +135,28 @@ Everything else stays the same: the model, 2015 pools, 25% budget, 10% loss-limi
 
 **Result.** The follow-up ran on real loans after this plan was pushed. Realised net value fell from USD −267,418 to −537,039, a change of −269,621 (95% interval −483,052 to −23,273). The change in the selection gap was uncertain (0.7 points, −0.4 to 1.6). The optimiser fell clearly behind ranking by expected value and uncertainly behind lowest risk first. The recommendation is to keep the original assumptions in the published policy and dashboard until the probabilities are corrected. [Report](../reports/measured_rates.json)
 
+## 2026-12-30 correction for selected loans
+
+The project owner approved building and testing this correction. Written and pushed before any run on real loans. The 2014 and 2015 outcomes had already been studied, so neither period is untouched.
+
+**Correction.** Two steps:
+
+1. Add the contractual interest rate to the published XGBoost settings, as in the earlier experiment.
+2. Add one constant to the log-odds of every loan. It is set so that predicted and observed charge-offs agree, by principal, among the loans the optimiser would have selected in the previous six months.
+
+January–June 2014 sets the constant for July–December 2014. July–December 2014 sets it for 2015. No period corrects itself. January–June 2014 also calibrates the model, so its error there may be understated.
+
+**First rule, July–December 2014, original assumptions.** The correction is supported if both hold against the published model:
+
+- The selection gap is smaller in size, and the 95% interval for its change lies below zero.
+- Realised net value is not lower.
+
+**Second rule.** Only if the first passes, the measured loss and repayment rates are supported together with the correction if they raise realised net value in the same period. For 2014 these rates come from loans issued in 2012–2013. For 2015 they come from all loans issued before 2015.
+
+**Reporting.** Report 2015 whichever way the rules fall. Show the model, the interest rate alone, the shift alone and both together, so that each part can be judged. Claim a gain in realised net value only if its 95% interval lies above zero. Show capital used and return on capital, because funding fewer loans can shrink a loss without choosing better loans. Adoption needs separate approval.
+
+**Check on synthetic lenders.** At the real pool size, the first rule passed in 13 of 16 cases where the extra input carried risk information. In 12 cases where it carried none, the rule passed 11 times, because the shift alone removed most of the gap. A pass therefore does not show that the interest rate helped. Only the separate comparisons can.
+
 ## 2026-12-29 research assessment
 
 Embed the verified model's standardisation, categories, trees and sigmoid coefficients only when requested at build time. Require complete inputs. Display probabilities and expected loss without using the classification threshold for approval. Keep applications out of stored reports.

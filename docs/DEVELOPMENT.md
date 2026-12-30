@@ -210,3 +210,9 @@ The project owner approved replacing the 60% loss and full-repayment assumptions
 The project owner then ran the new step in Colab. It reproduced the original policy exactly. Realised net value fell from USD −267,418 to −537,039, so the change was not adopted. The dashboard keeps the original assumptions.
 
 Next: approval to correct the probabilities of selected loans, with a rule fixed on 2014 loans first.
+
+## Correction for selected loans (2026-12-30)
+
+The project owner approved building and testing a correction. Added `credit_risk.correction` and a notebook step. It adds the interest rate, then shifts every estimate by the error seen among loans selected in the previous six months. DECISIONS.md holds the two rules, written before any real run. The setup code of `rate_experiment` is now shared, and a test confirms that both earlier experiments give the same portfolios as before. All 88 local tests passed on Python 3.12.
+
+Next: run the notebook once more, then report the result whichever way the rules fall.

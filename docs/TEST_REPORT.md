@@ -5,9 +5,9 @@ Run on Linux with Python 3.12 and the versions in `requirements-replay.txt`. CI 
 | Suite | Tests | Result |
 |---|---:|---|
 | Local workspace: access, reviews, revisions, case list | 17 | Passed |
-| Research pipeline, risk engine, forecasts and dashboard logic | 62 | Passed |
+| Research pipeline, risk engine, forecasts and dashboard logic | 68 | Passed |
 | Full private workflow on synthetic loans | 3 | Passed |
-| **Total** | **82** | **Passed** |
+| **Total** | **88** | **Passed** |
 
 ## What the tests establish
 
@@ -33,4 +33,5 @@ Chromium, run by hand. The case list was tested with synthetic records at 1280 a
 |---|---|
 | Independent repeat of the Colab run | Run once |
 | Windows, load, penetration and accessibility testing | Not attempted |
+| Correction for selected loans on real loans | Awaits the next Colab run |
 | Code coverage | Not measured |

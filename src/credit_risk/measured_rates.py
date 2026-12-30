@@ -20,10 +20,10 @@ from .rate_experiment import DRAWS, SEED, paired_change
 RANKINGS = ('lowest_risk', 'highest_expected_value')
 
 
-def measured(outcomes):
-    """Rates weighted by dollars, from loans issued before 2015 only."""
-    return dict(loss_rate=outcomes['severity']['before_2015']['cash_loss_rate'],
-                repaid_share=outcomes['repayment']['before_2015']['share_of_contractual_payments'])
+def measured(outcomes, issued='before_2015'):
+    """Rates weighted by dollars, by default from loans issued before 2015 only."""
+    return dict(loss_rate=outcomes['severity'][issued]['cash_loss_rate'],
+                repaid_share=outcomes['repayment'][issued]['share_of_contractual_payments'])
 
 
 def confirm_published(totals, monthly):

@@ -4,6 +4,7 @@ Notable changes for users of the research code and prototype. Session notes are 
 
 ## Unreleased
 
+- Correction for the risk of selected loans, awaiting its real-data run
 - Follow-up of the base policy with measured loss and repayment rates, which lowered realised value and was not adopted
 - Results from the real loan file: loss severity, default timing, backtest, interest rate experiment and extended metrics
 - Rolling forecast test, which was unsuccessful
