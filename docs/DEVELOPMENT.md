@@ -203,7 +203,7 @@ The project owner ran the notebook in Colab. All five steps finished, the source
 
 Next: approval to replace the 60% loss and full-repayment assumptions, then a survival model for default and early repayment.
 
-## Measured loss and repayment rates (2026-12-31)
+## Measured loss and repayment rates (2026-12-30)
 
 The project owner approved replacing the 60% loss and full-repayment assumptions with rates measured before 2015. Added `credit_risk.measured_rates` and a notebook step. The plan in DECISIONS.md was written before any real run and warns that the change may favour riskier loans. The original policy matched the previous code on 25 random pools. All 82 local tests passed on Python 3.12.
 

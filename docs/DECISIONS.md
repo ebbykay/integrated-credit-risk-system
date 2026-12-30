@@ -118,7 +118,7 @@ The rule is strict. On synthetic loan books shaped like this one, it never decla
 
 At least 36 usable months must be known at each origin. The last six usable months are dropped. Unresolved loans are excluded throughout, which a lender forecasting at the time could not have done.
 
-## 2026-12-31 measured loss and repayment rates
+## 2026-12-30 measured loss and repayment rates
 
 The project owner approved replacing two assumptions in the base policy. Written and pushed before the rerun on real loans.
 
