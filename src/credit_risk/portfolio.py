@@ -31,8 +31,12 @@ def fill(order, capital, loss, value, budget, limit):
 
 
 def allocate(principal, instalment, probability, budget_share=.25, loss_share=.1,
-             loss_rate=.6, cost_rate=.1):
-    """Return feasible selections and aggregate hypothetical payoffs."""
+             loss_rate=.6, cost_rate=.1, repaid_share=1.):
+    """Return feasible selections and aggregate hypothetical payoffs.
+
+    repaid_share is the part of contractual payments received from repaid loans.
+    It falls below one when borrowers repay early.
+    """
     capital, monthly, p = [np.asarray(v, dtype=float) for v in (principal, instalment, probability)]
     if capital.ndim != 1 or not len(capital) or capital.shape != monthly.shape or capital.shape != p.shape:
         raise ValueError('Expected equally sized nonempty vectors')
@@ -40,12 +44,12 @@ def allocate(principal, instalment, probability, budget_share=.25, loss_share=.1
         raise ValueError('Nonfinite input')
     if (capital <= 0).any() or (monthly <= 0).any() or ((p < 0) | (p > 1)).any():
         raise ValueError('Invalid principal, instalment or probability')
-    if not all(0 <= v <= 1 for v in (budget_share, loss_share, loss_rate, cost_rate)):
+    if not all(0 <= v <= 1 for v in (budget_share, loss_share, loss_rate, cost_rate, repaid_share)):
         raise ValueError('Scenario shares must be between zero and one')
     budget = budget_share * capital.sum()
     limit = loss_share * budget
     loss = p * loss_rate * capital
-    value = (1-p) * (36*monthly - capital*(1+cost_rate)) - loss
+    value = (1-p) * (repaid_share*36*monthly - capital*(1+cost_rate)) - loss
     solution = milp(-value, integrality=np.ones(len(p)), bounds=Bounds(0, 1),
                     constraints=LinearConstraint(np.vstack([capital, loss]), -np.inf, [budget, limit]),
                     options={'time_limit': 30, 'mip_rel_gap': .0001})

@@ -10,7 +10,7 @@ The real-data run on 30 December settled the interest rate experiment, loss meas
 
 | # | Task | Depends on | Done when |
 |---|---|---|---|
-| 1 | Replace the 60% loss and full-repayment assumptions with rates measured before 2015 | Approval | 2015 rerun labelled as a follow-up |
+| 1 | Replace the 60% loss and full-repayment assumptions with rates measured before 2015 | Approved and built. Needs one Colab run | 2015 rerun reported as a follow-up |
 | 2 | Combine the interest rate with a correction for later cohorts | Approval | Compared on 2014 loans under a rule fixed first |
 | 3 | Agree with the supervisor how the title treats the negative forecasting result | Project owner | Recorded in DECISIONS.md |
 | 4 | Confirm licence, official data dictionary and snapshot date | Project owner | Recorded in the data dictionary |

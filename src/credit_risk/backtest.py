@@ -59,7 +59,7 @@ def load_pools(source, saved, first, last, expected_loans):
     return loaded, dict(problems, sampled_loans=loans)
 
 
-def outcome(pool, mask, probability):
+def outcome(pool, mask, probability, loss_rate=LOSS_RATE, repaid_share=1.):
     """Additive totals for one pool, so months can be summed before taking ratios.
 
     Realised net value follows the objective's convention: the term cost is
@@ -68,15 +68,15 @@ def outcome(pool, mask, probability):
     """
     a, m, y, cash = [pool[k][mask] for k in ('principal', 'instalment', 'charged', 'received')]
     p = probability[mask]
-    surplus = 36 * m - a * (1 + COST_RATE)
+    surplus = repaid_share * 36 * m - a * (1 + COST_RATE)
     return dict(
         loans=int(mask.sum()), capital=a.sum(),
         predicted_charge_offs=p.sum(), observed_charge_offs=int(y.sum()),
         predicted_charged_capital=(p * a).sum(), observed_charged_capital=a[y].sum(),
-        expected_loss=(LOSS_RATE * p * a).sum(), loss_at_assumed_rate=LOSS_RATE * a[y].sum(),
+        expected_loss=(loss_rate * p * a).sum(), loss_at_assumed_rate=loss_rate * a[y].sum(),
         realised_charge_off_loss=(a - cash)[y].sum(),
         contractual_payments_repaid=(36 * m)[~y].sum(), received_from_repaid=cash[~y].sum(),
-        expected_net_value=((1 - p) * surplus - LOSS_RATE * p * a).sum(),
+        expected_net_value=((1 - p) * surplus - loss_rate * p * a).sum(),
         realised_net_value=(cash - a)[y].sum() + (cash - a * (1 + COST_RATE))[~y].sum(),
         unallocated_cost_on_charge_offs=COST_RATE * a[y].sum())
 
@@ -100,22 +100,22 @@ def summarise(totals, limits):
             bool(r['realised_charge_off_loss'] > cap) for r, cap in zip(totals, limits)))
 
 
-def monthly_outcomes(pools, multiplier=1.0):
+def monthly_outcomes(pools, multiplier=1.0, loss_rate=LOSS_RATE, repaid_share=1.):
     """Apply the base policy and two rankings to every pool, keeping months separate."""
     totals, limits = {}, []
     for pool in pools:
         a, m = pool['principal'], pool['instalment']
         p = np.minimum(1, multiplier * pool['probability'])
-        chosen, report = allocate(a, m, p)
+        chosen, report = allocate(a, m, p, loss_rate=loss_rate, repaid_share=repaid_share)
         limits.append(report['loss_limit'])
-        loss = LOSS_RATE * p * a
-        value = (1 - p) * (36 * m - a * (1 + COST_RATE)) - loss
+        loss = loss_rate * p * a
+        value = (1 - p) * (repaid_share * 36 * m - a * (1 + COST_RATE)) - loss
         masks = {'optimiser': chosen, 'all_candidates': np.ones(len(a), dtype=bool)}
         for name, order in (('lowest_risk', np.argsort(p, kind='stable')),
                             ('highest_expected_value', np.argsort(-value, kind='stable'))):
             masks[name] = fill(order, a, loss, value, report['budget'], report['loss_limit'])
         for name, mask in masks.items():
-            totals.setdefault(name, []).append(outcome(pool, mask, p))
+            totals.setdefault(name, []).append(outcome(pool, mask, p, loss_rate, repaid_share))
     return totals, limits
 
 

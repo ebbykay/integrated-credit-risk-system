@@ -4,6 +4,7 @@ Notable changes for users of the research code and prototype. Session notes are 
 
 ## Unreleased
 
+- Follow-up of the base policy with measured loss and repayment rates, awaiting its real-data run
 - Results from the real loan file: loss severity, default timing, backtest, interest rate experiment and extended metrics
 - Rolling forecast test, which was unsuccessful
 - Chapter Four and defence notes revised with realised value

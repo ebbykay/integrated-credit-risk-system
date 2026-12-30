@@ -202,3 +202,9 @@ The project owner ran the notebook in Colab. All five steps finished, the source
 - Commit ffab53c included one failing test, which assumed that no false alarm could occur on a particular synthetic sample. The test now compares the size of the gain. The specification and forecast code did not change.
 
 Next: approval to replace the 60% loss and full-repayment assumptions, then a survival model for default and early repayment.
+
+## Measured loss and repayment rates (2026-12-31)
+
+The project owner approved replacing the 60% loss and full-repayment assumptions with rates measured before 2015. Added `credit_risk.measured_rates` and a notebook step. The plan in DECISIONS.md was written before any real run and warns that the change may favour riskier loans. The original policy matched the previous code on 25 random pools. All 82 local tests passed on Python 3.12.
+
+Next: run the notebook once more. Finished steps are kept, so only the new step runs.

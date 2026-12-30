@@ -118,6 +118,21 @@ The rule is strict. On synthetic loan books shaped like this one, it never decla
 
 At least 36 usable months must be known at each origin. The last six usable months are dropped. Unresolved loans are excluded throughout, which a lender forecasting at the time could not have done.
 
+## 2026-12-31 measured loss and repayment rates
+
+The project owner approved replacing two assumptions in the base policy. Written and pushed before the rerun on real loans.
+
+| Assumption | Original | Measured on loans issued before 2015 |
+|---|---:|---:|
+| Loss of principal on charge-off | 60% | 35.9% |
+| Contractual payments received from repaid loans | 100% | 96.9% |
+
+Everything else stays the same: the model, 2015 pools, 25% budget, 10% loss-limit share and 10% term cost. The original results remain the published ones. This is a follow-up, because the 2015 outcomes have already been studied. The measured rates also use some outcomes that were not known by January 2015.
+
+**Expected effect.** The change lowers the value of safe loans and raises the value of loans with a charge-off probability above roughly 13%. The model understates risk most among expensive loans, so the new policy may select riskier loans and return less. More accurate assumptions do not guarantee a better selection.
+
+**Reporting.** Report realised net value and the selection gap against the original policy, with 95% intervals from resampling issue months. Claim an improvement only if the interval for realised net value lies above zero. Report the optimiser against both simple rankings in the same way. The dashboard and planner keep the original assumptions until these results have been reviewed.
+
 ## 2026-12-29 research assessment
 
 Embed the verified model's standardisation, categories, trees and sigmoid coefficients only when requested at build time. Require complete inputs. Display probabilities and expected loss without using the classification threshold for approval. Keep applications out of stored reports.
