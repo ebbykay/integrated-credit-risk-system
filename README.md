@@ -8,7 +8,7 @@ Research prototype by Ebenezer Kwakye. This repository is the working home for p
 
 Start with [project status](docs/PROJECT_STATUS.md) and the [roadmap](docs/DEVELOPMENT_ROADMAP.md).
 
-The research pipeline has audited the full LendingClub source, compared four classifiers on 589,249 eligible loans and evaluated constrained whole-loan selection on twelve 2015 candidate pools. [Chapter Four](docs/CHAPTER_FOUR.md) presents the findings and limitations. Loans chosen by the optimiser charged off more often than predicted (18.8% against 11.8%), so treat its estimated values as optimistic. The full source dataset and fitted model are stored separately from Git. Forecasting remains conditional on dated performance histories.
+The research pipeline has audited the full LendingClub source, compared four classifiers on 589,249 eligible loans and evaluated constrained whole-loan selection on twelve 2015 candidate pools. [Chapter Four](docs/CHAPTER_FOUR.md) presents the findings and limitations. Loans chosen by the optimiser charged off more often than predicted (18.8% against 11.8%), and lost about USD 0.27 million against an estimated gain of 2.16 million, so treat its estimated values as optimistic. Adding the interest rate halved the prediction gap. A forecast of missed payments did not beat a simple baseline. The full source dataset and fitted model are stored separately from Git.
 
 ## Local workspace
 
@@ -195,7 +195,11 @@ PYTHONPATH=src python -m credit_risk.outcomes data/raw/accepted_2007_to_2018Q4.c
 PYTHONPATH=src python -m credit_risk.vintage artifacts/outcomes.json > artifacts/vintage.json
 ```
 
-The second command applies the [forecasting gates](docs/DECISIONS.md) that were fixed before any real run.
+The second command applies the [forecasting gates](docs/DECISIONS.md) that were fixed before any real run. Their results are committed, so the forecast can be repeated without the source file:
+
+```bash
+PYTHONPATH=src python -m credit_risk.forecast reports/loan_outcomes.json > my_forecast.json
+```
 
 ## Test the interest rate as a model input
 
@@ -205,7 +209,7 @@ This separate experiment adds the contractual interest rate to the published XGB
 PYTHONPATH=src python -m credit_risk.rate_experiment data/raw/accepted_2007_to_2018Q4.csv.gz artifacts/replay/selected.joblib > artifacts/rate_experiment.json
 ```
 
-Read `decision_2014` first, then `test_change_from_published`. The command first confirms that it can reproduce the published test Brier score. It has not yet been run on the real data and does not alter any published result.
+Read `decision_2014` first, then `test_change_from_published`. The command first confirms that it can reproduce the published test Brier score. The [results](reports/rate_experiment.json) support the rate model on 2014 loans. They do not alter any published result.
 
 ## Run every loan-level check in Google Colab
 

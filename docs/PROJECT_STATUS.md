@@ -1,4 +1,4 @@
-# Project status — 2026-12-29
+# Project status — 2026-12-30
 
 What works, what is only partly shown, and what is missing. Evidence links follow each claim. Work order is in the [roadmap](DEVELOPMENT_ROADMAP.md).
 
@@ -10,16 +10,18 @@ What works, what is only partly shown, and what is missing. Evidence links follo
 | Cohort and 16 features | Validated | 589,249 loans in four time-ordered partitions. [Dictionary](DATA_DICTIONARY.md) |
 | Four classifiers | Validated | Test ROC-AUC 0.659 for XGBoost. [Validation](MODEL_VALIDATION.md) |
 | Probability calibration | Validated, weak in 2015 | Predicts 13.0% against 14.9% observed |
-| Extended metrics (log loss, KS) | Tested | Needs the Colab run |
-| Portfolio optimiser | Validated as an algorithm | Matches exhaustive search on small cases. [Method](OPTIMISATION_METHODOLOGY.md) |
-| Risk of the selected loans | **Defective** | 18.8% charged off against 11.8% predicted. Chance is a very unlikely explanation. [Risk method](RISK_METHODOLOGY.md) |
-| Correction using the interest rate | Tested | Protocol fixed, needs the Colab run |
-| Loss given default, exposure at default | Tested | The 60% loss rate remains an assumption until measured |
-| Expected loss, unexpected loss, stress tests | Computed from published totals | [Report](../reports/credit_risk_engine.json) |
+| Extended metrics (log loss, KS) | Validated | [Results](../reports/extended_metrics.json) |
+| Portfolio optimiser | Validated as an algorithm | Published portfolios reproduced exactly on 30 December. [Method](OPTIMISATION_METHODOLOGY.md) |
+| Risk of the selected loans | **Defective** | 18.8% charged off against 11.8% predicted. Chance is a very unlikely explanation |
+| Realised value of selected loans | Validated | USD −0.27 million against +2.16 million estimated. [Backtest](../reports/backtest.json) |
+| Correction using the interest rate | Validated, partial | Halves the gap. Not adopted. [Experiment](../reports/rate_experiment.json) |
+| Loss given default, exposure at default | Validated | Loss is 36% to 39% of principal, not the assumed 60%. [Outcomes](../reports/loan_outcomes.json) |
+| Early repayment | **Missing from the optimiser** | About 60% of repaid loans finish three or more months early |
+| Expected loss, unexpected loss, stress tests | Computed from published totals | Still use the 60% assumption. [Report](../reports/credit_risk_engine.json) |
 | Risk grades and score | Computed from published totals | Observed rates rise with every grade |
-| Vintage analysis and default timing | Tested | Needs the Colab run |
-| Time series forecasting | **Missing**, conditional | Must pass the [gates](DECISIONS.md) first |
-| Survival analysis | Missing | Follows the timing check |
+| Vintage analysis and default timing | Validated, approximate dates | [Vintages](../reports/vintage.json) |
+| Time series forecasting | Validated, **unsuccessful** | Did not beat rates by loan age. [Results](../reports/forecast.json) |
+| Survival analysis | Missing | Default timing now supports it |
 | Local workspace and dashboard | Working prototype | Synthetic cases only. [Guide](../app/WORKSPACE.md) |
 | Plan assistant and risk review | Working prototype | Rule-based, runs offline |
 | Fairness assessment | Missing | The source has no protected attributes |
@@ -30,10 +32,10 @@ What works, what is only partly shown, and what is missing. Evidence links follo
 | Objective in the title | Position |
 |---|---|
 | Credit risk prediction | Met, with modest discrimination |
-| Portfolio optimisation | Implemented. Its risk inputs are not yet reliable for the loans it selects |
+| Portfolio optimisation | Implemented. It did not beat simple rankings on realised value |
 | Integration of the two | Implemented. Testing it exposed the project's main finding |
-| Time series analysis | **Not met.** Only descriptive cohorts exist |
+| Time series analysis | Done, with a negative result: vintages and tested forecasts exist, but the forecasts failed. Confirm with the supervisor that this meets the title |
 
-## Blocked
+## Open
 
-The real-data checks need the 390 MB source file. The Drive connector stops at 10 MB, so the file must be processed in the [Colab notebook](../notebooks/run_private_checks.ipynb). The fitted model was retrieved and matches its published fingerprint.
+No real-data check is outstanding. The dataset's licence, official dictionary and snapshot date are unconfirmed. Changes to the optimiser's assumptions need the project owner's approval.

@@ -1,13 +1,13 @@
-# Test report — 2026-12-29
+# Test report — 2026-12-30
 
 Run on Linux with Python 3.12 and the versions in `requirements-replay.txt`. CI repeats every test on Python 3.10 and 3.12.
 
 | Suite | Tests | Result |
 |---|---:|---|
 | Local workspace: access, reviews, revisions, case list | 17 | Passed |
-| Research pipeline, risk engine and dashboard logic | 54 | Passed |
+| Research pipeline, risk engine, forecasts and dashboard logic | 59 | Passed |
 | Full private workflow on synthetic loans | 3 | Passed |
-| **Total** | **74** | **Passed** |
+| **Total** | **79** | **Passed** |
 
 ## What the tests establish
 
@@ -15,8 +15,13 @@ Run on Linux with Python 3.12 and the versions in `requirements-replay.txt`. CI 
 - The optimiser matches exhaustive search on small cases and respects both limits.
 - Simulated losses match exact formulas, and a known correlation is recovered.
 - Loss severity, default timing and vintage counts match hand calculations.
-- Committed reports can be regenerated from their inputs.
+- Committed reports can be regenerated from their inputs, including the forecast and vintage results.
+- Forecasts ignore everything after the month known at the origin.
 - Officers cannot read each other's records, and failed writes leave no partial data.
+
+## Real-data run
+
+The owner ran the notebook in Colab on 30 December with Python 3.13. All five steps finished, the source, cohort and model fingerprints matched, and the published portfolios were reproduced exactly. [Record](../reports/private_run_2026_12_30.json)
 
 ## Browser checks
 
@@ -26,8 +31,6 @@ Chromium, run by hand. The case list was tested with synthetic records at 1280 a
 
 | Gap | Reason |
 |---|---|
-| Backtest, extended metrics, interest rate experiment, outcomes and vintages on real loans | Source file unavailable here |
-| Full replay since the portfolio code was reorganised | Same. Allocations matched the earlier code on 40 random pools |
-| The notebook inside Colab | Run locally with a stand-in for Drive, before the newest steps were added |
+| Independent repeat of the Colab run | Run once |
 | Windows, load, penetration and accessibility testing | Not attempted |
 | Code coverage | Not measured |

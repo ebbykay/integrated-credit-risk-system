@@ -102,6 +102,22 @@ If they pass, forecast the monthly first-missed-payment rate with rolling origin
 
 Published accounts of LendingClub's charge-off delay differ, so calculations of what was known at each date use four, five and six months after the last payment.
 
+## 2026-12-30 forecasting specification
+
+The gates passed on the real file: 90.5% timing agreement against 90% required, 0.4% undated and 103 usable months. The first gate passed narrowly, and 2015 loans alone reached 89.7%.
+
+The gates did not fix the model, horizon or error measure. This entry does. It was written after viewing the whole-history default index, and before producing any forecast on real loans.
+
+- **Target.** The share of loans at risk that first miss a payment in a given month, among loans issued by the forecast origin. The composition of the book is projected, not taken from the future.
+- **Candidate.** Age-specific default rates multiplied by an index forecast. The index forecast is a direct first-order autoregression on its logarithm.
+- **Baselines.** The last known monthly rate, and age-specific rates alone. A six-month average of the index is reported for information.
+- **Primary comparison.** Three months ahead, with charge-offs known five months after the last payment. Horizons of one and six months and lags of four and six are sensitivity checks.
+- **Rule.** Forecasting succeeds if the candidate lowers mean absolute error against both baselines and both 95% intervals lie below zero. Intervals resample six-month blocks 10,000 times.
+
+The rule is strict. On synthetic loan books shaped like this one, it never declared success in 72 cases with a real calendar pattern, and did so wrongly in 3 of 48 cases without one. Simpler candidates tried on synthetic data did no better. A failure therefore means that no gain was shown. It does not mean that conditions never changed.
+
+At least 36 usable months must be known at each origin. The last six usable months are dropped. Unresolved loans are excluded throughout, which a lender forecasting at the time could not have done.
+
 ## 2026-12-29 research assessment
 
 Embed the verified model's standardisation, categories, trees and sigmoid coefficients only when requested at build time. Require complete inputs. Display probabilities and expected loss without using the classification threshold for approval. Keep applications out of stored reports.

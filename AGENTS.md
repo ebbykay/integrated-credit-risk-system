@@ -13,7 +13,7 @@ Maintain code, configuration, documentation, and meaningful validation together.
 - Prevent leakage from repayment, recoveries, collections, and other post-decision information.
 - Fit preprocessing and resampling only on training data.
 - Select models and thresholds using validation data; reserve test data for final evaluation.
-- Keep time-series forecasting conditional until historical validity is established.
+- The recorded forecast test was unsuccessful. Do not present forecasts as validated. New methods need a specification fixed before they run.
 - Treat LendingClub results as international research evidence; do not claim Ghana validation.
 - Never invent results, citations, data inspection, completed training, or business performance.
 - Keep research references verifiable and reconcile in-text citations with APA 7 references when updating academic documents.

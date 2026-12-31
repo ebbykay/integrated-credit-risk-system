@@ -46,7 +46,7 @@ Negative or non-numeric values count as missing. Missing numbers take the median
 | `funded_amnt`, `total_rec_prncp` | Exposure at default |
 | `recoveries`, `collection_recovery_fee` | Net recoveries |
 | `total_pymnt`, `total_rec_int`, `total_rec_late_fee` | Cash received |
-| `last_pymnt_d` | Stand-in for default timing. May include payments after charge-off, which the timing gate tests |
+| `last_pymnt_d` | Stand-in for default timing. Agrees with instalments paid within two months for 90.5% of charge-offs |
 
 ## Population limits
 

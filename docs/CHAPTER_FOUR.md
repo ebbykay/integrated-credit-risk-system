@@ -49,7 +49,27 @@ The test Brier difference for XGBoost minus Random Forest was −0.000094. A pai
 | 2014 | 162,570 | 22,315 | 13.73% |
 | 2015 | 282,787 | 42,089 | 14.88% |
 
-The share fell in 2013 and rose in both subsequent cohorts. These figures group loans by the month or year they were issued and look ahead to their eventual outcomes. A lender forecasting in January 2015, for example, would have needed to know which earlier outcomes were already observable on that date. The data audit could not establish that timing. The study therefore reports descriptive cohort analysis. Historical forecasting remains conditional on a dated performance history. [Forecasting decision](DECISIONS.md)
+The share fell in 2013 and rose in both subsequent cohorts. These figures group loans by the month or year they were issued and look ahead to their eventual outcomes. A lender forecasting in January 2015, for example, would have needed to know which earlier outcomes were already observable on that date.
+
+### Could earlier outcomes have been known in time?
+
+The source has no default date. The month after the last recorded payment was used instead. For 90.5% of charged-off loans, that month agreed within two months with the number of instalments paid. The required level, fixed beforehand, was 90%. The 2015 loans alone reached 89.7%, so the dates are usable but approximate.
+
+With these dates, and assuming charge-offs became known five months after the last payment, only 32% of the 2012–2013 development loans had a known outcome by December 2014. For the calibration loans the share was 9%. A lender could therefore not have trained this model in time to use it in 2015. The test measures how well the relationships carry over to later loans. It does not simulate a lender working at that date. [Outcome timing](../reports/loan_outcomes.json)
+
+### Forecasting missed payments
+
+The dated records gave 103 usable months, enough to test forecasts. The target was the share of loans that first missed a payment three months ahead. The specification was recorded before any forecast was produced. It compared one model with two baselines over 61 monthly forecasts, from June 2013 to June 2018.
+
+| Method | Mean absolute error (percentage points) |
+|---|---:|
+| Last known monthly rate | 0.113 |
+| Default rates by loan age | 0.078 |
+| Loan age and autoregression (the candidate) | 0.107 |
+
+The mean observed rate was 0.597%. The candidate was less accurate than loan age alone by 0.029 points (95% interval 0.020 to 0.038), and its small gain over the last known rate was uncertain (−0.027 to 0.019). **Forecasting therefore failed its test.** The candidate also lost to loan age alone at one and six months ahead and with reporting delays of four and six months. All methods predicted too few missed payments, partly because later cohorts performed worse than earlier ones.
+
+A simple six-month average of recent conditions had a lower error, 0.061 points. It was included for information and was not the method under test, so this suggests a question for new data and does not count as a success. The test was also strict and could miss a real pattern. [Forecast results](../reports/forecast.json) and [specification](DECISIONS.md)
 
 ## 4.5 Portfolio selection and sensitivity
 
@@ -71,7 +91,7 @@ The 108 monthly solutions satisfied their respective constraints as measured by 
 
 Tightening the loss limit from 10% to 5% of budget reduced the selected count from 2,934 to 2,329 and reduced expected loss by about USD 815,354. Raising the limit to 15% yielded the same base totals. The 10% limit did not bind in any month, so capital alone determined the base selection. Relaxing the limit provided no additional estimated value. The cost assumption also had a large effect. At 20% term cost, only 400 loans were selected.
 
-Of the 2,934 loans selected under the base assumptions, 551 eventually charged off (18.78%). This is a count of observed outcomes. Dollar losses depend on principal, repayments and recoveries. The USD 2.16 million figure is an expected value under simplified contractual cash-flow assumptions; realised profit was not measured. The next subsection compares those outcomes with the predictions. [Monthly portfolio results](../reports/monthly_portfolios_2015.json)
+Of the 2,934 loans selected under the base assumptions, 551 eventually charged off (18.78%). This is a count of observed outcomes. Dollar losses depend on principal, repayments and recoveries. The USD 2.16 million figure is an expected value under simplified contractual cash-flow assumptions. The next subsections compare it with what happened. [Monthly portfolio results](../reports/monthly_portfolios_2015.json)
 
 ### Did the selected loans carry the predicted risk?
 
@@ -88,13 +108,55 @@ The optimiser's estimates depend on the probabilities being reliable for the loa
 
 The selected loans were predicted to be safer than the average candidate and turned out to be riskier. The gap among them was almost four times the gap across the cohort. It appeared under all nine settings and for all four classifiers, with base-policy gaps between 6.9 points for XGBoost and 10.0 points for Decision Tree. The intervals resample the twelve issue months and share the limitations described in Section 4.3.
 
-The financial consequence is substantial. Applying the observed rate to the base portfolio with the same 60% loss assumption gives an estimated loss of USD 4.36 million. The model expected USD 2.75 million and the limit was USD 3.87 million. Estimated net value falls from USD 2.16 million to approximately USD 0.16 million, close to the break-even charge-off rate of about 19.4%. The Decision Tree portfolio had the largest estimated value in the classifier comparison below, and falls to approximately −USD 0.45 million.
+The financial consequence is substantial. If everything else had gone as assumed, the observed charge-offs would have cut the base portfolio's net value from USD 2.16 million to approximately USD 0.16 million. The Decision Tree portfolio had the largest estimated value in the classifier comparison below, and would have fallen to approximately −USD 0.45 million. Payment records later showed that the other assumptions were also inaccurate, as described under “What the selected loans returned”.
 
-Two mechanisms may contribute. First, selecting the highest estimates favours loans whose risk happens to be underestimated, an effect Smith and Winkler (2006) call the optimizer's curse. Second, the classifiers exclude the interest rate, while the objective rewards larger instalments. If the lender charged more for risks that the 16 predictors do not capture, the optimiser would favour those loans. The large gap at a 20% term cost, where only the highest-yielding loans remain profitable, is consistent with this. These explanations have not been tested on loan-level data.
+Two mechanisms may contribute. First, selecting the highest estimates favours loans whose risk happens to be underestimated, an effect Smith and Winkler (2006) call the optimizer's curse. Second, the classifiers exclude the interest rate, while the objective rewards larger instalments. If the lender charged more for risks that the 16 predictors do not capture, the optimiser would favour those loans. The large gap at a 20% term cost, where only the highest-yielding loans remain profitable, is consistent with this. The interest rate experiment below tests the second explanation.
 
 Chance is a very unlikely explanation. A simulation drew 20,000 outcomes for the base portfolio using the predicted probabilities. Loans shared a common factor whose correlation, 0.0015, was estimated from the 36 issue months of 2012–2014. None of the simulated portfolios reached the 551 charge-offs observed. With the much higher correlation of 0.032 given by the Basel formula for other retail lending, about 4% did. The simulation treats loans selected in the same month as alike, and 2012–2014 included no severe downturn. [Simulation results](../reports/credit_risk_engine.json)
 
-Predicted rates in the table weight loans by principal and observed rates weight loans equally, because the stored reports contain only these totals. The adjusted dollar figures treat loans within a portfolio as alike. They are approximations and do not measure realised profit. [Selection results](../reports/selection_risk_2015.json)
+Predicted rates in the table weight loans by principal and observed rates weight loans equally, because the stored reports contain only these totals. The adjusted dollar figures treat loans within a portfolio as alike. With loan-level data and equal weighting by principal, the base gap is 6.6 points (11.8% against 18.5%). [Selection results](../reports/selection_risk_2015.json)
+
+### Does the interest rate explain the gap?
+
+The payment records support the second explanation. Sampled 2015 loans were split into five bands by promised payments per dollar borrowed. In the cheapest band the model predicted 7.7% charge-offs and 5.1% occurred. In the most expensive band it predicted 18.3% and 27.0% occurred. LendingClub's prices contained risk information that the 16 predictors lacked.
+
+An experiment added the contractual interest rate to the XGBoost model. The decision rule was fixed beforehand and used only July–December 2014 loans. It supported the rate model. The Brier score fell by 0.00133 (95% interval 0.00112 to 0.00153), and the gap among selected loans fell from 7.5 to 4.5 points (reduction of 1.8 to 4.2). The table shows the 2015 follow-up, with rates weighted by principal.
+
+| Probabilities used | Loans selected | Predicted | Observed | Gap (points) | Realised net value (USD) |
+|---|---:|---:|---:|---:|---:|
+| Published model | 2,934 | 11.8% | 18.5% | 6.6 | −267,418 |
+| With the interest rate | 2,785 | 11.9% | 15.4% | 3.6 | −6,940 |
+| Interest rate alone | 3,222 | 16.6% | 23.1% | 6.6 | −681,484 |
+| Published, scaled up using 2014 | 1,325 | 14.7% | 16.5% | 1.8 | −117,158 |
+
+Adding the rate roughly halved the gap but did not close it. The improvement in realised value, USD 260,478, is uncertain (95% interval −13,568 to 539,445). The rate model also understated risk more across all 2015 loans, predicting 11.7% against 14.9% observed, although it ranked borrowers better (ROC-AUC 0.684 against 0.659). It is therefore promising but not ready to replace the published model. The 2015 outcomes had already been studied, so these figures are a follow-up and not a fresh test. [Experiment results](../reports/rate_experiment.json)
+
+### What the selected loans returned
+
+The payment records show what each loan paid back. The optimiser assumed that charged-off loans lose 60% of principal and that repaid loans make all 36 payments. Neither assumption held.
+
+- Charged-off loans selected in 2015 lost **40%** of principal after all payments and recoveries. Across all earlier loans the figure was 36%.
+- About 60% of repaid loans finished at least three months early. Repaid loans in the selected portfolio paid 95% of the contractual total, because early repayment ends the interest.
+
+| Step for the base 2015 portfolio | USD |
+|---|---:|
+| Net value estimated by the optimiser | 2,158,215 |
+| More charge-offs than predicted | −1,974,768 |
+| Smaller loss on each charged-off loan | +1,427,423 |
+| Interest lost to early repayment | −1,878,287 |
+| **Realised net value** | **−267,418** |
+
+The loss on charged-off loans was USD 2.86 million, close to the USD 2.75 million expected. This agreement is a coincidence. The model predicted too few charge-offs, and the assumption overstated the cost of each one. Actual losses stayed within the limit in every month.
+
+| Realised net value (USD) | July–December 2014 | 2015 |
+|---|---:|---:|
+| Optimiser | 135,903 | −267,418 |
+| Lowest risk first | 142,037 | −187,239 |
+| Highest expected value first | 190,257 | −169,081 |
+
+The optimiser had the highest estimated value but the lowest realised value of the three in both periods. The differences are small, no intervals were calculated for them, and all three rules spent about the same capital. Optimising more precisely on unreliable estimates brought no visible benefit here.
+
+These values deduct an assumed cost of 10% of principal on repaid loans, whatever their actual length. Before that cost, the selected 2015 loans returned about USD 2.89 million more than was lent. The sign of the result therefore depends on the cost assumption. The figures ignore the timing of cash flows and the reinvestment of early repayments. [Backtest results](../reports/backtest.json)
 
 ### How the classifier changed funding decisions
 
@@ -107,13 +169,13 @@ Each classifier scored the same twelve monthly pools using its previously select
 | Random Forest | 2,761 | 2,470 | 38,676,250 | 2,281,584 | 524 (18.98%) |
 | XGBoost | 2,934 | 2,934 | 38,676,625 | 2,158,215 | 551 (18.78%) |
 
-The expected values use each classifier’s own probability estimates. A larger estimate alone cannot identify the most profitable allocation. The overlap count directly measures agreement on which loans to fund. Observed charge-offs describe outcomes in the selected pools; realised net profit would require cash-flow and recovery data. [Portfolio comparison](../reports/model_decisions.json)
+The expected values use each classifier’s own probability estimates. A larger estimate alone cannot identify the most profitable allocation. The overlap count directly measures agreement on which loans to fund. Observed charge-offs describe outcomes in the selected pools. Realised value was measured only for XGBoost. [Portfolio comparison](../reports/model_decisions.json)
 
 ## 4.6 Implications and scope
 
-The prototype demonstrates that a lender can use estimated probabilities to compare funding choices under explicit constraints. The strongest classification model improved only slightly on Random Forest. The probabilities were reasonably reliable across the cohort but not among the loans selected by the optimiser. The estimated net values should therefore not be read as achievable returns, and an expected-loss limit based on these probabilities did not control the loss implied by later outcomes. A lender would need to check calibration on selected loans before using such a system. The more consequential decision was how the allocation changed as the assumed cost or loss limit changed. Across the four classifiers, the share of selected loans that eventually charged off ranged from 18.78% for XGBoost to 22.00% for Decision Tree. These descriptive differences apply to the historical pools.
+The prototype demonstrates that a lender can use estimated probabilities to compare funding choices under explicit constraints. The strongest classification model improved only slightly on Random Forest. The probabilities were reasonably reliable across the cohort but not among the loans selected by the optimiser. The estimated net values should therefore not be read as achievable returns. The portfolio expected to gain USD 2.16 million lost USD 0.27 million under the study's cost assumption. Including the lender's own price reduced the error by about half. Early repayment mattered almost as much as default. A lender would need to check calibration on selected loans, and model early repayment, before using such a system. The more consequential decision was how the allocation changed as the assumed cost or loss limit changed. Across the four classifiers, the share of selected loans that eventually charged off ranged from 18.78% for XGBoost to 22.00% for Decision Tree. These descriptive differences apply to the historical pools.
 
-All empirical results concern resolved, accepted US consumer loans. The exclusion of rejected and unresolved loans limits generalisation. Chronological testing measures differences across origination cohorts, while historical availability of all training outcomes at deployment dates remains unverified. Applying the system in Ghana would require local borrower data, calibration and institutional validation.
+All empirical results concern resolved, accepted US consumer loans. The exclusion of rejected and unresolved loans limits generalisation. Chronological testing measures differences across origination cohorts. Most training outcomes were not yet known when the 2015 loans were issued. Applying the system in Ghana would require local borrower data, calibration and institutional validation.
 
 ## Reference
 

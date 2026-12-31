@@ -10,7 +10,7 @@ flowchart TD
     S --> O[outcomes: loss severity and default timing]
     P --> B[backtest and rate_experiment]
     P --> R[selection and risk: loss distribution, stress, grades]
-    O --> V[vintage: default index and forecasting gates]
+    O --> V[vintage and forecast: default index and rolling tests]
     M --> D[Offline dashboard and planner]
     R --> D
     D --> W[Local workspace: accounts, review, audit history]
@@ -35,7 +35,7 @@ The current stack meets present needs. Each proposed tool has a trigger that wou
 | Data processing | csv and pandas | Polars, DuckDB, PyArrow | Keep. One file, read in a few minutes. Reconsider for several sources or repeated queries |
 | Models | scikit-learn, XGBoost | Same | Keep |
 | Optimisation | SciPy with HiGHS | Pyomo, OR-Tools | Keep. HiGHS solves 1,000 loans within its 0.01% tolerance. Pyomo helps once there are many constraint types |
-| Survival and forecasting | None | Lifelines, Statsmodels | Add if the time series gates pass |
+| Survival and forecasting | NumPy | Lifelines, Statsmodels | Add Lifelines for the survival model. The forecasts did not justify a larger library |
 | Explanations | Permutation importance | SHAP | Add with per-loan explanations |
 | Experiment and data tracking | Fingerprints and committed reports | MLflow, DVC | Keep. Reconsider when models are retrained regularly |
 | Backend | FastAPI, loopback only | FastAPI | Keep |
