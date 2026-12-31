@@ -90,7 +90,7 @@ def installed():
 
 def run(search, work, output, reports):
     from . import (backtest, cohort, comparison, correction, evaluation, measured_rates, outcomes, portfolio,
-                   rate_experiment)
+                   rate_experiment, thesis_analysis)
 
     def read(name):
         return json.loads((reports / name).read_text(encoding='utf-8'))
@@ -139,7 +139,8 @@ def run(search, work, output, reports):
              'correction': lambda: correction.run(source, model, output / 'outcomes.json', reports),
              'rate_experiment': lambda: rate_experiment.run(source, model, reports),
              'backtest': lambda: backtest.run(source, model, reports),
-             'evaluation': lambda: evaluation.run(table, model, reports)}
+             'evaluation': lambda: evaluation.run(table, model, reports),
+             'thesis_analysis': lambda: thesis_analysis.run(source, table, model, reports)}
     for name, step in steps.items():
         path = output / (name + '.json')
         if path.exists():

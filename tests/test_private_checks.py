@@ -69,9 +69,15 @@ class PrivateCheckTests(unittest.TestCase):
         self.assertEqual(set(status['steps'].values()), {'done'})
         self.assertEqual({p.name for p in output.iterdir()},
                          {'outcomes.json', 'portfolio_replay.json', 'rate_experiment.json', 'backtest.json',
-                          'evaluation.json', 'measured_rates.json', 'correction.json', 'status.json'})
+                          'evaluation.json', 'measured_rates.json', 'correction.json',
+                          'thesis_analysis.json', 'status.json'})
         gaps = json.loads((output / 'outcomes.json').read_text())['timing']['test']['agree_within_2_months']
         self.assertEqual(gaps, 1)
+        thesis = json.loads((output / 'thesis_analysis.json').read_text())
+        chosen = thesis['calibration_effect_2015']['XGBoost']['sigmoid']
+        replay = json.loads((output / 'backtest.json').read_text())['test_2015']['published_probabilities']['optimiser']
+        self.assertAlmostEqual(chosen['realised_net_value'], replay['realised_net_value'], 4)
+        self.assertEqual(chosen['loans'], replay['loans'])
         follow_up = json.loads((output / 'measured_rates.json').read_text())
         original = json.loads((output / 'backtest.json').read_text())['test_2015']['published_probabilities']
         self.assertEqual(follow_up['test_2015']['original'], original)
