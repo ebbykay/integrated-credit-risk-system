@@ -1,6 +1,6 @@
 # Development roadmap and handoff
 
-Updated 2026-12-30.
+Updated 2026-12-31.
 
 ## Current handoff
 
@@ -218,3 +218,11 @@ The project owner approved building and testing a correction. Added `credit_risk
 The project owner then ran it in Colab. The correction passed its rule and closed the 2015 gap. The measured rates failed theirs. DECISIONS.md holds the figures and limits. Nothing was adopted.
 
 Next: confirm the correction on unused loans, and build a version limited to outcomes known at each date.
+
+## 2026-12-31 session: analyses for the final chapters
+
+- Added `credit_risk.thesis_analysis` with loan characteristics, the effect of calibration on selection and a loss-limit frontier. Definitions were recorded in DECISIONS.md before any run on real loans.
+- Added the step to the private notebook, and tests for the functional checks listed in Chapter Three.
+- All 97 tests passed locally.
+- **Blocker:** the analyses need one notebook run by the owner, because the source file is private.
+- **Next:** review `thesis_analysis.json` and add its tables to the final report.

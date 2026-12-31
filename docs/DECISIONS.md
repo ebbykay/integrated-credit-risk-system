@@ -165,6 +165,16 @@ January–June 2014 sets the constant for July–December 2014. July–December 
 
 The shift for 2015 depends on outcomes not known at the time. The correction has not been adopted in the published policy or the dashboard. [Report](../reports/correction.json)
 
+## 2026-12-31 analyses for the final chapters
+
+The proposal promised three analyses that no earlier report contains. Their definitions were recorded before the run.
+
+- **Characteristics.** All 589,249 loans. Numeric fields are cut into five bands of similar size. Each has medians by outcome, a standardised mean difference and a one-variable ROC-AUC. Categories show loans and charge-off rates. Income is crossed with debt-to-income in thirds. The lowest and highest bands are compared in each year. These describe associations and choose nothing.
+- **Calibration and selection.** Each classifier's raw, sigmoid and isotonic probabilities select from the same 2015 pools under the base policy. The report gives overlap with the raw selection, predicted and observed charge-offs, realised net value, and recorded outcomes valued at the assumed gains and losses.
+- **Loss-limit frontier.** XGBoost. Limits at 25%, 50%, 75% and 100% of the expected loss chosen with capital as the only limit.
+
+The 2015 outcomes have been studied before, so these are descriptive follow-ups. No model, policy or threshold will change because of them.
+
 ## 2026-12-29 research assessment
 
 Embed the verified model's standardisation, categories, trees and sigmoid coefficients only when requested at build time. Require complete inputs. Display probabilities and expected loss without using the classification threshold for approval. Keep applications out of stored reports.

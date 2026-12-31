@@ -4,6 +4,8 @@ Notable changes for users of the research code and prototype. Session notes are 
 
 ## Unreleased
 
+- Analyses promised in the proposal: loan characteristics, the effect of calibration on selection and a loss-limit frontier. Ready to run on the real file
+- Tests for the functional checks listed in Chapter Three
 - Correction for the risk of selected loans. It passed its rule and closed the 2015 gap in a follow-up, but is not adopted
 - Follow-up of the base policy with measured loss and repayment rates, which lowered realised value and was not adopted
 - Results from the real loan file: loss severity, default timing, backtest, interest rate experiment and extended metrics
