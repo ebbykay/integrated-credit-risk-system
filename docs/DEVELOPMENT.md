@@ -4,7 +4,7 @@ Updated 2026-12-29.
 
 ## Current handoff
 
-The four-model comparison, portfolio evaluation and Chapter Four results are complete. The `review` command compares recorded allocations by policy and issue month. The full replay passed. The dashboard supports historical comparisons and, with the verified model, individual assessment, batch optimisation, a rule-based plan assistant and supervised portfolio reviews. The optional local server adds officer and reviewer access, persistent application snapshots and an audit history. The [project audit](PROJECT_AUDIT.md) found that the optimiser's selected loans charged off at 18.8% against a predicted 11.8%. Next, run `credit_risk.backtest` and `credit_risk.evaluation` on the private source and model, then choose a remedy. The audit holds the prioritised backlog. Historical outcome timing and validation on Ghanaian loans remain open.
+The four-model comparison, portfolio evaluation and Chapter Four results are complete. The `review` command compares recorded allocations by policy and issue month. The full replay passed. The dashboard supports historical comparisons and, with the verified model, individual assessment, batch optimisation, a rule-based plan assistant and supervised portfolio reviews. The optional local server adds officer and reviewer access, persistent application snapshots and an audit history. The [project audit](TECHNICAL_AUDIT.md) found that the optimiser's selected loans charged off at 18.8% against a predicted 11.8%. Next, run the Colab notebook on the private source, then choose a remedy. The [roadmap](DEVELOPMENT_ROADMAP.md) holds the prioritised backlog. Historical outcome timing and validation on Ghanaian loans remain open.
 
 ## Completed
 
@@ -158,7 +158,7 @@ The next entry was written before this work and still lists the case list as pla
 
 ## Repository audit and selection risk
 
-Audited the repository at 4224168 and recorded findings and a backlog in [PROJECT_AUDIT.md](PROJECT_AUDIT.md). Added `credit_risk.selection`, which compares predicted and observed risk among selected loans from the committed reports. Revised Chapter Four and the defence notes with the result. The dashboard, batch planner and downloaded review now show it.
+Audited the repository at 4224168 and recorded findings and a backlog in [TECHNICAL_AUDIT.md](TECHNICAL_AUDIT.md). Added `credit_risk.selection`, which compares predicted and observed risk among selected loans from the committed reports. Revised Chapter Four and the defence notes with the result. The dashboard, batch planner and downloaded review now show it.
 
 Added `credit_risk.backtest` and `credit_risk.evaluation` for the private data. Both were tested on synthetic loans only. In that test the lender prices a risk the model cannot see. The backtest detected the resulting error, and the 2014 multiplier reduced it without removing it. This shows that the code works and says nothing about LendingClub loans.
 
@@ -179,3 +179,15 @@ Next, run the backtest, the extended evaluation and this experiment together on 
 ## One-click private checks
 
 Added `credit_risk.private_checks` and a [Colab notebook](../notebooks/run_private_checks.ipynb) that run the three loan-level checks from the files in Google Drive. Tests cover a zipped download, a missing model, a resumed run, a failed step and a wrong file. The notebook was executed locally with a stand-in for Drive. It has not been run in Colab, where a different environment could rebuild a model whose fingerprint differs from the published one. `status.json` records whether the fingerprint and metrics match.
+
+## Risk engine and engineering baseline
+
+Added `credit_risk.risk`, which estimates default correlation, simulates portfolio losses, applies stress tests and assigns grades from committed reports. The simulation makes chance a very unlikely explanation for the selection gap. Added `credit_risk.outcomes` and `credit_risk.vintage` to measure loss severity, exposure, default timing and vintages from the private file. Forecasting gates were recorded in DECISIONS.md and pushed before any real run.
+
+Retrieved the fitted model from private storage. Its fingerprint matches the published model, and the dashboard built from it reproduced every figure in the README's batch planning example. The source file exceeds the connector's 10 MB limit.
+
+Added status, roadmap, architecture, data, validation, risk, optimisation and test documents. The project audit is now TECHNICAL_AUDIT.md, and its backlog moved to the roadmap.
+
+All 74 local tests passed on Python 3.12. The risk, outcome and selection tests also passed on 3.10. No new code has run on the real loan file.
+
+Next: run the [Colab notebook](../notebooks/run_private_checks.ipynb), then report the interest rate experiment, measured loss rates and forecasting gates.

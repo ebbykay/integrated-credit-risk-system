@@ -1,4 +1,4 @@
-# Project audit — 2026-12-29
+# Technical audit — 2026-12-29
 
 Baseline: `main` at 4224168. This audit read the code, reports, documents, history and CI, and ran the test suite (35 passed on Python 3.12). The private source file and fitted model were unavailable, so no model was retrained and no portfolio was replayed.
 
@@ -45,15 +45,20 @@ Two explanations fit this pattern. Choosing the highest estimates favours loans 
 | 12 | `data/README.md` and `reports/README.md` said no audit or results existed. | Corrected |
 | 13 | The verified package versions appeared only in prose. | Added `requirements-replay.txt` |
 
-## Prioritised backlog
+## Second pass, same day
 
-1. **Run the loan-level checks** on the private source and model, using the [README commands](../README.md#check-the-selected-loans-against-recorded-outcomes). Everything in items 2 and 3 depends on them.
-2. **Decide how to correct selection risk.** Options: add the contractual rate to the model used for allocation, adjust probabilities using earlier selected portfolios, or tighten the limit. The first is approved as a separate experiment and implemented in `credit_risk.rate_experiment`, with its [protocol](DECISIONS.md) fixed in advance. Adoption would change the approved feature policy and needs separate approval. In a synthetic test, a single multiplier reduced the gap but did not remove it.
-3. **Replace the 60% loss and full-repayment assumptions** with rates measured on 2012–2014 loans, then rerun the 2015 comparison as a labelled follow-up. The 2015 results have now been examined and can no longer serve as an untouched test.
-4. **Settle the time series component with the supervisor.** The source includes last payment dates, which may allow approximate default timing and survival analysis. Check this before changing the title or scope.
-5. **Verify provenance:** licence, official dictionary and snapshot date.
-6. **Reconcile the proposal and thesis chapters** with the implemented methods and references.
-7. **Case list** with one row per linked case, search and status filters (carried over from the previous handoff). Implemented. See the [guide](../app/WORKSPACE.md#find-a-case).
-8. **Practitioner review and Ghanaian data.** Both need outside participants. Regulatory claims need verified sources first.
+Baseline: `main` at 3e9e322, after pull requests 2 to 4 were merged.
 
-Language-model assistants and agents should wait until items 1–3 are resolved. They would present the same understated risk more persuasively.
+| Check | Result |
+|---|---|
+| Branches and pull requests | All four pull requests merged. No open issues. Older branches hold only merged work |
+| Fitted model | Retrieved from private storage. Fingerprint matches the published model |
+| Dependencies | `pip-audit` found no known vulnerabilities in the declared packages. The scan resolved XGBoost separately and did not cover it |
+| CI | Runs all tests on Python 3.10 and 3.12. It has no browser, coverage or dependency checks |
+| Source file | Still unavailable here. The Drive connector's 10 MB limit blocks the 390 MB file |
+| Is the selection gap chance? | Very unlikely. See [risk methodology](RISK_METHODOLOGY.md#loss-distribution) |
+| Full replay after the portfolio refactor | Added to the [notebook](../notebooks/run_private_checks.ipynb), not yet run |
+
+The proposed technology stack was compared with the current one in [ARCHITECTURE.md](ARCHITECTURE.md#technology-choices). No replacement is justified yet.
+
+The backlog has moved to the [roadmap](DEVELOPMENT_ROADMAP.md).

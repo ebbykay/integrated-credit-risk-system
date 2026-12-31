@@ -9,7 +9,7 @@ from unittest import mock
 
 from sklearn.dummy import DummyClassifier
 
-from credit_risk import comparison
+from credit_risk import comparison, portfolio
 from credit_risk.audit import audit, fingerprint
 from credit_risk.cohort import export
 from credit_risk.private_checks import SOURCE_NAME, find_source, run
@@ -55,7 +55,7 @@ class PrivateCheckTests(unittest.TestCase):
         shutil.copy(cls.root / 'original' / 'comparison.json', cls.reports / 'four_model_comparison.json')
         cls.model = cls.root / 'original' / 'selected.joblib'
         (cls.reports / 'monthly_portfolios_2015.json').write_text(
-            json.dumps({'model_sha256': fingerprint(cls.model)}))
+            json.dumps(portfolio.run(source, cls.model, manifest)))
         # Kaggle downloads arrive as a zip holding the compressed CSV.
         with zipfile.ZipFile(cls.drive / 'archive.zip', 'w') as archive:
             archive.write(source, 'data/' + SOURCE_NAME)
@@ -68,7 +68,10 @@ class PrivateCheckTests(unittest.TestCase):
         self.assertEqual(status['rebuilt_metrics'], 'match the published report')
         self.assertEqual(set(status['steps'].values()), {'done'})
         self.assertEqual({p.name for p in output.iterdir()},
-                         {'rate_experiment.json', 'backtest.json', 'evaluation.json', 'status.json'})
+                         {'outcomes.json', 'portfolio_replay.json', 'rate_experiment.json', 'backtest.json',
+                          'evaluation.json', 'status.json'})
+        gaps = json.loads((output / 'outcomes.json').read_text())['timing']['test']['agree_within_2_months']
+        self.assertEqual(gaps, 1)
         again = run(self.drive.parent, work, output, self.reports)
         self.assertEqual(set(again['steps'].values()), {'kept from an earlier run'})
 
@@ -87,6 +90,12 @@ class PrivateCheckTests(unittest.TestCase):
         self.assertEqual(status['model'], 'found')
         self.assertIn('Cohort differs', status['steps']['evaluation'])
         self.assertEqual(status['steps']['backtest'], 'done')
+        published = json.loads((reports / 'monthly_portfolios_2015.json').read_text())
+        published['monthly']['2015-03']['base']['portfolio']['count'] += 1
+        (reports / 'monthly_portfolios_2015.json').write_text(json.dumps(published))
+        (self.root / 'results2' / 'portfolio_replay.json').unlink()
+        status = run(drive, self.root / 'work2', self.root / 'results2', reports)
+        self.assertIn('2015-03.base.portfolio.count', status['steps']['portfolio_replay'])
 
     def test_wrong_file_is_named(self):
         folder = self.root / 'wrong'

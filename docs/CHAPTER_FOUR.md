@@ -92,6 +92,8 @@ The financial consequence is substantial. Applying the observed rate to the base
 
 Two mechanisms may contribute. First, selecting the highest estimates favours loans whose risk happens to be underestimated, an effect Smith and Winkler (2006) call the optimizer's curse. Second, the classifiers exclude the interest rate, while the objective rewards larger instalments. If the lender charged more for risks that the 16 predictors do not capture, the optimiser would favour those loans. The large gap at a 20% term cost, where only the highest-yielding loans remain profitable, is consistent with this. These explanations have not been tested on loan-level data.
 
+Chance is a very unlikely explanation. A simulation drew 20,000 outcomes for the base portfolio using the predicted probabilities. Loans shared a common factor whose correlation, 0.0015, was estimated from the 36 issue months of 2012–2014. None of the simulated portfolios reached the 551 charge-offs observed. With the much higher correlation of 0.032 given by the Basel formula for other retail lending, about 4% did. The simulation treats loans selected in the same month as alike, and 2012–2014 included no severe downturn. [Simulation results](../reports/credit_risk_engine.json)
+
 Predicted rates in the table weight loans by principal and observed rates weight loans equally, because the stored reports contain only these totals. The adjusted dollar figures treat loans within a portfolio as alike. They are approximations and do not measure realised profit. [Selection results](../reports/selection_risk_2015.json)
 
 ### How the classifier changed funding decisions

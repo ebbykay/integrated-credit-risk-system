@@ -1,0 +1,238 @@
+{
+  "source_sha256": "55c16f75120f897683f02e7aabcf080d0e4a20c4832feb1d592cfa941bd62a2d",
+  "model_sha256": "0c95f33fc4f7c6733fac282e7491f022f5a92a7d244bda138e4058eeef7333a3",
+  "note": "Selected loans within a month are treated as alike. Loss and cost rates are assumptions.",
+  "portfolio": {
+    "loans": 2934,
+    "capital": 38676625.0,
+    "loss_limit": 3867847.5,
+    "predicted_rate": 0.11846023805178729,
+    "observed_charge_offs": 551,
+    "observed_rate": 0.18779822767552828
+  },
+  "correlation": {
+    "estimated_2012_2014": 0.0014896382235729541,
+    "interval_95pct": [
+      0.0005807406599205944,
+      0.0023677317442256595
+    ],
+    "follow_up_2015": 0.0003694230783915563,
+    "cohorts": 36
+  },
+  "simulation": {
+    "independent": {
+      "correlation": 0.0,
+      "predicted_risk": {
+        "expected_loss": 2750155.5733390427,
+        "unexpected_loss": 138023.9958773415,
+        "loss_95pct": 2978896.245256419,
+        "loss_99pct": 3070289.0540945968,
+        "loss_99_9pct": 3175420.0176646737,
+        "expected_shortfall_99pct": 3118169.9845517213,
+        "chance_loss_over_limit": 0.0,
+        "expected_net_value": 2156992.584278652,
+        "chance_negative_net_value": 0.0
+      },
+      "chance_of_observed_charge_offs_or_more": 0.0,
+      "observed_risk": {
+        "expected_loss": 4358251.213410034,
+        "unexpected_loss": 166766.91656664503,
+        "loss_95pct": 4637827.458488761,
+        "loss_99pct": 4745881.441541332,
+        "loss_99_9pct": 4867262.9088410335,
+        "expected_shortfall_99pct": 4797310.001548691,
+        "chance_loss_over_limit": 0.99855,
+        "expected_net_value": 162823.0214032144,
+        "chance_negative_net_value": 0.21675
+      }
+    },
+    "estimated_2012_2014": {
+      "correlation": 0.0014896382235729541,
+      "predicted_risk": {
+        "expected_loss": 2749250.5472932756,
+        "unexpected_loss": 226102.07893241325,
+        "loss_95pct": 3127867.7418521596,
+        "loss_99pct": 3299173.885956237,
+        "loss_99_9pct": 3491658.690027786,
+        "expected_shortfall_99pct": 3388560.3774859095,
+        "chance_loss_over_limit": 0.0,
+        "expected_net_value": 2158112.302701444,
+        "chance_negative_net_value": 0.0
+      },
+      "chance_of_observed_charge_offs_or_more": 0.0,
+      "observed_risk": {
+        "expected_loss": 4356441.473825116,
+        "unexpected_loss": 293832.4166653768,
+        "loss_95pct": 4849600.342350041,
+        "loss_99pct": 5053939.6341985455,
+        "loss_99_9pct": 5284882.356574393,
+        "expected_shortfall_99pct": 5161449.516495604,
+        "chance_loss_over_limit": 0.95475,
+        "expected_net_value": 165072.04637687613,
+        "chance_negative_net_value": 0.32055
+      }
+    },
+    "basel_other_retail": {
+      "correlation": 0.03205736516630775,
+      "predicted_risk": {
+        "expected_loss": 2745158.7189607522,
+        "unexpected_loss": 846545.8934307022,
+        "loss_95pct": 4266103.519598233,
+        "loss_99pct": 5091783.083593623,
+        "loss_99_9pct": 6127099.430797342,
+        "expected_shortfall_99pct": 5538090.416925997,
+        "chance_loss_over_limit": 0.1008,
+        "expected_net_value": 2163191.599329242,
+        "chance_negative_net_value": 0.0325
+      },
+      "chance_of_observed_charge_offs_or_more": 0.04235,
+      "observed_risk": {
+        "expected_loss": 4352176.3551805,
+        "unexpected_loss": 1142814.8189531702,
+        "loss_95pct": 6374626.056976491,
+        "loss_99pct": 7380507.617968864,
+        "loss_99_9pct": 8638737.324743379,
+        "expected_shortfall_99pct": 7906671.3644613065,
+        "chance_loss_over_limit": 0.64015,
+        "expected_net_value": 170361.71522607323,
+        "chance_negative_net_value": 0.4241
+      }
+    },
+    "draws": 20000,
+    "seed": 42
+  },
+  "stress": [
+    {
+      "charge_off_rate": 0.11846023805178729,
+      "loss_rate": 0.6,
+      "expected_net_value": 2158214.7198976646
+    },
+    {
+      "charge_off_rate": 0.11846023805178729,
+      "loss_rate": 0.8,
+      "expected_net_value": 1241828.999711332
+    },
+    {
+      "charge_off_rate": 0.11846023805178729,
+      "loss_rate": 1.0,
+      "expected_net_value": 325443.2795250005
+    },
+    {
+      "charge_off_rate": 0.18779822767552828,
+      "loss_rate": 0.6,
+      "expected_net_value": 162733.13160253875
+    },
+    {
+      "charge_off_rate": 0.18779822767552828,
+      "loss_rate": 0.8,
+      "expected_net_value": -1290038.0002849447
+    },
+    {
+      "charge_off_rate": 0.18779822767552828,
+      "loss_rate": 1.0,
+      "expected_net_value": -2742809.132172427
+    },
+    {
+      "charge_off_rate": 0.23474778459441037,
+      "loss_rate": 0.6,
+      "expected_net_value": -1188430.5943524644
+    },
+    {
+      "charge_off_rate": 0.23474778459441037,
+      "loss_rate": 0.8,
+      "expected_net_value": -3004394.5092118187
+    },
+    {
+      "charge_off_rate": 0.23474778459441037,
+      "loss_rate": 1.0,
+      "expected_net_value": -4820358.424071172
+    },
+    {
+      "charge_off_rate": 0.2816973415132924,
+      "loss_rate": 0.6,
+      "expected_net_value": -2539594.320307466
+    },
+    {
+      "charge_off_rate": 0.2816973415132924,
+      "loss_rate": 0.8,
+      "expected_net_value": -4718751.01813869
+    },
+    {
+      "charge_off_rate": 0.2816973415132924,
+      "loss_rate": 1.0,
+      "expected_net_value": -6897907.715969915
+    }
+  ],
+  "grades_2015": [
+    {
+      "grade": "A",
+      "probability_from": 0,
+      "probability_to": 0.05,
+      "loans": 20908,
+      "predicted": 0.03647709621572516,
+      "observed": 0.03357566481729481,
+      "score_at_mean": 628.026561474196,
+      "loss_per_100_lent_at_observed_rate": 2.014539889037689
+    },
+    {
+      "grade": "B",
+      "probability_from": 0.05,
+      "probability_to": 0.1,
+      "loans": 82653,
+      "predicted": 0.07717101665351611,
+      "observed": 0.08852673224202388,
+      "score_at_mean": 605.1600840712183,
+      "loss_per_100_lent_at_observed_rate": 5.3116039345214325
+    },
+    {
+      "grade": "C",
+      "probability_from": 0.1,
+      "probability_to": 0.15,
+      "loans": 82810,
+      "predicted": 0.12370487579862924,
+      "observed": 0.1457794952300447,
+      "score_at_mean": 590.0517274358889,
+      "loss_per_100_lent_at_observed_rate": 8.746769713802681
+    },
+    {
+      "grade": "D",
+      "probability_from": 0.15,
+      "probability_to": 0.2,
+      "loans": 55749,
+      "predicted": 0.1728156598685571,
+      "observed": 0.19718739349584746,
+      "score_at_mean": 578.7409364775093,
+      "loss_per_100_lent_at_observed_rate": 11.831243609750848
+    },
+    {
+      "grade": "E",
+      "probability_from": 0.2,
+      "probability_to": 0.25,
+      "loans": 27862,
+      "predicted": 0.22141998699397614,
+      "observed": 0.25260211040126335,
+      "score_at_mean": 569.8426351695928,
+      "loss_per_100_lent_at_observed_rate": 15.1561266240758
+    },
+    {
+      "grade": "F",
+      "probability_from": 0.25,
+      "probability_to": 0.3,
+      "loans": 9491,
+      "predicted": 0.26991268948435554,
+      "observed": 0.29385733853124013,
+      "score_at_mean": 562.272962116839,
+      "loss_per_100_lent_at_observed_rate": 17.631440311874407
+    },
+    {
+      "grade": "G",
+      "probability_from": 0.3,
+      "probability_to": 1.0,
+      "loans": 3314,
+      "predicted": 0.3342447598321427,
+      "observed": 0.35546167773083887,
+      "score_at_mean": 553.4431768323311,
+      "loss_per_100_lent_at_observed_rate": 21.327700663850333
+    }
+  ]
+}

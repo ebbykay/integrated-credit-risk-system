@@ -31,6 +31,7 @@ def synthetic_loans(per_month=150, months=BACKTEST_MONTHS, priced=True, seed=7):
             charged = rng.random() < risk
             paid = round(principal * .3, 2) if charged else round(36 * instalment, 2)
             recovered = round(principal * .05, 2) if charged else 0
+            last = year * 12 + month - 1 + (round(paid / instalment) if charged else 36)
             rows.append({
                 'id': str(len(rows)), 'issue_d': f'{NAMES[month - 1]}-{year}', 'term': '36 months',
                 'loan_status': 'Charged Off' if charged else 'Fully Paid', 'application_type': 'Individual',
@@ -41,7 +42,8 @@ def synthetic_loans(per_month=150, months=BACKTEST_MONTHS, priced=True, seed=7):
                 'fico_range_low': fico - 2, 'fico_range_high': fico + 2, 'earliest_cr_line': 'Jan-2000',
                 'total_pymnt': round(paid + recovered, 2), 'total_rec_prncp': paid, 'total_rec_int': 0,
                 'total_rec_late_fee': 0, 'recoveries': recovered,
-                'collection_recovery_fee': round(recovered * .2, 2)})
+                'collection_recovery_fee': round(recovered * .2, 2),
+                'last_pymnt_d': f'{NAMES[last % 12]}-{last // 12}'})
     return rows
 
 

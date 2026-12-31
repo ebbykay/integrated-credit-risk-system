@@ -89,7 +89,7 @@ def installed():
 
 
 def run(search, work, output, reports):
-    from . import backtest, cohort, comparison, evaluation, rate_experiment
+    from . import backtest, cohort, comparison, evaluation, outcomes, portfolio, rate_experiment
 
     def read(name):
         return json.loads((reports / name).read_text(encoding='utf-8'))
@@ -126,7 +126,15 @@ def run(search, work, output, reports):
     status['model_sha256'] = fingerprint(model)
     status['model_matches_published'] = status['model_sha256'] == expected_model
 
-    steps = {'rate_experiment': lambda: rate_experiment.run(source, model, reports),
+    def replay():
+        """Confirm that the current code still reproduces every published monthly portfolio."""
+        fresh = json.loads(json.dumps(portfolio.run(source, model, manifest)))
+        compare(read('monthly_portfolios_2015.json'), fresh, 'portfolio')
+        return {'published_portfolios_reproduced': True}
+
+    steps = {'outcomes': lambda: outcomes.run(source, reports),
+             'portfolio_replay': replay,
+             'rate_experiment': lambda: rate_experiment.run(source, model, reports),
              'backtest': lambda: backtest.run(source, model, reports),
              'evaluation': lambda: evaluation.run(table, model, reports)}
     for name, step in steps.items():
