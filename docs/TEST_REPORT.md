@@ -1,13 +1,13 @@
-# Test report — 2026-12-30
+# Test report — 2026-12-31
 
 Run on Linux with Python 3.12 and the versions in `requirements-replay.txt`. CI repeats every test on Python 3.10 and 3.12.
 
 | Suite | Tests | Result |
 |---|---:|---|
 | Local workspace: access, reviews, revisions, case list | 17 | Passed |
-| Research pipeline, risk engine, forecasts and dashboard logic | 68 | Passed |
+| Research pipeline, risk engine, forecasts and dashboard logic | 77 | Passed |
 | Full private workflow on synthetic loans | 3 | Passed |
-| **Total** | **88** | **Passed** |
+| **Total** | **97** | **Passed** |
 
 ## What the tests establish
 
