@@ -1,6 +1,6 @@
 # Defence speaking notes — results segment
 
-Allow around four minutes for this segment within the presentation.
+Allow around five minutes for this segment within the presentation.
 
 **What I tested.** “My project asks two related questions. How likely is a loan to be charged off? And when a lender has limited money, which combination of loans should it fund? I studied 589,249 individual LendingClub loans with a common 36-month term. I kept the 2015 loans for the final evaluation.”
 
@@ -13,6 +13,10 @@ Allow around four minutes for this segment within the presentation.
 **Why it happened.** “I tested one explanation. LendingClub charged more for risks my model could not see. When I added the interest rate, the gap roughly halved, but it did not close. I also found that many borrowers repaid early, which cost almost as much expected income as the extra defaults.”
 
 **A surprising result.** “I assumed that a failed loan loses 60 per cent. The records showed about 36. When I used the measured figure, the optimiser did worse, and the loss roughly doubled. The high assumption had been hiding the model's mistakes. This taught me that the risk estimates must be fixed first.”
+
+**How I corrected it.** “I added the interest rate and adjusted the risk estimates using the loans selected in the previous six months. In 2015 the gap between predicted and actual charge-offs closed. The portfolio moved from a loss of about 270,000 dollars to a gain of about 65,000, which is roughly break-even. There is an important limit. The adjustment used outcomes that a lender in January 2015 would not have known. So it shows where the problem was, and it is not yet a method a lender could use.”
+
+**What optimisation added.** “With corrected risk estimates, the optimiser and two simple rankings gave the same result. In this study, good risk estimates mattered more than a sophisticated optimiser.”
 
 **What the time series analysis showed.** “I rebuilt a monthly record of first missed payments and tested forecasts three months ahead. I fixed the rules before looking at the forecasts. My model did not beat a simple method based on the age of each loan, so I report it as unsuccessful. I also found that most training outcomes would not have been known by the start of 2015.”
 

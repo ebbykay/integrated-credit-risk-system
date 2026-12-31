@@ -215,4 +215,6 @@ Next: approval to correct the probabilities of selected loans, with a rule fixed
 
 The project owner approved building and testing a correction. Added `credit_risk.correction` and a notebook step. It adds the interest rate, then shifts every estimate by the error seen among loans selected in the previous six months. DECISIONS.md holds the two rules, written before any real run. The setup code of `rate_experiment` is now shared, and a test confirms that both earlier experiments give the same portfolios as before. All 88 local tests passed on Python 3.12.
 
-Next: run the notebook once more, then report the result whichever way the rules fall.
+The project owner then ran it in Colab. The correction passed its rule and closed the 2015 gap. The measured rates failed theirs. DECISIONS.md holds the figures and limits. Nothing was adopted.
+
+Next: confirm the correction on unused loans, and build a version limited to outcomes known at each date.

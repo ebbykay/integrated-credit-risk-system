@@ -157,6 +157,14 @@ January–June 2014 sets the constant for July–December 2014. July–December 
 
 **Check on synthetic lenders.** At the real pool size, the first rule passed in 13 of 16 cases where the extra input carried risk information. In 12 cases where it carried none, the rule passed 11 times, because the shift alone removed most of the gap. A pass therefore does not show that the interest rate helped. Only the separate comparisons can.
 
+**Result.** The run finished on real loans after this entry was pushed (b84577b), and its uncorrected portfolios matched both earlier reports exactly.
+
+- First rule: **passed**. The 2014 gap changed by −2.9 points (95% interval −4.1 to −1.8), and realised net value by USD +109,455 (−41,706 to 259,757). The shift was near zero in 2014, so the interest rate earned this pass.
+- Second rule: **failed**. The measured rates changed realised net value by USD −74,396 (−134,871 to −21,282). The original assumptions stay.
+- 2015 follow-up: the gap was −0.5 points (−1.9 to 1.0). Realised net value changed by USD +332,669 (45,347 to 657,297), which meets the recorded standard for claiming a gain.
+
+The shift for 2015 depends on outcomes not known at the time. The correction has not been adopted in the published policy or the dashboard. [Report](../reports/correction.json)
+
 ## 2026-12-29 research assessment
 
 Embed the verified model's standardisation, categories, trees and sigmoid coefficients only when requested at build time. Require complete inputs. Display probabilities and expected loss without using the classification threshold for approval. Keep applications out of stored reports.

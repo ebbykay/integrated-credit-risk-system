@@ -39,9 +39,9 @@ This matches the general form of revenue less expected loss less cost. It is a t
 
 | Method | Purpose | Condition |
 |---|---|---|
-| Corrected probabilities | Fix weakness 1 at its source | The interest rate halves the gap. The rest needs a further correction |
+| Corrected probabilities | Fix weakness 1 at its source | The interest rate and a shift from recent portfolios [closed the 2015 gap](../reports/correction.json). They need a version that uses only outcomes known at the time |
 | Expected cash flows with early repayment | Fix weakness 3 | Corrected probabilities first. Measured average rates alone [lowered realised value](../reports/measured_rates.json) |
-| Robust optimisation | Protect against understated risk by assuming a set number of probabilities are too low | Needed, since the correction is incomplete |
+| Robust optimisation | Protect against understated risk by assuming a set number of probabilities are too low | Lower priority after the correction |
 | Concentration limits | Cap exposure by purpose or state | Corrected probabilities and loss assumption |
 | Risk-return frontier | Show the trade-off instead of one answer | Corrected probabilities and loss assumption |
 | Stochastic programming | Optimise over simulated losses | A credible correlation for downturns |

@@ -1,4 +1,4 @@
-# Project status — 2026-12-30
+# Project status — 2026-12-31
 
 What works, what is only partly shown, and what is missing. Evidence links follow each claim. Work order is in the [roadmap](DEVELOPMENT_ROADMAP.md).
 
@@ -13,6 +13,7 @@ What works, what is only partly shown, and what is missing. Evidence links follo
 | Extended metrics (log loss, KS) | Validated | [Results](../reports/extended_metrics.json) |
 | Portfolio optimiser | Validated as an algorithm | Published portfolios reproduced exactly on 30 December. [Method](OPTIMISATION_METHODOLOGY.md) |
 | Risk of the selected loans | **Defective** | 18.8% charged off against 11.8% predicted. Chance is a very unlikely explanation |
+| Correction for selected loans | Validated as a follow-up, not adopted | Closed the 2015 gap, using outcomes not known at the time. [Results](../reports/correction.json) |
 | Realised value of selected loans | Validated | USD −0.27 million against +2.16 million estimated. [Backtest](../reports/backtest.json) |
 | Correction using the interest rate | Validated, partial | Halves the gap. Not adopted. [Experiment](../reports/rate_experiment.json) |
 | Loss given default, exposure at default | Validated | Loss is 36% to 39% of principal, not the assumed 60%. [Outcomes](../reports/loan_outcomes.json) |
@@ -39,4 +40,4 @@ What works, what is only partly shown, and what is missing. Evidence links follo
 
 ## Open
 
-No real-data check is outstanding. The dataset's licence, official dictionary and snapshot date are unconfirmed. The next correction to the selected loans' probabilities needs the project owner's approval.
+No real-data check is outstanding. The dataset's licence, official dictionary and snapshot date are unconfirmed. The correction needs a version that uses only outcomes known at the time, and a test on unused loans.

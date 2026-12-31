@@ -21,7 +21,7 @@ Run on Linux with Python 3.12 and the versions in `requirements-replay.txt`. CI 
 
 ## Real-data run
 
-The owner ran the notebook in Colab on 30 December with Python 3.13. All five steps finished, the source, cohort and model fingerprints matched, and the published portfolios were reproduced exactly. [Record](../reports/private_run_2026_12_30.json) A second run the same day added the measured-rates follow-up. It first confirmed that the original policy matched the published portfolios.
+The owner ran the notebook in Colab on 30 December with Python 3.13. All five steps finished, the source, cohort and model fingerprints matched, and the published portfolios were reproduced exactly. [Record](../reports/private_run_2026_12_30.json) A second run the same day added the measured-rates follow-up. It first confirmed that the original policy matched the published portfolios. A third run tested the correction for selected loans. Its uncorrected portfolios matched both earlier reports exactly.
 
 ## Browser checks
 
@@ -33,5 +33,4 @@ Chromium, run by hand. The case list was tested with synthetic records at 1280 a
 |---|---|
 | Independent repeat of the Colab run | Run once |
 | Windows, load, penetration and accessibility testing | Not attempted |
-| Correction for selected loans on real loans | Awaits the next Colab run |
 | Code coverage | Not measured |

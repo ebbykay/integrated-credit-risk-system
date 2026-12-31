@@ -188,9 +188,33 @@ A follow-up replaced the two inaccurate assumptions with rates measured on loans
 
 The original 60% loss assumption had acted as an accidental safety margin, partly offsetting the underestimated charge-offs. Correcting one error while leaving the other removed that protection. The probabilities of selected loans need to be corrected before the financial assumptions are updated. These figures are a follow-up on outcomes already studied. [Results](../reports/measured_rates.json)
 
+### Correcting the risk of selected loans
+
+The final follow-up corrected the probabilities in two steps. It added the interest rate to the model. It then shifted every estimate by the error seen among the loans the optimiser would have selected in the previous six months. January–June 2014 set the shift for July–December 2014, and July–December 2014 set it for 2015. The decision rules were recorded before the run and used 2014 loans only.
+
+The correction passed its rule. On July–December 2014 loans it reduced the selection gap from 7.5 to 4.6 points (reduction of 1.8 to 4.1), and realised net value did not fall. The improvement came from the interest rate, because the shift was close to zero in that period. The table shows the 2015 follow-up with the original loss and repayment assumptions.
+
+| Probabilities used, 2015 | Capital used (USD million) | Selection gap (points) | 95% interval | Realised net value (USD) | Return on capital |
+|---|---:|---:|---:|---:|---:|
+| Published model | 38.7 | 6.6 | 5.1 to 8.1 | −267,418 | −0.69% |
+| Interest rate added | 38.7 | 3.6 | 2.1 to 5.0 | −6,940 | −0.02% |
+| Shift only | 17.1 | 1.5 | −1.5 to 4.2 | −112,516 | −0.66% |
+| **Both (the correction)** | 30.0 | −0.5 | −1.9 to 1.0 | 65,252 | 0.22% |
+
+**With both parts, the gap was no longer distinguishable from zero.** Realised net value rose by USD 332,669 compared with the published model (95% interval 45,347 to 657,297). Neither part alone gave a clear gain in value.
+
+Four limits apply:
+
+1. **A lender could not have done this in January 2015.** The shift used the final outcomes of loans issued in late 2014. About 2% of those outcomes were known by the end of 2014.
+2. **The result is close to break-even.** The gain was 0.22% of capital over the term, under the assumed 10% cost. The optimiser had estimated USD 497,870.
+3. **The optimiser added nothing beyond the correction.** Fewer loans had a positive estimated value than the budget could fund. The optimiser and both simple rankings therefore produced the same result in every month. The benefit came from better probabilities and from declining more loans.
+4. **The 2015 outcomes had already been studied.** The result needs confirmation on loans that have not been used.
+
+The second rule tested the measured loss and repayment rates again, now with the correction. They failed. On 2014 loans they lowered realised net value by USD 74,396 (95% interval 21,282 to 134,871). The original assumptions were therefore kept. [Results](../reports/correction.json) and [rules](DECISIONS.md)
+
 ## 4.6 Implications and scope
 
-The prototype demonstrates that a lender can use estimated probabilities to compare funding choices under explicit constraints. The strongest classification model improved only slightly on Random Forest. The probabilities were reasonably reliable across the cohort but not among the loans selected by the optimiser. The estimated net values should therefore not be read as achievable returns. The portfolio expected to gain USD 2.16 million lost USD 0.27 million under the study's cost assumption. Including the lender's own price reduced the error by about half. Early repayment mattered almost as much as default. Using measured loss and repayment rates without correcting the probabilities made the result worse. A lender would need to check calibration on selected loans, and model early repayment, before using such a system. The more consequential decision was how the allocation changed as the assumed cost or loss limit changed. Across the four classifiers, the share of selected loans that eventually charged off ranged from 18.78% for XGBoost to 22.00% for Decision Tree. These descriptive differences apply to the historical pools.
+The prototype demonstrates that a lender can use estimated probabilities to compare funding choices under explicit constraints. The strongest classification model improved only slightly on Random Forest. The probabilities were reasonably reliable across the cohort but not among the loans selected by the optimiser. The estimated net values should therefore not be read as achievable returns. The portfolio expected to gain USD 2.16 million lost USD 0.27 million under the study's cost assumption. Including the lender's own price reduced the error by about half. Early repayment mattered almost as much as default. Using measured loss and repayment rates made the result worse. Correcting the probabilities with the interest rate and recent experience closed the gap in a 2015 follow-up, but relied on outcomes a lender would not yet have known. A lender would need to check calibration on selected loans, and model early repayment, before using such a system. The more consequential decision was how the allocation changed as the assumed cost or loss limit changed. Across the four classifiers, the share of selected loans that eventually charged off ranged from 18.78% for XGBoost to 22.00% for Decision Tree. These descriptive differences apply to the historical pools.
 
 All empirical results concern resolved, accepted US consumer loans. The exclusion of rejected and unresolved loans limits generalisation. Chronological testing measures differences across origination cohorts. Most training outcomes were not yet known when the 2015 loans were issued. Applying the system in Ghana would require local borrower data, calibration and institutional validation.
 
