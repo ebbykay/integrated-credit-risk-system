@@ -69,9 +69,16 @@ class PrivateCheckTests(unittest.TestCase):
         self.assertEqual(set(status['steps'].values()), {'done'})
         self.assertEqual({p.name for p in output.iterdir()},
                          {'outcomes.json', 'portfolio_replay.json', 'rate_experiment.json', 'backtest.json',
-                          'evaluation.json', 'status.json'})
+                          'evaluation.json', 'measured_rates.json', 'status.json'})
         gaps = json.loads((output / 'outcomes.json').read_text())['timing']['test']['agree_within_2_months']
         self.assertEqual(gaps, 1)
+        follow_up = json.loads((output / 'measured_rates.json').read_text())
+        original = json.loads((output / 'backtest.json').read_text())['test_2015']['published_probabilities']
+        self.assertEqual(follow_up['test_2015']['original'], original)
+        rates = json.loads((output / 'outcomes.json').read_text())
+        self.assertEqual(follow_up['assumptions']['measured'], {
+            'loss_rate': rates['severity']['before_2015']['cash_loss_rate'],
+            'repaid_share': rates['repayment']['before_2015']['share_of_contractual_payments']})
         again = run(self.drive.parent, work, output, self.reports)
         self.assertEqual(set(again['steps'].values()), {'kept from an earlier run'})
 
