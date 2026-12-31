@@ -8,7 +8,7 @@ Research prototype by Ebenezer Kwakye. This repository is the working home for p
 
 Start with [project status](docs/PROJECT_STATUS.md) and the [roadmap](docs/DEVELOPMENT_ROADMAP.md).
 
-The research pipeline has audited the full LendingClub source, compared four classifiers on 589,249 eligible loans and evaluated constrained whole-loan selection on twelve 2015 candidate pools. [Chapter Four](docs/CHAPTER_FOUR.md) presents the findings and limitations. Loans chosen by the optimiser charged off more often than predicted (18.8% against 11.8%), and lost about USD 0.27 million against an estimated gain of 2.16 million, so treat its estimated values as optimistic. Adding the interest rate halved the prediction gap. A forecast of missed payments did not beat a simple baseline. The full source dataset and fitted model are stored separately from Git.
+The research pipeline has audited the full LendingClub source, compared four classifiers on 589,249 eligible loans and evaluated constrained whole-loan selection on twelve 2015 candidate pools. [Chapter Four](docs/CHAPTER_FOUR.md) presents the findings and limitations. Loans chosen by the optimiser charged off more often than predicted (18.8% against 11.8%), and lost about USD 0.27 million against an estimated gain of 2.16 million, so treat its estimated values as optimistic. A follow-up correction closed the prediction gap in 2015, but it used outcomes a lender would not yet have known. A forecast of missed payments did not beat a simple baseline. The full source dataset and fitted model are stored separately from Git.
 
 ## Local workspace
 

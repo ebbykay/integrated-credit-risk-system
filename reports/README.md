@@ -19,6 +19,7 @@ Aggregate results only. Keep borrower-level predictions and large artifacts outs
 | [rate_experiment.json](rate_experiment.json) | Models with the interest rate added | `credit_risk.rate_experiment` |
 | [backtest.json](backtest.json) | Realised value of selected loans | `credit_risk.backtest` |
 | [measured_rates.json](measured_rates.json) | Base policy rerun with measured loss and repayment rates | `credit_risk.measured_rates` |
+| [correction.json](correction.json) | Interest rate and recent-experience correction for selected loans | `credit_risk.correction` |
 | [extended_metrics.json](extended_metrics.json) | Log loss, KS and Gini | `credit_risk.evaluation` |
 | [private_run_2026_12_30.json](private_run_2026_12_30.json) | Versions and fingerprints of the Colab run at 38c0bec that produced the private results above | `credit_risk.private_checks` |
 

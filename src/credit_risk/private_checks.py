@@ -89,7 +89,8 @@ def installed():
 
 
 def run(search, work, output, reports):
-    from . import backtest, cohort, comparison, evaluation, measured_rates, outcomes, portfolio, rate_experiment
+    from . import (backtest, cohort, comparison, correction, evaluation, measured_rates, outcomes, portfolio,
+                   rate_experiment)
 
     def read(name):
         return json.loads((reports / name).read_text(encoding='utf-8'))
@@ -135,6 +136,7 @@ def run(search, work, output, reports):
     steps = {'outcomes': lambda: outcomes.run(source, reports),
              'portfolio_replay': replay,
              'measured_rates': lambda: measured_rates.run(source, model, output / 'outcomes.json', reports),
+             'correction': lambda: correction.run(source, model, output / 'outcomes.json', reports),
              'rate_experiment': lambda: rate_experiment.run(source, model, reports),
              'backtest': lambda: backtest.run(source, model, reports),
              'evaluation': lambda: evaluation.run(table, model, reports)}

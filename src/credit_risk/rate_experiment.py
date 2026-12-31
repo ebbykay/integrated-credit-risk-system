@@ -133,7 +133,8 @@ def decide(brier, portfolio, before, after):
     return dict(checks, supports_rate_model=all(checks.values()))
 
 
-def run(source, model, reports):
+def prepare(source, model, reports):
+    """Check every input, rebuild the cohort and return it with the published model and its settings."""
     def read(name):
         return json.loads((reports / name).read_text())
     audit = read('full_file_audit_2026_11_21.json')
@@ -149,12 +150,22 @@ def run(source, model, reports):
         if len(parts[name]) != sum(expected.values()) or parts[name].charge_off.sum() != expected['Charged Off']:
             raise ValueError(f'{name} cohort failed reconciliation')
 
-    base = list(FEATURES)
+    return audit, published, saved, parts
+
+
+def fit_with_rate(published, parts):
+    """The published XGBoost settings with the contractual rate as one more input."""
     xgb = candidates()['XGBoost'][published['candidate_index']]
+    return fit(make_pipeline(preprocessing([RATE]), clone(xgb)), [*FEATURES, RATE],
+               parts['development'], parts['calibration'])
+
+
+def run(source, model, reports):
+    audit, published, saved, parts = prepare(source, model, reports)
     dev, cal = parts['development'], parts['calibration']
     models = {
-        'published': dict(saved, columns=base),
-        'with_rate': fit(make_pipeline(preprocessing([RATE]), clone(xgb)), base + [RATE], dev, cal),
+        'published': dict(saved, columns=list(FEATURES)),
+        'with_rate': fit_with_rate(published, parts),
         # Shows how much the lender's own price already says about risk.
         'rate_only': fit(make_pipeline(StandardScaler(), LogisticRegression()), [RATE], dev, cal)}
     scores = {name: {split: extended(parts[split].charge_off, predict(m, parts[split]))

@@ -5,9 +5,9 @@ Run on Linux with Python 3.12 and the versions in `requirements-replay.txt`. CI 
 | Suite | Tests | Result |
 |---|---:|---|
 | Local workspace: access, reviews, revisions, case list | 17 | Passed |
-| Research pipeline, risk engine, forecasts and dashboard logic | 62 | Passed |
+| Research pipeline, risk engine, forecasts and dashboard logic | 68 | Passed |
 | Full private workflow on synthetic loans | 3 | Passed |
-| **Total** | **82** | **Passed** |
+| **Total** | **88** | **Passed** |
 
 ## What the tests establish
 
@@ -21,7 +21,7 @@ Run on Linux with Python 3.12 and the versions in `requirements-replay.txt`. CI 
 
 ## Real-data run
 
-The owner ran the notebook in Colab on 30 December with Python 3.13. All five steps finished, the source, cohort and model fingerprints matched, and the published portfolios were reproduced exactly. [Record](../reports/private_run_2026_12_30.json) A second run the same day added the measured-rates follow-up. It first confirmed that the original policy matched the published portfolios.
+The owner ran the notebook in Colab on 30 December with Python 3.13. All five steps finished, the source, cohort and model fingerprints matched, and the published portfolios were reproduced exactly. [Record](../reports/private_run_2026_12_30.json) A second run the same day added the measured-rates follow-up. It first confirmed that the original policy matched the published portfolios. A third run tested the correction for selected loans. Its uncorrected portfolios matched both earlier reports exactly.
 
 ## Browser checks
 

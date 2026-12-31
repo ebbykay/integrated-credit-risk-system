@@ -46,4 +46,4 @@ The F1 threshold is a classification summary and carries no financial meaning. T
 
 ## Adding the interest rate
 
-The fixed rule on 2014 loans supported a model that includes the contractual rate. In 2015 it ranked better (ROC-AUC 0.684) and halved the selection gap, but understated average risk more (11.7% against 14.9%). It has not been adopted. [Experiment](../reports/rate_experiment.json)
+The fixed rule on 2014 loans supported a model that includes the contractual rate. In 2015 it ranked better (ROC-AUC 0.684) and halved the selection gap, but understated average risk more (11.7% against 14.9%). It has not been adopted. [Experiment](../reports/rate_experiment.json) Adding a shift learned from the previous six months of selected loans closed the 2015 gap. [Correction](../reports/correction.json)
